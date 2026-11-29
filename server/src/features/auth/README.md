@@ -88,3 +88,11 @@ reusable cross-feature guards and complete browser/security acceptance. AUTH-003
 on original documentation validation. The failed sandbox fixture cleanup in §26 was resolved by
 the observed host checks in §27; §27 also records the latest full test rerun.
 No completion, commit or release readiness is claimed.
+
+## SEC-01 bounded abuse controls
+
+The normal manifest shares one in-memory request counter graph across customer/admin login and registration. Policy: login 10 per normalized phone/scope/15 minutes and 60 per TCP peer/15 minutes across scopes; registration 5 per peer/hour. Only the actual socket peer is trusted; forwarding headers are ignored. Counter storage holds at most 10,000 HMAC-keyed entries, reclaims expired entries and never evicts active quotas. Restart clears counters; this is single-process behavior, not a distributed limiter.
+
+All password derivation/verification shares two active scrypt permits with no queue; request disconnect does not release a permit before work settles. Exhaustion returns canonical 429 RATE_LIMITED/Retry-After/no-store with no cookie/session changes. Origin/media/validation/session/password policies otherwise remain unchanged. Tests under platform/auth/auth-abuse.test.js and tests/integration/auth/auth-admission.integration.test.js cover unit and offline HTTP behavior; the latter explicitly uses an in-memory protocol fixture, not MySQL.
+
+2026-11-21 evidence: full unit 224/224, selected database-free HTTP/storage 54/54, lint/build/whitespace pass; independent read-only review found no confirmed defects. Full MySQL/FE/browser/AUTH-005/Lane C acceptance remains open. Hosting proxy aggregation, hash memory, process count and original docs validator require verification. No commit/publication/deployment authorized. See AI-DOCS/03-DELIVERY/verification-matrix.md SEC-01 appendix.

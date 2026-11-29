@@ -72,3 +72,7 @@ None. Foundation exposes no end-user UI beyond error infrastructure; UI owns pre
 | Build | `npm run build` | yes | Client and server production artifacts build |
 | Production smoke | Documented local production-mode start plus health/SPA/API probes | yes | One process serves all expected paths |
 | Local production preparation | `npm run test:production` | yes for FND-006 local development; supplements real smoke | Production HTTP/assets/uploads and secret-bundle checks pass with explicitly fake DB; not hosting/MySQL/session acceptance |
+
+## 2026-11-27 — SEC-02 bounded acceptance overlay
+
+Required: unknown COMMIT/rollback outcomes preserve all potentially referenced image files; confirmed rollback and pre-transaction failures compensate; acknowledged success retains current cleanupPending/HTTP/security behavior; focused/offline and separately approved disposable-MySQL regressions plus independent review pass. Existing feature acceptance boxes are unchanged. SEC-02 full integration acceptance remains pending.

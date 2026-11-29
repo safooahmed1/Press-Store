@@ -60,3 +60,7 @@ Forms expose labels, field errors, focus placement, pending state, keyboard subm
 | Integration | `npm run test:integration -- auth` | yes | registration, login, isolation, bootstrap, cookies pass |
 | Security manual | Inspect cookie attributes and absence of admin registration/client credentials | yes | Policy satisfied |
 | Lint/build | `npm run lint && npm run build` | yes | Exit 0 |
+
+## SEC-01 backend remediation evidence — 2026-11-21
+
+AC-AUTH-003's abuse-control subset has offline evidence: exact quotas/recovery, atomic concurrent admission, 10,000-key capacity, socket-only identity, process-wide 2-active/0-queue password work, real socket-abort permit lifetime, safe 429/no-cookie/no-session-side-effects, unchanged Origin/password/session behavior. See SEC-01 verification appendix. These checks use offline fixtures, not actual MySQL; no existing Passed checkbox is promoted. Full AUTH-005 and feature acceptance remain open.

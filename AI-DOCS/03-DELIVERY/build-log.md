@@ -758,3 +758,54 @@ ADM-DEC-004 records the user-authorized checkpoint and push to `origin/work/ADM-
 Planned subject: `chore(ADM-004): checkpoint dashboard projections`.
 The code matches the verified snapshot. Formal integration and original documentation
 validation remain open.
+
+
+## 2026-11-27 — SEC-03 bounded offline verification
+
+SEC-03 implemented on codex/sec-03-expired-session-cleanup at pinned9e1a283ee51ef325ea9a8b390c105faa4e4960f3 plus24 verified accepted overlay files. Before-edit prerequisite256/256; final executed source263 hashes unchanged, SHA256 def302f2d42b13df552b0f81162bf760cc30f7b9beb337bbcbfd2b49d0a73e17. All24overlayfiles and12oldworktree inventories/HEAD/status unchanged.
+
+Observed PASS: focused82/82; backend units318/318; full units/npm365/365; database-free integration80/80 (including SEC-01HTTP10 and SEC-02HTTP15); lint/build/diff exit0. Counts overlap; no final failures/skips/cancellations/blocked files. Initial80/82 sandboxCLI EPERM receipt retained; escalation passes82/82 without source changes. Independent read-only review PASS WITH WARNINGS, no confirmed defect.
+
+No live MySQL/database creation, scheduler activation, migration, frontend/dependency change, commit/merge/push/deployment or full AUTH-005/Lane C/production acceptance. Real precision/index/locks/races/ACK-loss/fullDB regression and operational5s profile/scheduler gates require separate approval. Original docs validator absent(exit2,BLOCKED/NOT RUN). SEC-03 remains in-progress; no done/merge-ready promotion. Canonical report: identity-accounts/09-SEC-03-offline-report.md; raw hashed archive: the retained private offline archive.
+
+
+## 2026-11-29 — Resumption audit and final offline handoff
+
+The saved receipts establish that the previous execution progressed beyond lint: all seven verification commands completed with exit code0. Lint completed successfully in3.087seconds; build, database-free integration and diff checks completed afterward. Implementation, tests, contracts, runbook and the initial report/evidence archive were already present. The interruption left the post-archive review and final user handoff unfinished, rather than an unfinished lint command.
+
+On resumption, inspected current worktree/branch/HEAD/status and previous logs, verified all263 source/config/test hashes against the executed manifest, all116 original evidence hashes, all24 accepted SEC-01/SEC-02 overlay hashes and all12 pre-existing worktree inventories/HEADs/statuses. Reconciled every detailed backend/unit/database-free TAP summary against its receipt with zero mismatches. No implementation defect or missing offline check was found. No source/test changes or test reruns were necessary; completed work was not duplicated. A fresh git diff --check passed.
+
+Verified historical results (executed2026-11-27, audited2026-11-29): focused82/82; backend units318/318; full units and npm test365/365; database-free integrations80/80; lint/build/diff exit0. These counts overlap. Final selected tests have zero failures/skips/cancellations/blocked files. Original sandbox CLI EPERM failures and successful permitted rerun remain unchanged in the historical archive.
+
+A fresh independent READ-ONLY post-archive review confirms PASS WITH WARNINGS, no blocking finding, accurate report/runbook and unchanged source/evidence hashes. Reviewer performed no test execution, database access, edits or Git writes. New audit evidence: the retained private resume archive. Original sec-03-offline-20261127 archive is untouched.
+
+Current status: SEC-03 bounded offline implementation and final reporting finished; overall task remains in-progress pending separately approved disposable-MySQL and operational gates. Original documentation validator is still absent; no validation pass or waiver. Actual precision/index/locking/races/DELETE acknowledgement-loss/full DB regression remain unrun. Scheduler/profile activation remains unperformed. No live MySQL, databases, scheduler activation, commits, merges, pushes, deployment, or full AUTH-005/Lane C/production acceptance. Stop before live integration testing.
+
+
+## 2026-11-29 — SEC-03 disposable-MySQL and full regression verification
+
+PASS WITH WARNINGS recommendation for the bounded SEC-03 backend gate. Focused SEC-03:24/24; real-COMMIT/image SEC-02:26/26; full integration:225/225 across31files/39suites. Combined275/275,41suites/33files,zero failed/skipped/cancelled/blocked. Existing SEC-01 MySQL3/3, CART persistence5/5 and ORD expiry4/4 pass. Actual sessions_expiry range/no-filesort plan, microsecond equality, lifecycle races, timeouts, partial/ACK recovery and owned-process interruption are verified.
+
+Strict host cleanup allChecksPass=true:104 tracked PIDs/62 MySQL processes absent,31datadirs removed,no owned active TCP/UNIX/temp fixtures/final TIME-WAIT. All417 registered connection configurations target owned instances. Valid host baseline verified unchanged system MySQL process identity and listener endpoints, with no system target. Source263 fingerprintdef302f2d42b13df552b0f81162bf760cc30f7b9beb337bbcbfd2b49d0a73e17,7frozen harness hashes,24overlay files and13worktree inventories unchanged before evidence writes. No implementation/fixture changes or restarts.
+
+Independent execution review PASS WITH WARNINGS, no code defect. Missing original docs validator(exit2) and scheduler/profile/operational/hosting/security gates remain separate. No scheduler activation, commit/merge/push/deployment or full AUTH-005/Lane C/production acceptance. Exact report: identity-accounts/10-SEC-03-mysql-verification.md; immutable receipts: the retained private MySQL archive. Earlier pending-live statements remain historical; no done/merge-ready promotion.
+
+## 2026-11-30 — Public-safe candidate preparation only
+
+User approved a new isolated publication candidate from the public baseline, with unchanged accepted source/tests and a curated public attestation. Raw evidence and private staging/provenance packages remain restricted locally. Old354/360 candidate bindings and validator/whitespace exceptions are historical private-candidate decisions, not current approval. Baseline AI-DOCS/AGENTS.md remains unchanged. A new bounded documentation-validator exception is proposed in the public security-publication package and requires separate explicit approval. Do not commit, push, waive validation or claim production acceptance during preparation.
+
+## 2026-11-30 — Public candidate disposition
+
+Earlier pending/authorization statements above are historical. The accepted source now has the prior verified24/26/225 integration gates; see the public SEC-03 report derivatives and delivery security-publication attestation. No raw archive is included. The new candidate requires separate validation-exception and publication approval; no done/merge-ready or production gate is promoted.
+
+## 2026-11-30 — Public candidate offline verification
+
+Focused152/152, full units365/365, npm test365/365 and database-free80/80 pass; focused/npm repeat unit coverage. Lint/build and strict tracked/new-file whitespace checks pass. No MySQL or external targets. All263 source and24 overlay hashes unchanged. The original validator remains NOT RUN; the new candidate-specific exception is proposed, not approved. No commit or push. Public selection/results and private artifact digests are in security-publication/.
+
+## Current approved exception — 2026-11-30
+
+**APPROVED EXCEPTION — ORIGINAL VALIDATOR NOT RUN**
+
+The user explicitly approved the candidate-specific exception for the 68-path public-safe candidate with manifest SHA-256 802b38dbcce693b04bc8ebccfae7ba537b5177331120dcd53b2d421252c70373. The frozen manifest and exact approval/delta are in the public security-publication package. Earlier statements that this exception was proposed or pending describe the prior review stage and are superseded only for this approved missing-validator gate.
+
+This approval allows only exception-related public-safe policy/decision/report/receipt and inventory updates. All 263 implementation hashes, 24 overlay hashes and 294 private-only exclusions remain fixed. The original validator was NOT RUN; no pass or replacement equivalence is claimed. The old private candidate exceptions do not transfer. Strict whitespace checks apply to all public candidate paths without exclusions. Separate Git authorization remains required; no full AUTH-005, Lane C, production/release or scheduler acceptance is granted.

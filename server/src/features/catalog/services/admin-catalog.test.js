@@ -17,14 +17,14 @@ describe('catalog admin input and post-commit cleanup', () => {
     }
     assert.throws(() => adminProductInput(product(), true), { code: 'VALIDATION_FAILED' })
   })
-  it('compensates newly staged files on commit failure without deleting an existing image', async () => {
+  it('compensates newly staged files on confirmed operation failure without deleting an existing image', async () => {
     const paths = new Set(['old'])
     const storage = { async withCompensation(upload, work) {
       paths.add('new')
       try { return await work({ path: 'new' }) } catch (error) { paths.delete('new'); throw error }
     } }
-    const service = createAdminCatalogService({ repository: { async updateProduct() { throw new Error('commit rejected') } }, storage })
-    await assert.rejects(service.writeProduct('1', product({ version: '1', images: [{ uploadIndex: 0 }] }), [{}]), /commit rejected/)
+    const service = createAdminCatalogService({ repository: { async updateProduct() { throw new Error('operation rejected') } }, storage })
+    await assert.rejects(service.writeProduct('1', product({ version: '1', images: [{ uploadIndex: 0 }] }), [{}]), /operation rejected/)
     assert.deepEqual([...paths], ['old'])
   })
   it('retains committed new images when deleting obsolete files fails and reports only a boolean', async () => {

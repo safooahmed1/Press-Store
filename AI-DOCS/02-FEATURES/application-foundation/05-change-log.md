@@ -188,3 +188,19 @@ At initial log creation, no implementation activity had been recorded.
 FND-DEC-013 records the feature job registry and one-shot CLI with a per-database,
 per-job lock, a UTC cutoff, and redacted run evidence. See the ORD-011 verification
 entry for disposable MySQL lock, failure, and CLI results.
+
+
+## SEC-03 — Bounded expired-session cleanup implementation, 2026-11-27
+
+Added AUTH job/repository cleanup contract, bounded fixed-cutoff execution, manifest, and narrow FND safe teardown reporting. Retains session/HTTP behavior and all accepted prerequisite controls. No migration/scheduler/dependency/frontend changes. Test results remain to be recorded; no completion/security acceptance or commit.
+
+Offline evidence: focused82/82, backend318/318, full units365/365, DB-free80/80, lint/build/diff pass. Independent review PASS WITH WARNINGS. Exact counts/limits: AUTH09-SEC-03-offline-report.md. Status in-progress pending separate live/operational gates; commit None.
+
+
+## 2026-11-29 — SEC-03 bounded live verification evidence
+
+SEC-03 focused24/24, SEC-02 preservation26/26 and full225/225 pass; combined275/275 with no failed/skipped/cancelled/blocked cases. Independent review recommends PASS WITH WARNINGS. Actual index/precision/races/ACK/interruption evidence and strict host cleanup/system preservation pass. Implementation/fixtures/accepted overlays unchanged. See AUTH10-SEC-03-mysql-verification.md. Original validator and operational/production gates remain open; no acceptance checkbox, done/merge-ready or commit promotion.
+
+## 2026-11-30 — Public candidate disposition
+
+Earlier pending/authorization statements above are historical. The accepted source now has the prior verified24/26/225 integration gates; see the public SEC-03 report derivatives and delivery security-publication attestation. No raw archive is included. The new candidate requires separate validation-exception and publication approval; no done/merge-ready or production gate is promoted.

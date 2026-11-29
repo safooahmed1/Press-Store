@@ -1,0 +1,72 @@
+{
+  "status": "PASS WITH WARNINGS \u2014 READY FOR LOCAL PUBLICATION CHECKPOINT",
+  "preExceptionPathCount": 68,
+  "expectedFinalPathCount": 72,
+  "modifiedExistingCandidatePaths": [
+    "AI-DOCS/02-FEATURES/application-foundation/06-decisions.md",
+    "AI-DOCS/03-DELIVERY/build-log.md",
+    "AI-DOCS/03-DELIVERY/verification-matrix.md",
+    "AI-DOCS/03-DELIVERY/security-integration-preparation.md",
+    "AI-DOCS/02-FEATURES/identity-accounts/09-SEC-03-offline-report.md",
+    "AI-DOCS/02-FEATURES/identity-accounts/10-SEC-03-mysql-verification.md",
+    "AI-DOCS/03-DELIVERY/security-publication/attestation.md",
+    "AI-DOCS/03-DELIVERY/security-publication/exception-proposal.md",
+    "AI-DOCS/03-DELIVERY/security-publication/independent-review.md",
+    "AI-DOCS/03-DELIVERY/security-publication/documentation-derivatives.json",
+    "AI-DOCS/03-DELIVERY/security-publication/candidate-manifest.json"
+  ],
+  "addedCandidatePaths": [
+    "AI-DOCS/AGENTS.md",
+    "AI-DOCS/03-DELIVERY/security-publication/exception-approval.json",
+    "AI-DOCS/03-DELIVERY/security-publication/approved-pre-exception-manifest.json",
+    "AI-DOCS/03-DELIVERY/security-publication/exception-amendment.json"
+  ],
+  "afterHashAuthority": "Final candidate-manifest.json records all post-amendment hashes except its own documented self-hash. Final manifest digest is supplied in the handoff to avoid recursive hashing.",
+  "noGitActionsAuthorized": true,
+  "source263": true,
+  "overlay24": true,
+  "excluded294": true,
+  "approvedPreManifestVerified": true,
+  "allowedDeltaOnly": true,
+  "deltaPaths": 15,
+  "indexUnchanged": true,
+  "indexEmpty": true,
+  "privateCheckpointNotAncestor": true,
+  "existingWorktreesPreserved": 14,
+  "disclosureSignals": [],
+  "strictWhitespace": {
+    "trackedDiffCheckExit": 0,
+    "newFilesChecked": 34,
+    "issues": 0,
+    "exceptions": 0
+  },
+  "checks": [
+    {
+      "check": "lint",
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0,
+      "liveMySQLDisabled": true
+    },
+    {
+      "check": "build",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exitCode": 0,
+      "liveMySQLDisabled": true
+    }
+  ],
+  "originalValidator": "NOT RUN",
+  "validatorPassClaimed": false,
+  "gitMutationsPerformed": false,
+  "independentReview": "PASS WITH WARNINGS; no confirmed defect",
+  "finalCandidatePathCount": 72,
+  "exceptionStatus": "APPROVED EXCEPTION \u2014 ORIGINAL VALIDATOR NOT RUN",
+  "separateGitAuthorizationRequired": true
+}

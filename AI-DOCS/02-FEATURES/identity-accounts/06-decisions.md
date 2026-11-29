@@ -80,3 +80,27 @@
 - **API:** POST /api/v1/auth/admin/login, POST /api/v1/auth/admin/logout, GET /api/v1/auth/admin/session. Login/session return 200 with {data:{admin:{adminId}}}; logout returns 200 with {data:{}}. Strict phone/password body only, generic INVALID_CREDENTIALS with precomputed dummy hash for absent identities, same-origin mutation checks, JSON login, bodyless logout, no-store and safe storage errors. No public admin registration.
 - **Sessions:** Reuse admin-only cookies, eight-hour absolute expiry, transactional current-session rotation and admin-only revocation. A valid admin session takes precedence. Current-session returns 401 AUTH_REQUIRED for absent/expired authentication, 403 FORBIDDEN for a valid customer-only session. Customer tokens under the admin cookie cannot authenticate an admin; logout is idempotent and leaves customer sessions intact.
 - **Deferred:** AUTH-005 retains rate limits, reusable cross-feature guards and complete browser/security acceptance. AUTH-003 is not full security acceptance or production readiness. Frozen endpoints/DTOs are preserved; no FE fixture or source changes authorized.
+
+
+## SEC-03 — User-approved isolated implementation, 2026-11-27
+
+Approved plan fixes cleanup bounds500x20=10000,30s admission, job-process query timeout5s, session lock wait2s, fixed UTC cutoff and safe counters; no automatic retry/migration/scheduler activation. Narrow FND teardown/reporting guard only; ORD business logic unchanged. Branch codex/sec-03-expired-session-cleanup from exact9e1a283ee51ef325ea9a8b390c105faa4e4960f3 plus24 hash-verified accepted SEC-01/SEC-02 source/test overlay files. Existing worktrees/evidence preserved. Offline implementation/verification only; live MySQL requires separate approval. No commit/merge/push/deploy, frontend, full AUTH-005/Lane C/production acceptance.
+
+## SEC-01 / AUTH-005 bounded backend remediation — 2026-11-21
+
+- User approved the SEC-01 plan against exact baseline 9e1a283ee51ef325ea9a8b390c105faa4e4960f3, in a new managed sec-01-auth-abuse worktree on codex/sec-01-auth-abuse. Clean baseline and isolation verified before source changes. This is one backend remediation subset; AUTH-005's canonical INT assignment/full gates remain open.
+- Read-only inspection of the original dirty AUTH checkout found AUTH-DEC-012's approved policy and overlapping uncommitted work. Implement only that bounded policy here; do not import unrelated guards, task-closeout changes or historical evidence. Original worktree remains untouched.
+- Policy: 10 login admissions per 15 minutes per scope + canonical phone; 60 per 15 minutes per TCP peer across both login scopes; 5 registrations per hour per peer. All-or-none synchronous bucket reservation; blocked attempts never extend windows; admitted failures count, success never resets. Registration has no additional identity bucket.
+- Capacity: at most 10,000 live HMAC-keyed entries, expired-only reclamation, no active eviction. One counter graph per app; restart resets it. Monotonic injectable clock; invalid/backward clock or missing/invalid TCP peer fails closed. Socket peer only, never forwarded headers.
+- Hashing: process-wide two active scrypt operations, zero queue, permits held until underlying work settles including caller disconnect. Password policy/encoding/cost remain unchanged.
+- Safe 429 RATE_LIMITED uses the canonical envelope, positive Retry-After, no-store, no cookie/session side effects. Origin rejection precedes counters; FND parser rejection remains outside them. Logout and session reads are independent. No frontend or FND owner changes.
+- Scope is AUTH controls, AUTH route/manifest/password wiring, focused tests and AUTH/delivery documentation only. No dependencies, migrations, session/guard changes, SEC-02/SEC-03, live MySQL, commit, merge, push, deployment or production acceptance. Approval does not close AUTH-005 or Lane C.
+- Dependencies: existing pinned AUTH/FND APIs support this development; this explicit authorization is the bounded development/branch exception. Full FE/INT, trusted topology, hosting memory and original documentation validator gates are not waived.
+
+## AUTH-DEC-012 — Combined-candidate policy resolution, 2026-11-29
+
+AUTH-DEC-012 denotes the bounded authentication abuse policy reauthorized by the accepted SEC-01 / AUTH-005 decision above; its exact implementation contract is the SEC-01 admission section of 03-technical-contracts.md. The prerequisite SEC-01 decision explicitly reauthorizes that policy from the original AUTH checkout. This ID resolution imports no other original AUTH decisions, task-closeout overlay or acceptance waiver. Full AUTH-005 remains open. Source parity and original evidence digests are recorded in the public security-publication package.
+
+## 2026-11-30 — Public candidate disposition
+
+Earlier pending/authorization statements above are historical. The accepted source now has the prior verified24/26/225 integration gates; see the public SEC-03 report derivatives and delivery security-publication attestation. No raw archive is included. The new candidate requires separate validation-exception and publication approval; no done/merge-ready or production gate is promoted.

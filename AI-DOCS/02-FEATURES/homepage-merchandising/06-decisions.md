@@ -27,3 +27,11 @@
 - HOME-001 remains formally blocked, feature 0/4; this does not accept or close the task. Original docs validator BLOCKED / NOT RUN; no fabricated acceptance/completion/merge/release pass.
 - Existing observed checks: 168 unit / 105 isolated integration, lint/build/diff passed. No new tests claimed for publication-only work.
 - Resulting hash/push evidence will be reported after execution, no hash-only follow-up commit. No frontend, original-worktree overwrite, existing DB/env access, PR/merge/deploy or next task authorization.
+
+## 2026-11-27 — SEC-02 coordinated backend authorization
+
+User approved SEC-02 only across FND transaction/storage/necessary observability composition and CAT/HOME consumers/tests. Exact baseline 9e1a283ee51ef325ea9a8b390c105faa4e4960f3 plus independently accepted SEC-01 source/test overlay. Branch codex/sec-02-image-commit-safety; original worktrees preserved. Conservative preservation takes precedence over orphan cleanup. No new dependencies, migrations, frontend, live MySQL, commits, merges, pushes, deployment or SEC-03. Formal feature/security/release gates remain open.
+
+## 2026-11-30 — Public candidate disposition
+
+Earlier pending/authorization statements above are historical. The accepted source now has the prior verified24/26/225 integration gates; see the public SEC-03 report derivatives and delivery security-publication attestation. No raw archive is included. The new candidate requires separate validation-exception and publication approval; no done/merge-ready or production gate is promoted.

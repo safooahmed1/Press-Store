@@ -279,3 +279,12 @@ continues to target `feature/CUS-integration`.
 ADM-DEC-002 authorizes `work/ADM-backend` from published `work/CUS-backend` at `a924554`
 for the dashboard API and approved CAT/ORD projections. Formal verification continues
 to target `feature/ADM-integration`.
+
+
+## SEC-03 isolated implementation, 2026-11-27
+
+codex/sec-03-expired-session-cleanup / sec-03-expired-session-cleanup starts clean at9e1a283ee51ef325ea9a8b390c105faa4e4960f3. Transfer exactly24 accepted SEC-01/SEC-02 baseline-different source/test/README files and verify all256 manifest hashes before SEC-03 edits. Do not copy dirty docs or historical evidence. Preserve all existing worktrees. No commit/merge/push/deployment.
+
+## 2026-11-30 — Public candidate disposition
+
+Earlier pending/authorization statements above are historical. The accepted source now has the prior verified24/26/225 integration gates; see the public SEC-03 report derivatives and delivery security-publication attestation. No raw archive is included. The new candidate requires separate validation-exception and publication approval; no done/merge-ready or production gate is promoted.

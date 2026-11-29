@@ -35,3 +35,15 @@ These rules apply to every file under `AI-DOCS/` and supplement root `AGENTS.md`
 - Preserve English filenames, required headings, IDs, statuses, branches, and code symbols.
 - Write explanatory content in English, matching the PRD language.
 - Keep tables parseable and use `None.` instead of deleting non-applicable headings.
+
+## Approved public-candidate documentation exception — 2026-11-30
+
+**APPROVED EXCEPTION — ORIGINAL VALIDATOR NOT RUN**
+
+The user explicitly approved a one-time exception to Change Procedure item 5 for the public-safe SEC-01/SEC-02/SEC-03 candidate on codex/security-publication. The approved pre-exception candidate has 68 paths and manifest SHA-256 802b38dbcce693b04bc8ebccfae7ba537b5177331120dcd53b2d421252c70373, based on 9e1a283ee51ef325ea9a8b390c105faa4e4960f3 with source fingerprint def302f2d42b13df552b0f81162bf760cc30f7b9beb337bbcbfd2b49d0a73e17.
+
+Only the exception-related policy, decision/report/receipt and regenerated inventory changes enumerated in 03-DELIVERY/security-publication/exception-approval.json may extend that frozen candidate. Recheck the final manifest and exact path/hash delta before any separately authorized Git action. All 263 implementation hashes, 24 prerequisite overlay files and 294 private-only exclusions remain fixed. Strict whitespace checks cover every candidate path; no private 13-file whitespace exception is inherited.
+
+The authentic validator remains unavailable and NOT RUN. This is an explicit candidate-specific exception, not a validator pass or equivalent replacement. The portable validator-location proposal is not adopted by this approval. The original requirement remains applicable outside this narrow exception.
+
+This decision permits preparation for local checkpoint creation and baseline-only Back-end integration gates; it does not authorize staging, commits, merges, pushes, deployment, database operations or scheduler activation in the present task. Preserve the private checkpoint and existing worktrees. Full AUTH-005, Lane C, task/feature completion, production and release validation gates remain open. Any other content/scope change requires fresh review and approval.

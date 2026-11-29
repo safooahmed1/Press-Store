@@ -3,6 +3,7 @@ import fs from 'node:fs/promises'
 import path from 'node:path'
 import { randomUUID } from 'node:crypto'
 import sharp from 'sharp'
+import { requiresImagePreservation } from '../db/transaction-outcome.js'
 
 export const IMAGE_STORAGE_LIMITS = Object.freeze({
   maxInputBytes: 5 * 1024 * 1024,
@@ -164,6 +165,8 @@ export function createImageStorage({
   maxHeight = IMAGE_STORAGE_LIMITS.maxHeight,
   maxPixels = IMAGE_STORAGE_LIMITS.maxPixels,
   createId = randomUUID,
+  onReconciliationRequired = () => process.emitWarning('Image reconciliation required; files preserved',
+    { code: 'IMAGE_RECONCILIATION_REQUIRED' }),
 } = {}) {
   validateOptions({ root, publicBasePath, maxInputBytes, maxWidth, maxHeight, maxPixels })
   if (typeof createId !== 'function') throw new TypeError('createId must be a function')
@@ -232,6 +235,11 @@ export function createImageStorage({
     try {
       return await operation(storedImage)
     } catch (operationError) {
+      if (requiresImagePreservation(operationError)) {
+        // Do not emit paths, upload data, or the original exception to observers.
+        try { Promise.resolve(onReconciliationRequired()).catch(() => {}) } catch { /* best effort */ }
+        throw operationError
+      }
       try {
         await remove(storedImage.path)
       } catch (compensationError) {

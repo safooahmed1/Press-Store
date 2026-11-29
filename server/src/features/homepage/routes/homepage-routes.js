@@ -1,3 +1,4 @@
+import { requiresImagePreservation } from '../../../platform/db/transaction-outcome.js'
 import { Router } from 'express'
 import { HttpError, sendData } from '../../../platform/http/responses.js'
 import { validateRequest, valid, invalid } from '../../../platform/http/validation.js'
@@ -22,6 +23,7 @@ const id = validateRequest('params', (params) => {
   try { return valid({ id: identity(params.id) }) } catch { return invalid({ id: ['Invalid slide identity'] }) }
 })
 function errors(error, req, res, next) {
+  if (requiresImagePreservation(error)) return next(error)
   if (error instanceof HomepageError || error instanceof CatalogError) {
     const code = error.code === 'CURATION_LIMIT_EXCEEDED' ? 'CURATED_LIMIT' : error.code
     const statuses = { HOMEPAGE_UNAVAILABLE: 503, HERO_NOT_FOUND: 404, PRODUCT_NOT_FOUND: 404,

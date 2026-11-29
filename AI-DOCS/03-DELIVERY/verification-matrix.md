@@ -1622,3 +1622,21 @@ failures, cancellations, or skips. Formal ADM integration remains open.
 ADM-DEC-003 accepts ADM-004 for backend tracking based on the 3 focused, 213 unit,
 and 190 integration results above. Source matched the tested snapshot. Formal
 integration and original documentation validation remain open.
+
+## 2026-11-30 — Public-safe security candidate evidence
+
+Source parity:263/263 and24/24 accepted overlay files unchanged. Prior accepted MySQL gates:24/24 SEC-03,26/26 SEC-02,225/225 full integration (includes80 database-free). Public derivatives in identity-accounts/09-SEC-03-offline-report.md and10-SEC-03-mysql-verification.md under AI-DOCS/02-FEATURES preserve result/limitation distinctions. Fresh offline results and original private artifact digests are in security-publication/. No live MySQL rerun is claimed. Old raw archives/staging receipts are private; no old candidate-specific exception applies automatically.
+
+Authentic documentation validator: NOT RUN. New exception proposal is pending approval. Full AUTH-005, Lane C and production acceptance remain open. No commit or push during preparation.
+
+## SEC-01 accepted prerequisite evidence mapping — public candidate
+
+References to the SEC-01 verification appendix resolve to security-publication/attestation.md, source-parity.json and offline-results.json. Historical private failure/success receipts remain unchanged; private-evidence-digests.json records their original digests. The new candidate preserves accepted source and reports current offline checks separately from prior24/26/225 MySQL gates. No test totals are double-counted and no validator exception is inherited.
+
+## Current approved exception — 2026-11-30
+
+**APPROVED EXCEPTION — ORIGINAL VALIDATOR NOT RUN**
+
+The user explicitly approved the candidate-specific exception for the 68-path public-safe candidate with manifest SHA-256 802b38dbcce693b04bc8ebccfae7ba537b5177331120dcd53b2d421252c70373. The frozen manifest and exact approval/delta are in the public security-publication package. Earlier statements that this exception was proposed or pending describe the prior review stage and are superseded only for this approved missing-validator gate.
+
+This approval allows only exception-related public-safe policy/decision/report/receipt and inventory updates. All 263 implementation hashes, 24 overlay hashes and 294 private-only exclusions remain fixed. The original validator was NOT RUN; no pass or replacement equivalence is claimed. The old private candidate exceptions do not transfer. Strict whitespace checks apply to all public candidate paths without exclusions. Separate Git authorization remains required; no full AUTH-005, Lane C, production/release or scheduler acceptance is granted.

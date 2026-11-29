@@ -101,3 +101,15 @@
   No merge, deployment, release, new task or remote repository creation.
 - **Affected tasks:** CART-001, CART-002 checkpoints only. Report actual hashes/push evidence after
   execution; do not add a circular follow-up commit to store its own hash.
+
+## SEC-01 fixture-only compatibility correction
+
+User explicitly approved correcting the single CART test fixture on codex/sec-01-auth-abuse, baseline9e1a283ee51ef325ea9a8b390c105faa4e4960f3. This is a scoped exception allowing only cart-catalog-live.integration.test.js plus evidence documentation; no application/AUTH/other-feature implementation change or integration execution. The five-case suite shares one app/limiter/TCP peer. It registered2+1+1+1 customers before the final persistence case requested a sixth, correctly receiving429 under AUTH-DEC-012.
+
+Reuse the first case's second customer, whose cart remains empty, for final persistence. Explicitly assert empty items/version1 before adding. Fall back to normal registration if the first case was filtered out. This reduces full-suite registration demand to5 without counter resets, quota changes, direct database provisioning or bypassing authentication. Existing real logout/revoked-cookie/login/pool-recreation/restart/final-equality assertions remain unchanged. Dedicated AUTH sixth-registration429 regressions remain byte-for-byte unchanged.
+
+Offline verification and independent read-only review pass, but actual CART persistence execution requires a separately approved live rerun. Backend acceptance remains BLOCKED; no task/feature/full AUTH-005/Lane C/production closure or commit/merge/push/deployment is authorized. No SEC-02/SEC-03 work.
+
+## 2026-11-30 — Public candidate disposition
+
+Earlier pending/authorization statements above are historical. The accepted source now has the prior verified24/26/225 integration gates; see the public SEC-03 report derivatives and delivery security-publication attestation. No raw archive is included. The new candidate requires separate validation-exception and publication approval; no done/merge-ready or production gate is promoted.

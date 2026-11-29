@@ -45,7 +45,10 @@ export async function runFeatureJob({ config, job, connect = createConnection, c
       if (locked) {
         try { await query('SELECT RELEASE_LOCK(?)', [lockName]) } catch { /* Session close also releases the lock. */ }
       }
-      connection.destroy()
+      try { connection.destroy() } catch {
+        // Earlier autocommit batches may have succeeded; never report confirmed cleanup.
+        outcome = { status: 'failed', errorCode: 'JOB_FAILED' }
+      }
     }
   }
 

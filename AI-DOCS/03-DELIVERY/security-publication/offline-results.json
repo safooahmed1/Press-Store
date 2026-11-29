@@ -1,0 +1,1366 @@
+{
+  "status": "PASS \u2014 offline checks only",
+  "date": "2026-11-30",
+  "checks": [
+    {
+      "check": "focused",
+      "exitCode": 0,
+      "selectedFiles": 6,
+      "executedFiles": 6,
+      "counts": {
+        "tests": 152,
+        "suites": 7,
+        "pass": 152,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "records": [
+        {
+          "file": "server/src/platform/auth/auth-abuse.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/auth/auth-abuse.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 11,
+            "suites": 2,
+            "pass": 11,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/db/transaction-outcome.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/db/transaction-outcome.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 10,
+            "suites": 1,
+            "pass": 10,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/storage/image-commit-safety.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/storage/image-commit-safety.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 56,
+            "suites": 1,
+            "pass": 56,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/auth/jobs/cleanup-expired-sessions.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/auth/jobs/cleanup-expired-sessions.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 34,
+            "suites": 1,
+            "pass": 34,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/auth/session-cleanup.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/auth/session-cleanup.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 28,
+            "suites": 1,
+            "pass": 28,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/jobs/job-runner.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/jobs/job-runner.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 13,
+            "suites": 1,
+            "pass": 13,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        }
+      ]
+    },
+    {
+      "check": "unit",
+      "exitCode": 0,
+      "selectedFiles": 47,
+      "executedFiles": 47,
+      "counts": {
+        "tests": 365,
+        "suites": 50,
+        "pass": 365,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "records": [
+        {
+          "file": "server/src/app/foundation-manifests.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/app/foundation-manifests.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 22,
+            "suites": 3,
+            "pass": 22,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/config/admin-bootstrap-config.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/config/admin-bootstrap-config.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 1,
+            "suites": 1,
+            "pass": 1,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/config/catalog-storage-config.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/config/catalog-storage-config.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 1,
+            "suites": 1,
+            "pass": 1,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/config/database-config.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/config/database-config.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 3,
+            "suites": 1,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/config/foundation-production-config.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/config/foundation-production-config.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 3,
+            "suites": 1,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/config/foundation.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/config/foundation.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 2,
+            "suites": 1,
+            "pass": 2,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/auth/jobs/cleanup-expired-sessions.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/auth/jobs/cleanup-expired-sessions.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 34,
+            "suites": 1,
+            "pass": 34,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/auth/repositories/auth-identities.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/auth/repositories/auth-identities.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 2,
+            "suites": 1,
+            "pass": 2,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/auth/services/auth-admin-bootstrap.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/auth/services/auth-admin-bootstrap.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 3,
+            "suites": 1,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/auth/services/auth-core.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/auth/services/auth-core.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 3,
+            "suites": 1,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/auth/services/auth-customer-input.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/auth/services/auth-customer-input.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 2,
+            "suites": 1,
+            "pass": 2,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/cart/services/cart-checkout.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/cart/services/cart-checkout.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 6,
+            "suites": 1,
+            "pass": 6,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/cart/services/cart-input.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/cart/services/cart-input.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 5,
+            "suites": 1,
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/catalog/services/admin-catalog.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/catalog/services/admin-catalog.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 4,
+            "suites": 1,
+            "pass": 4,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/catalog/services/catalog-variants.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/catalog/services/catalog-variants.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 7,
+            "suites": 2,
+            "pass": 7,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/catalog/services/catalog.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/catalog/services/catalog.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 8,
+            "suites": 2,
+            "pass": 8,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/catalog/services/public-input.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/catalog/services/public-input.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 5,
+            "suites": 2,
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/homepage/services/homepage.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/homepage/services/homepage.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 5,
+            "suites": 1,
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/orders/checkout/checkout-quote.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/orders/checkout/checkout-quote.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 6,
+            "suites": 1,
+            "pass": 6,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/orders/domain/orders-snapshots.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/orders/domain/orders-snapshots.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 5,
+            "suites": 1,
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/orders/domain/orders-state.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/orders/domain/orders-state.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 10,
+            "suites": 1,
+            "pass": 10,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/features/settings/services/settings.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/features/settings/services/settings.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 6,
+            "suites": 1,
+            "pass": 6,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/jobs/job-runner.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/jobs/job-runner.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 13,
+            "suites": 1,
+            "pass": 13,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/auth/auth-abuse.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/auth/auth-abuse.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 11,
+            "suites": 2,
+            "pass": 11,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/auth/auth-guards.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/auth/auth-guards.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 3,
+            "suites": 1,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/auth/auth-sessions.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/auth/auth-sessions.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 6,
+            "suites": 2,
+            "pass": 6,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/auth/session-cleanup.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/auth/session-cleanup.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 28,
+            "suites": 1,
+            "pass": 28,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/db/foundation-database.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/db/foundation-database.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 10,
+            "suites": 1,
+            "pass": 10,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/db/foundation-migrations.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/db/foundation-migrations.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 2,
+            "suites": 1,
+            "pass": 2,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/db/testing/disposable-mysql.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/db/testing/disposable-mysql.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 12,
+            "suites": 1,
+            "pass": 12,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/db/transaction-outcome.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/db/transaction-outcome.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 10,
+            "suites": 1,
+            "pass": 10,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/http/foundation-http.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/http/foundation-http.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 4,
+            "suites": 1,
+            "pass": 4,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/observability/foundation-observability.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/observability/foundation-observability.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 4,
+            "suites": 1,
+            "pass": 4,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/storage/image-commit-safety.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/storage/image-commit-safety.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 56,
+            "suites": 1,
+            "pass": 56,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/storage/image-storage.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/storage/image-storage.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 16,
+            "suites": 1,
+            "pass": 16,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "src/app/feature-actions.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "src/app/feature-actions.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 5,
+            "suites": 1,
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "src/app/foundation.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "src/app/foundation.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 3,
+            "suites": 1,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "src/routes/router-app.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "src/routes/router-app.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 3,
+            "suites": 1,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "src/shared/api/foundation-http-client.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "src/shared/api/foundation-http-client.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 3,
+            "suites": 1,
+            "pass": 3,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "src/shared/api/foundation-query-client.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "src/shared/api/foundation-query-client.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 2,
+            "suites": 1,
+            "pass": 2,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "src/shared/ui/shell/admin/ui-004.component.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "src/shared/ui/shell/admin/ui-004.component.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 4,
+            "suites": 0,
+            "pass": 4,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "src/shared/ui/shell/customer/ui-003.component.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "src/shared/ui/shell/customer/ui-003.component.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 6,
+            "suites": 0,
+            "pass": 6,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "src/shared/ui/ui-002.component.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "src/shared/ui/ui-002.component.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 6,
+            "suites": 0,
+            "pass": 6,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "src/shared/ui/ui-002.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "src/shared/ui/ui-002.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 4,
+            "suites": 0,
+            "pass": 4,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "src/styles/design-tokens.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "src/styles/design-tokens.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 5,
+            "suites": 1,
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "tests/helpers/foundation-quality.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "tests/helpers/foundation-quality.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 5,
+            "suites": 1,
+            "pass": 5,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "tests/helpers/foundation-test-selection.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "tests/helpers/foundation-test-selection.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 1,
+            "suites": 1,
+            "pass": 1,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        }
+      ]
+    },
+    {
+      "check": "npm-test",
+      "exitCode": 0,
+      "selectedFiles": null,
+      "executedFiles": 1,
+      "counts": {
+        "tests": 365,
+        "suites": 50,
+        "pass": 365,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "records": [
+        {
+          "file": null,
+          "command": [
+            "npm",
+            "test"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 365,
+            "suites": 50,
+            "pass": 365,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        }
+      ]
+    },
+    {
+      "check": "lint",
+      "exitCode": 0,
+      "selectedFiles": null,
+      "executedFiles": 1,
+      "counts": null,
+      "records": [
+        {
+          "file": null,
+          "command": [
+            "npm",
+            "run",
+            "lint"
+          ],
+          "exitCode": 0,
+          "counts": null
+        }
+      ]
+    },
+    {
+      "check": "build",
+      "exitCode": 0,
+      "selectedFiles": null,
+      "executedFiles": 1,
+      "counts": null,
+      "records": [
+        {
+          "file": null,
+          "command": [
+            "npm",
+            "run",
+            "build"
+          ],
+          "exitCode": 0,
+          "counts": null
+        }
+      ]
+    },
+    {
+      "check": "integration",
+      "exitCode": 0,
+      "selectedFiles": 8,
+      "executedFiles": 8,
+      "counts": {
+        "tests": 80,
+        "suites": 8,
+        "pass": 80,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "records": [
+        {
+          "file": "server/src/app/foundation-runtime.integration.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/app/foundation-runtime.integration.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 31,
+            "suites": 1,
+            "pass": 31,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/storage/image-storage.integration.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/storage/image-storage.integration.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 4,
+            "suites": 1,
+            "pass": 4,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/observability/foundation-observability.integration.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/observability/foundation-observability.integration.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 8,
+            "suites": 1,
+            "pass": 8,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "server/src/platform/http/foundation-http.integration.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "server/src/platform/http/foundation-http.integration.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 1,
+            "suites": 1,
+            "pass": 1,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "tests/e2e/foundation-production.integration.test.js",
+          "command": [
+            "node",
+            "--preserve-symlinks",
+            "--preserve-symlinks-main",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "tests/e2e/foundation-production.integration.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 4,
+            "suites": 1,
+            "pass": 4,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "tests/integration/auth/auth-admission.integration.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "tests/integration/auth/auth-admission.integration.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 10,
+            "suites": 1,
+            "pass": 10,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "tests/integration/catalog/image-commit-safety.integration.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "tests/integration/catalog/image-commit-safety.integration.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 15,
+            "suites": 1,
+            "pass": 15,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        },
+        {
+          "file": "tests/integration/auth/session-cleanup.integration.test.js",
+          "command": [
+            "node",
+            "--test",
+            "--test-isolation=none",
+            "--test-reporter=tap",
+            "tests/integration/auth/session-cleanup.integration.test.js"
+          ],
+          "exitCode": 0,
+          "counts": {
+            "tests": 7,
+            "suites": 1,
+            "pass": 7,
+            "fail": 0,
+            "cancelled": 0,
+            "skipped": 0,
+            "todo": 0
+          }
+        }
+      ]
+    }
+  ],
+  "liveMySQLRun": false,
+  "externalNetworkTargetsUsed": false,
+  "FND_DISPOSABLE_MYSQL_TESTS": "0",
+  "environment": "Application/database credentials and sensitive inherited runtime configuration removed before checks. No environment dump is published.",
+  "strictWhitespace": {
+    "trackedDiffCheckExit": 0,
+    "newFilesChecked": 31,
+    "issues": 0,
+    "exceptions": 0,
+    "note": "All fresh files checked against empty input; no-index exit1 is the expected content-difference status, with no whitespace diagnostics."
+  },
+  "counting": "Focused152 and npm-test365 overlap full units365. Database-free80 are separate here; prior full integration225 includes those80. Do not add repeated or historical runs.",
+  "smokeWorkaround": "Only the existing production-wiring smoke uses a temporary nonhidden alias of identical source/build plus preserve-symlink flags. All4 smoke cases are included in80. Alias removed afterward. No serving code changed.",
+  "originalDocumentationValidator": "NOT RUN \u2014 unavailable; new exception proposal pending approval",
+  "typecheck": "No typecheck script is defined"
+}

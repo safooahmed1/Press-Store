@@ -1,0 +1,297 @@
+{
+  "baseline": "9e1a283ee51ef325ea9a8b390c105faa4e4960f3",
+  "branch": "codex/security-publication",
+  "sourceFingerprint": "def302f2d42b13df552b0f81162bf760cc30f7b9beb337bbcbfd2b49d0a73e17",
+  "pathCount": 72,
+  "selfHashPolicy": "Own path listed; own digest omitted to avoid recursive hashing. Final manifest SHA-256 is supplied in the handoff and must be quoted by any approval.",
+  "entries": [
+    {
+      "path": "AI-DOCS/02-FEATURES/application-foundation/02-acceptance-criteria.md",
+      "sha256": "6d87ea86c4e9beabd881a2c6855345b757d35c4ebacc549811afb343efdb75ff"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/application-foundation/03-technical-contracts.md",
+      "sha256": "daa18a69df2c929340388b7190070b26785aa10ab9916fde5a98e04dc367355c"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/application-foundation/04-backlog.md",
+      "sha256": "bb68868b2f6575d7d2ad5af8e07eff2cbc2d7be7f2fe9f2fe58f74e00f165ae1"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/application-foundation/05-change-log.md",
+      "sha256": "e02967e3abae69a36f02aff629526471a1c4dd1762ffd272b99d1d92f866d4bc"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/application-foundation/06-decisions.md",
+      "sha256": "75f9f11d5da5aed499a651fe1ba0dc24cd425f1c216094245ad7b486ac3854ce"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/application-foundation/09-SEC-02-image-reconciliation.md",
+      "sha256": "1f0011b8ac13ffdf713411e3af983174a2c93dadbfc49bfa48b5ed6763ab5a5a"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/catalog-discovery/02-acceptance-criteria.md",
+      "sha256": "4d1d9bc0142cfb1eaa189b19d748dbee9dd76d9ce2e3d3b4dd7b394b8e4144ad"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/catalog-discovery/03-technical-contracts.md",
+      "sha256": "700927f950232c6a701809c9c007d825f034fbad3bc5ca3ce1fe6c79b0e24f34"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/catalog-discovery/06-decisions.md",
+      "sha256": "9082c366e50cc822ec84d4c2c5aedba9da48b47fe2fa5fa8830e67b123fd7bfb"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/homepage-merchandising/02-acceptance-criteria.md",
+      "sha256": "353ae676f75e76e57315e4ae9eca4c534869d05cbaae4707bd7d3626b988a2ee"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/homepage-merchandising/03-technical-contracts.md",
+      "sha256": "460cd6f028e9cf8c66024424c5bdc6fe5e798733b55b8891c745973875153934"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/homepage-merchandising/06-decisions.md",
+      "sha256": "22f94ed463af669b53119354798f4919e77f4ac9dce4b613c2937e9e50eb9286"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/02-acceptance-criteria.md",
+      "sha256": "5666c084df059186f986d4b12d820cb5d7de78a871d2b39198df073e92166c4b"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/03-technical-contracts.md",
+      "sha256": "1cd8ca270060adb3ec5a196af13d07bb8778cc62d92424a63e79d8897804cf8d"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/04-backlog.md",
+      "sha256": "a67df8933cf0f148ebaa94083ae2f3d7780c3861f26913963b522a8db8acd248"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/05-change-log.md",
+      "sha256": "48e1086d740b1ae77fb31b15a6b9e97715fc4c611816f350b3d8fff1c7c91be1"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/06-decisions.md",
+      "sha256": "3b9192ece1ae91f075a62e482629da10d26ddefaaba5acd15617e7358155bdac"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/08-SEC-03-session-cleanup-runbook.md",
+      "sha256": "ce28b2d725e2c3355cb64fd8e0158ea944dde6a33df38d2d67a6fa8caae4d8aa"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/09-SEC-03-offline-report.md",
+      "sha256": "170443e69fd04d723b6face37d0a4565ddab324befd5d464b0024117f80f0b9f"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/10-SEC-03-mysql-verification.md",
+      "sha256": "fe79b38b47fbcb3820a87ceb4c9d77fc7bc2fd73e6b8c213fb262c8fb2ee63ac"
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/persistent-cart/06-decisions.md",
+      "sha256": "99c71fd482df659f7834caadfa7ab57ec238145add5412d3055132fe5054feaf"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/backend-track.md",
+      "sha256": "60b2ea59e26d1183f9f0836b08770144173b46f172f36af5b7dec947451f0936"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/branch-plan.md",
+      "sha256": "149677724701950c491e625df3109843b2a4a7cb2ca8bede8d0534ec327d95d9"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/build-log.md",
+      "sha256": "85d6de3f585c82d86a0e229e0bda0cef626c7d1482d87b14d799d8f8b1c828e0"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation.md",
+      "sha256": "63356152f1ad762a36ffae2b10bd6145c9e78ff3de101b2ca7e067ced6ae3e4e"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-publication/approved-pre-exception-manifest.json",
+      "sha256": "802b38dbcce693b04bc8ebccfae7ba537b5177331120dcd53b2d421252c70373"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-publication/attestation.md",
+      "sha256": "a3b92888ebee2bf0929d67060567e1e7d11a21794ce70f5f45af72d83ba59afe"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-publication/candidate-manifest.json",
+      "sha256": null
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-publication/documentation-derivatives.json",
+      "sha256": "6941ae69c02a578e4bf749589bbd254ea18e69f66977a822361211b2fbb025cb"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-publication/exception-amendment.json",
+      "sha256": "e5a4e02a7cbbec27e7b6a1f3059e6e1c8eab290c641fce5b6cf1db848e8242aa"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-publication/exception-approval.json",
+      "sha256": "d445001ddf2a9354d2ff5d049731dcf24a0948f99af270a369e62eb41ffce54d"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-publication/exception-proposal.md",
+      "sha256": "f493c1b54a8e5d33f8f722003ab936164bc2b057827675e9839af9a8981f7f66"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-publication/excluded-private-paths.json",
+      "sha256": "7bb39afded3bfe234bf081d54bb0018832e2c6d8b2e7097e7246ca8f6bc3bfca"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-publication/independent-review.md",
+      "sha256": "0f9ad87c5e86196173af8452ee224a755ceb6a45ea967605cf2beed3a3225d5c"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-publication/offline-results.json",
+      "sha256": "66851c3d202e3cd062a4fa63a9acb55180c9a1219a5e7d0533d22b6d5c76256d"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-publication/private-evidence-digests.json",
+      "sha256": "c4be08a7794e8efba537513757a8744d3e78f77f69bac18d920da66df1497ad6"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-publication/source-parity.json",
+      "sha256": "e409c7a8f8c5704741ac75c84cd91bcd2ea80c3e91218687d04d9454259178c5"
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/verification-matrix.md",
+      "sha256": "6e40e2c7ce2221b00b4a96801fc0c85b51fbd7932a89d9e8dac9d807c6d174fb"
+    },
+    {
+      "path": "AI-DOCS/AGENTS.md",
+      "sha256": "41399d7f18f35b5db7a8214c2a37b3c6c4c0789cd7c7d3883b3b7ab679e0f172"
+    },
+    {
+      "path": "server/src/app/create-app.js",
+      "sha256": "5166c706cdf5d3c2fc697e8923f3f0962c81a02adc541b2963f951783f8d9b69"
+    },
+    {
+      "path": "server/src/features/auth/README.md",
+      "sha256": "449f9ad414507e3813d6474069f05aa7a77d6b79a40527b4059630117595e914"
+    },
+    {
+      "path": "server/src/features/auth/jobs/cleanup-expired-sessions.js",
+      "sha256": "b2723e6deffb1ece63f4d14fe3b97b65567b4fb3d64917ebf2e707d64c023aef"
+    },
+    {
+      "path": "server/src/features/auth/jobs/cleanup-expired-sessions.test.js",
+      "sha256": "9e782998839225d951b14424994ea16bf2fa0a8c4f79439788a702d4cb758dd6"
+    },
+    {
+      "path": "server/src/features/auth/jobs/manifest.js",
+      "sha256": "68383be325303383e705fe095812176d8fc813e2407ff6972fc63024009d47fb"
+    },
+    {
+      "path": "server/src/features/auth/manifest.js",
+      "sha256": "b2fa7d43a6e34d7fbec5b00c4139ed582487203c348fcddf519340dc9d8f56b9"
+    },
+    {
+      "path": "server/src/features/auth/routes/abuse-boundary.js",
+      "sha256": "e4e6a329789a6dc7c4af9f803226693705c6d33b3fcc6b82cfd022ad490ecb39"
+    },
+    {
+      "path": "server/src/features/auth/routes/admin-routes.js",
+      "sha256": "b853c404d0c484a0b7381dee61bf6eddcdaecd0b6f9262da8f22f24e489a5b42"
+    },
+    {
+      "path": "server/src/features/auth/routes/customer-routes.js",
+      "sha256": "dd74c592ee2aca36de6e454ba521c693759de54512f1bc3166940edb1820008b"
+    },
+    {
+      "path": "server/src/features/auth/services/passwords.js",
+      "sha256": "7b8059aada91beb89a29b82c60142ca1d10a95e9ca9e42a699e7ab74f1018250"
+    },
+    {
+      "path": "server/src/features/cart/routes/cart-catalog-live.integration.test.js",
+      "sha256": "b55abcb70f676012a2d5104a28ded29e54b5b528db32bc30e0ef8091d13e002b"
+    },
+    {
+      "path": "server/src/features/catalog/routes/admin-routes.js",
+      "sha256": "30d5123bffce9cdd3746ebe8d3ef40b52a9a3c742742a5f6d99cda150a332f76"
+    },
+    {
+      "path": "server/src/features/catalog/services/admin-catalog.test.js",
+      "sha256": "9030bb4f249e2ff4ec4ca964bcdb5a6bd173bd47aa0104e80f77715e7725060b"
+    },
+    {
+      "path": "server/src/features/catalog/services/catalog.js",
+      "sha256": "29df195eefd6fbc7612411c28ef0fbf59fe5660216331966df0f6187ee9d5922"
+    },
+    {
+      "path": "server/src/features/homepage/routes/homepage-routes.js",
+      "sha256": "3e0f9be948199f938cf0fd34b99488d73105d3d6ea6c7614597b8196b04b8b29"
+    },
+    {
+      "path": "server/src/jobs/job-runner.js",
+      "sha256": "83a735179c35fc7c42445a019f1a65a8c31f40e8eddf199316a69d3ff9809902"
+    },
+    {
+      "path": "server/src/jobs/job-runner.test.js",
+      "sha256": "b2ebf7cc7860a807a04a0dd6bbe12f784fa79d66ae01c20af3b9d379b1eefc08"
+    },
+    {
+      "path": "server/src/platform/auth/abuse-controls.js",
+      "sha256": "3e91c6ea64c7470a2f8a2b5b2ef1fc410348c634f8231767bedfc08516f4b74b"
+    },
+    {
+      "path": "server/src/platform/auth/auth-abuse.test.js",
+      "sha256": "79e428fdbea39f51dfbda36b1aee7706e9a3be5c845b7cdbda7b42810e539ad4"
+    },
+    {
+      "path": "server/src/platform/auth/session-cleanup.test.js",
+      "sha256": "40965d28d82680ed740889e70ac673442a1d214be0019308002793bc46799c2c"
+    },
+    {
+      "path": "server/src/platform/auth/session-repository.js",
+      "sha256": "1540fe10ffd8b6ba759af36dee7993b333e2547342c7a2f72a32a76da854a7d5"
+    },
+    {
+      "path": "server/src/platform/db/database.js",
+      "sha256": "4f776108ad9063705508718129a12550677f9a91bc6841ec2a06c90fcd5cf6b2"
+    },
+    {
+      "path": "server/src/platform/db/transaction-outcome.js",
+      "sha256": "272f8a262c3e34b03fbbab1a53da09553152e767799aa01934d89d681855dae1"
+    },
+    {
+      "path": "server/src/platform/db/transaction-outcome.test.js",
+      "sha256": "309ffae021b09cc5ba07cbd76c436849af34d68eeabc91048fe856fed211a481"
+    },
+    {
+      "path": "server/src/platform/http/responses.js",
+      "sha256": "acbf4995659a8ee7ebde3b0da975d2c04c8ffbc648db98ac43855b40e0cc47fd"
+    },
+    {
+      "path": "server/src/platform/storage/image-commit-safety.test.js",
+      "sha256": "a07bfff583e381f9768fccef3c2a256cde98241f0818169dc3498413a63aeee1"
+    },
+    {
+      "path": "server/src/platform/storage/image-storage.js",
+      "sha256": "16b5069d355e809b1f6aaf2fedecfed4b942fd2a94a5bdaa062bb17225a3f91e"
+    },
+    {
+      "path": "tests/helpers/sec02-commit.js",
+      "sha256": "cc42bbcdafc7414ecb02d473f0e29c04f85948921a478377df0daea860cf149f"
+    },
+    {
+      "path": "tests/helpers/session-cleanup-model.js",
+      "sha256": "0b3a63fb128fe4220df3b0751fc6bf89d5af363aacc1e74b95998dd45fd51ac6"
+    },
+    {
+      "path": "tests/integration/auth/auth-admission-mysql.integration.test.js",
+      "sha256": "f863a48dfdad2066743d51786805839c2059605bcec8334cf8183e5591aced6e"
+    },
+    {
+      "path": "tests/integration/auth/auth-admission.integration.test.js",
+      "sha256": "d75d30d25e415b6276e35bf03e35e5c6fdd0bb40ad8dc33aa48d08a0f8f35f36"
+    },
+    {
+      "path": "tests/integration/auth/session-cleanup.integration.test.js",
+      "sha256": "096d4ab3d255d65b4ba0d44243efeb53c5e066c98150332dbefcdbe20745cb08"
+    },
+    {
+      "path": "tests/integration/catalog/image-commit-safety.integration.test.js",
+      "sha256": "531077b5f7308abc46dc17c4eb6ff38557ddcf0be759bc7b947a476d906d0a55"
+    }
+  ]
+}

@@ -133,3 +133,28 @@
 - **Scope:** The runner executes one registered job per invocation. The connection
   holding the lock also executes the job's queries. Production scheduling and
   release verification remain separate.
+
+
+## SEC-03 — User-approved isolated implementation, 2026-11-27
+
+Approved plan fixes cleanup bounds500x20=10000,30s admission, job-process query timeout5s, session lock wait2s, fixed UTC cutoff and safe counters; no automatic retry/migration/scheduler activation. Narrow FND teardown/reporting guard only; ORD business logic unchanged. Branch codex/sec-03-expired-session-cleanup from exact9e1a283ee51ef325ea9a8b390c105faa4e4960f3 plus24 hash-verified accepted SEC-01/SEC-02 source/test overlay files. Existing worktrees/evidence preserved. Offline implementation/verification only; live MySQL requires separate approval. No commit/merge/push/deploy, frontend, full AUTH-005/Lane C/production acceptance.
+
+## 2026-11-27 — SEC-02 coordinated backend authorization
+
+User approved SEC-02 only across FND transaction/storage/necessary observability composition and CAT/HOME consumers/tests. Exact baseline 9e1a283ee51ef325ea9a8b390c105faa4e4960f3 plus independently accepted SEC-01 source/test overlay. Branch codex/sec-02-image-commit-safety; original worktrees preserved. Conservative preservation takes precedence over orphan cleanup. No new dependencies, migrations, frontend, live MySQL, commits, merges, pushes, deployment or SEC-03. Formal feature/security/release gates remain open.
+
+## 2026-11-30 — Public-safe candidate preparation only
+
+User approved a new isolated publication candidate from the public baseline, with unchanged accepted source/tests and a curated public attestation. Raw evidence and private staging/provenance packages remain restricted locally. Old354/360 candidate bindings and validator/whitespace exceptions are historical private-candidate decisions, not current approval. Baseline AI-DOCS/AGENTS.md remains unchanged. A new bounded documentation-validator exception is proposed in the public security-publication package and requires separate explicit approval. Do not commit, push, waive validation or claim production acceptance during preparation.
+
+## 2026-11-30 — Public candidate disposition
+
+Earlier pending/authorization statements above are historical. The accepted source now has the prior verified24/26/225 integration gates; see the public SEC-03 report derivatives and delivery security-publication attestation. No raw archive is included. The new candidate requires separate validation-exception and publication approval; no done/merge-ready or production gate is promoted.
+
+## Current approved exception — 2026-11-30
+
+**APPROVED EXCEPTION — ORIGINAL VALIDATOR NOT RUN**
+
+The user explicitly approved the candidate-specific exception for the 68-path public-safe candidate with manifest SHA-256 802b38dbcce693b04bc8ebccfae7ba537b5177331120dcd53b2d421252c70373. The frozen manifest and exact approval/delta are in the public security-publication package. Earlier statements that this exception was proposed or pending describe the prior review stage and are superseded only for this approved missing-validator gate.
+
+This approval allows only exception-related public-safe policy/decision/report/receipt and inventory updates. All 263 implementation hashes, 24 overlay hashes and 294 private-only exclusions remain fixed. The original validator was NOT RUN; no pass or replacement equivalence is claimed. The old private candidate exceptions do not transfer. Strict whitespace checks apply to all public candidate paths without exclusions. Separate Git authorization remains required; no full AUTH-005, Lane C, production/release or scheduler acceptance is granted.

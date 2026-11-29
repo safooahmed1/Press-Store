@@ -1,3 +1,4 @@
+import { requiresImagePreservation } from '../../../platform/db/transaction-outcome.js'
 import { Router } from 'express'
 import { HttpError, sendData } from '../../../platform/http/responses.js'
 import { validateRequest, valid, invalid } from '../../../platform/http/validation.js'
@@ -69,6 +70,7 @@ export function createAdminCatalogRouter({ database, config, appOrigin, storage,
     admin.use(`/${path}`, resource)
   }
   admin.use((error, req, res, next) => {
+    if (requiresImagePreservation(error)) return next(error)
     if (error instanceof CatalogError || error?.code === 'DB_CONSTRAINT_FAILED') {
       const code = error instanceof CatalogError ? error.code : req.catalogConstraint ?? 'VALIDATION_FAILED'
       return next(new HttpError(statusByCode[code] ?? 422, code, messages[code] ?? 'Catalog input is invalid'))

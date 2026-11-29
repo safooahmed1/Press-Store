@@ -1,0 +1,33 @@
+{
+  "status": "Public derivatives; never substituted into original private manifests",
+  "documents": [
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/09-SEC-03-offline-report.md",
+      "originalPrivateSha256": "c850e0e4d3ba4a991fd9006a25c793a21f6d285ddadb2862322f00b5151bf067",
+      "publicDerivativeSha256": "170443e69fd04d723b6face37d0a4565ddab324befd5d464b0024117f80f0b9f",
+      "byteIdentical": false,
+      "originalPreserved": true
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/10-SEC-03-mysql-verification.md",
+      "originalPrivateSha256": "6bb166a63024bda76b18b9d07eda2ec35a61b3b095fc1480f8f8e88eb1f99307",
+      "publicDerivativeSha256": "fe79b38b47fbcb3820a87ceb4c9d77fc7bc2fd73e6b8c213fb262c8fb2ee63ac",
+      "byteIdentical": false,
+      "originalPreserved": true
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation.md",
+      "originalPrivateSha256": "9779d10da72caf1694d51754ff5457c00c6c20147c59021d48c25bc2e72f6c31",
+      "publicDerivativeSha256": "63356152f1ad762a36ffae2b10bd6145c9e78ff3de101b2ca7e067ced6ae3e4e",
+      "byteIdentical": false,
+      "originalPreserved": true
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/verification-matrix.md",
+      "originalPrivateSha256": "3b5fdefa4a7ac9ef070e50aecaf40996b6080e7b74da05dbc01c2c914b713324",
+      "publicDerivativeSha256": "6e40e2c7ce2221b00b4a96801fc0c85b51fbd7932a89d9e8dac9d807c6d174fb",
+      "byteIdentical": false,
+      "originalPreserved": true
+    }
+  ]
+}

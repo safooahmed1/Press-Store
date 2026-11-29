@@ -18,6 +18,7 @@ describe('cart live CAT contract through discovered app and disposable MySQL', {
   skip: !localDatabaseTestsEnabled() && 'Requires new isolated MySQL; never an application database',
 }, () => {
   let fixture, database, root, server, origin, adminCookie, image, categoryId, brandId
+  let persistenceCustomer
   let sequence = 0
   const password = 'Test-only-cart-password-123'
   async function start() {
@@ -101,6 +102,8 @@ describe('cart live CAT contract through discovered app and disposable MySQL', {
   it('discovers protected cart CRUD using real catalog data and preserves customer isolation', async () => {
     const owner = await customer()
     const other = await customer()
+    // This customer's cart stays empty; reuse it later rather than exceed the shared peer's registration quota.
+    persistenceCustomer = other
     const item = await product()
     assert.equal((await request('/cart')).status, 401)
     assert.equal((await request('/cart', { cookie: adminCookie })).status, 403)
@@ -173,7 +176,11 @@ describe('cart live CAT contract through discovered app and disposable MySQL', {
     assert.equal(cart.version, 2)
   })
   it('preserves the real cart across logout, login and application/pool restart', async () => {
-    const owner = await customer()
+    // The fallback also supports running this case alone with --test-name-pattern.
+    const owner = persistenceCustomer ?? await customer()
+    const empty = await success('/cart', { cookie: owner.cookie })
+    assert.deepEqual(empty.items, [])
+    assert.equal(empty.version, 1)
     const item = await product()
     const original = await add(owner, item)
     await success('/auth/customer/logout', { method: 'POST', cookie: owner.cookie })

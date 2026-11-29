@@ -118,3 +118,11 @@
 - cat_005 adds curation_version to CAT singleton (default 1, positive unsigned integer). Existing CAT create/update/setFlags/delete writers hold the same lock and advance it whenever selection membership changes. Nonflag edits retain revision; accepted whole-list PUT advances it even for an unchanged set. Existing product-version/string contracts and single-product setFlags interface remain unchanged.
 - Global revision conservatively conflicts even when the other list changed. Product flag changes advance those product versions; stale product editors cannot overwrite a HOME choice. Deleted products cannot be selected; unavailable-but-existing selected products stay canonical selections but are omitted from purchasable public projections.
 - No prior migration edited, no dependency, no full CAT/FE/INT acceptance or publication/merge authority. cat_005 and all tests run only on newly created disposable databases. FND ordering/interruption recovery rules remain unchanged.
+
+## 2026-11-27 — SEC-02 coordinated backend authorization
+
+User approved SEC-02 only across FND transaction/storage/necessary observability composition and CAT/HOME consumers/tests. Exact baseline 9e1a283ee51ef325ea9a8b390c105faa4e4960f3 plus independently accepted SEC-01 source/test overlay. Branch codex/sec-02-image-commit-safety; original worktrees preserved. Conservative preservation takes precedence over orphan cleanup. No new dependencies, migrations, frontend, live MySQL, commits, merges, pushes, deployment or SEC-03. Formal feature/security/release gates remain open.
+
+## 2026-11-30 — Public candidate disposition
+
+Earlier pending/authorization statements above are historical. The accepted source now has the prior verified24/26/225 integration gates; see the public SEC-03 report derivatives and delivery security-publication attestation. No raw archive is included. The new candidate requires separate validation-exception and publication approval; no done/merge-ready or production gate is promoted.

@@ -79,3 +79,7 @@ Backend admin HTTP/MySQL/upload/version/security scenarios are observed in the C
 ## 2026-11-04 — Current accepted task status
 
 CAT-DEC-007 records user acceptance of CAT-002/CAT-003 for task tracking (2/6 total, BE 2/3); CAT-001 remains blocked. This supersedes earlier current status statements only, not evidence or requirements. No feature acceptance checkbox is checked; original docs validation BLOCKED / NOT RUN, full feature status in-progress, not merge-ready or release-verified. Both accepted implementations remain uncommitted.
+
+## 2026-11-27 — SEC-02 bounded acceptance overlay
+
+Required: unknown COMMIT/rollback outcomes preserve all potentially referenced image files; confirmed rollback and pre-transaction failures compensate; acknowledged success retains current cleanupPending/HTTP/security behavior; focused/offline and separately approved disposable-MySQL regressions plus independent review pass. Existing feature acceptance boxes are unchanged. SEC-02 full integration acceptance remains pending.

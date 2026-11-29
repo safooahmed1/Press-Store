@@ -1,0 +1,1477 @@
+{
+  "originalCommit": "77b81946846288e566e95e772b6b716fb93e26dc",
+  "count": 294,
+  "reason": "Raw execution and private-candidate preparation records remain private; not all excluded artifacts are individually sensitive.",
+  "paths": [
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/archive.py",
+      "sha256": "6dd26eea25d3ebd32d9184842acbfbb8a9165e23b33aae01ea905b22bfd0041b",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/artifact-sha256.json",
+      "sha256": "db6a076eaeab1ff4b7fda3b495021d90ad07b261eb113713e8dd166a1e7b16e9",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-after-focused/cleanup-and-fingerprints.json",
+      "sha256": "953877bde54c6f20cc08ed423adc3d51ed639bf5f120cd8f9e852e4f22db9a3a",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-after-focused/cleanup-capture-receipts.json",
+      "sha256": "f5edff8931f7033edf4859876ef74903049141e71bb50e029f1724f26ccb1c19",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-after-focused/host-listeners-after.txt",
+      "sha256": "2a8c2f8245795f6db7980ec9693a5f8775145e3f7d0ce3a2f1e9f9036de5b2cd",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-after-focused/host-mysql-after.txt",
+      "sha256": "1ee0d6445a7aa7750042597d1a3ed35f88cc3e108455cd22abfb90ac65a4a37d",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-after-focused/host-processes-after.txt",
+      "sha256": "3dad4a465722ab357c15ce4e4368ff77bbcd02bd7266bb9e51e3cdb86cfa58b4",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-after-focused/host-tcp-after.txt",
+      "sha256": "2560067f67a3edfc2f4ceb0298a8564a45583852f2be45c21961ffb38044a70e",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-after-focused/host-unix-after.txt",
+      "sha256": "9d0fc849de8056c5e38b56131d293b1af943e64f2c1c75ec0d9ed1ef62b90373",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-after-sec02/cleanup-and-fingerprints.json",
+      "sha256": "e5bdbaee38865a3f1796b0deeaa2f1d332cb023cd6f3d1c8de0aee7c8f35754f",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-after-sec02/cleanup-capture-receipts.json",
+      "sha256": "f5edff8931f7033edf4859876ef74903049141e71bb50e029f1724f26ccb1c19",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-after-sec02/host-listeners-after.txt",
+      "sha256": "2a8c2f8245795f6db7980ec9693a5f8775145e3f7d0ce3a2f1e9f9036de5b2cd",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-after-sec02/host-mysql-after.txt",
+      "sha256": "1ee0d6445a7aa7750042597d1a3ed35f88cc3e108455cd22abfb90ac65a4a37d",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-after-sec02/host-processes-after.txt",
+      "sha256": "4476006cc77800f64620c3080a46a1df567be560819c8011c9244107fd35ef07",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-after-sec02/host-tcp-after.txt",
+      "sha256": "b8ab96dc2be8614d46df90ad9eac6b155fc607f7e8b4fb5906f8961468a67774",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-after-sec02/host-unix-after.txt",
+      "sha256": "21e4d2cda80df9b8cd3b1245ec3b2cfa400171677b0702f4fee2b364d245dc17",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-final/cleanup-and-fingerprints.json",
+      "sha256": "eacb459f7da9b9675de485d5146a887933f1ab91832b9ff9366c8f96e5000ad3",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-final/cleanup-capture-receipts.json",
+      "sha256": "f5edff8931f7033edf4859876ef74903049141e71bb50e029f1724f26ccb1c19",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-final/host-listeners-after.txt",
+      "sha256": "2a8c2f8245795f6db7980ec9693a5f8775145e3f7d0ce3a2f1e9f9036de5b2cd",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-final/host-mysql-after.txt",
+      "sha256": "1ee0d6445a7aa7750042597d1a3ed35f88cc3e108455cd22abfb90ac65a4a37d",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-final/host-processes-after.txt",
+      "sha256": "6affa5984bc97c4a768ce3a8a2323969c2cca1597904ff6c152e5a9991dfbb5b",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-final/host-tcp-after.txt",
+      "sha256": "39e386ebdac65514790a31cd98bcfdc0a1a70b1ff411caf69e356da0212728e5",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/audit-final/host-unix-after.txt",
+      "sha256": "54024503bc8db7b3a2fc819d062e11677fba8a1d9ce59fc6b7dbc8251bbb8eb7",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/cleanup-and-fingerprints.json",
+      "sha256": "eacb459f7da9b9675de485d5146a887933f1ab91832b9ff9366c8f96e5000ad3",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/cleanup-capture-receipts.json",
+      "sha256": "f5edff8931f7033edf4859876ef74903049141e71bb50e029f1724f26ccb1c19",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/cleanup.py",
+      "sha256": "9057873d07e24220a9be5557af08478a8d43b78b939ae41382e5ea886d58e768",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/combined-result.json",
+      "sha256": "98f7178cd6e7fe87338347b658871a0f500dc8c0f5fc8ad09cec34c9460c48b0",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/documentation-validator-receipt.json",
+      "sha256": "3d5699a290dc32dbfa1dfaf8634f2ee4b47860d364f6cee9cde42491e2ddba56",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/documentation-validator.txt",
+      "sha256": "0d1e6389806de6719ad33d8f6ca20f4cdc59f9dc54ff4ec233d48ad121d4f6b5",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/driver.py",
+      "sha256": "5e7546c2a69cdd2fee7ca0e9162c27831a4511799955a2dafe93f2556b0b351c",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/execution-commands.json",
+      "sha256": "bedb47dff725638ae69ae9ce9301dff6e067f6b18ca6f7d403be0b89c0ed6ea6",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/final-assessment.json",
+      "sha256": "bf66ddc73f68fd83e770672fc3ace1bc995ce24a61cfda66d05837e1dc004614",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/focused-01.tap",
+      "sha256": "0c7fc5581f6511e80ebfca67503e9768e62c022fcb5b7e101ff3b582ac57e311",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/focused-cleanup.json",
+      "sha256": "f4766520dd50da16f662ec5a342dcb412e3485783cde20759aafe8854fdecf24",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/focused-evidence.json",
+      "sha256": "94f1c3d7f037e4b0af1687a0cbcc99f4e9fbf0e30294c6e462718540cbb4aaf7",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/focused-image-inventory.json",
+      "sha256": "9e84763a455db2c357f5a5269441ffc05452a9935573b4b3165fbed9012a86fa",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/focused-isolation.json",
+      "sha256": "888e4d5a6323fefc25e300614c18b0cfaa62840f36955fab113232b792be87a8",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/focused-mysql.log",
+      "sha256": "f49dda18f821e960775d4390e22163b25c0e282faa134fff46f5782ef729dccf",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/focused-owned-resources.json",
+      "sha256": "0ef80b65e8b1e3a6da16267794d6710925891dd9346fbebd410f05feb048f50f",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/focused-receipts.json",
+      "sha256": "1b4434efe3058008665f070b81f6c367c3aac30bfe54c76f7fdd4251edf212bf",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/focused-reference-check.json",
+      "sha256": "bfceedb6961830594dd40e20b852a4c91e3832c97d8cacd104dba2775700c7d0",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/focused-result.json",
+      "sha256": "dd6357db7e3f7756474cb3f4543e9c2afb29097d325ca1799b606f553cb82429",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/focused-selected-files.json",
+      "sha256": "8d17188825392968f17f16017ffa54486abe811ad8a820f5ed8682ded4a5ea09",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-01.tap",
+      "sha256": "63a7f0fa15d9e6646dd5f730e662c70c20a9db9934da0f5676d4f3200a350a4b",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-02.tap",
+      "sha256": "ec7350e053363ab03cc0ae96e67e8b0919adfa790b0e9e7fef7700a6bbef5ca9",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-03.tap",
+      "sha256": "c2833cb297b59a594a5b87c08aca19a5239f9e36f4cebb84dc88f33878b766ee",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-04.tap",
+      "sha256": "1425856ee1e531ab68b46e5b2027d854aba086654708bc7eea9f994ff260674b",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-05.tap",
+      "sha256": "bd7d25237a0ccc3151b240991b6aa12ec63126c518ca8dadc9c4971ceec622b2",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-06.tap",
+      "sha256": "3372a823ab502b5f7b2f907db675f83ada2791961224bc5d0eff80e054121052",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-07.tap",
+      "sha256": "9edfc21da7d186f34c94ca322855505b1ad3a7235f87baca869825e6675a1bdf",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-08.tap",
+      "sha256": "1d416587d732493f9b6278d72645bb98a756d00b323f8b6568583ca996cb9b4a",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-09.tap",
+      "sha256": "f9ae0e12b7eed6250466ad6a8610df97e4ad1a87f2e462e1d930720a07beb86f",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-10.tap",
+      "sha256": "43de50ad624866165092dedf37101143df2d18ab120f5fed83afd77fab2691c0",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-11.tap",
+      "sha256": "7b777f0208ea1e0bc73a589b593e008c69ff213900372951a1b3bda15251496f",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-12.tap",
+      "sha256": "d7e2c2e9554fd48e1ba8e20635b1bb8590699a66c578ef6e06c8125fcce77c95",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-13.tap",
+      "sha256": "9ba7fc492554050279ad550c8d4b349ec2b26e3e43b90b87edd7f62316f1c3c8",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-14.tap",
+      "sha256": "e021f30d5d3ae91208df783a8ce920e246dd834a2c1f83d63b77c1fc8e40ab51",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-15.tap",
+      "sha256": "e2c01411a62912f08d340ecf45a86985b86fbc948ffdb9ced2d78b464508bb9d",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-16.tap",
+      "sha256": "03b98309e007cae1e633187ac1b2d44025cf86424bfdc554146d3e4a9595d7e4",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-17.tap",
+      "sha256": "b8b5284063228d10a3fe45e33a1de400913602892d6128319765818f0ae26e1d",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-18.tap",
+      "sha256": "288d56a64dae8d03a406b7f0158130ac0ea399e32f41ddd1f4becfc08aaa8966",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-19.tap",
+      "sha256": "f1069fb276a711441e57b7636d9c2f2098259705219ff728c2e35a760142a3c9",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-20.tap",
+      "sha256": "407bed98a54b9e90a3f5dd4d43963421f3df88696c16d8fb8c8b8943360553e0",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-21.tap",
+      "sha256": "4393b6f3cc9b7b33d99246861caa6c60ab1e8564029c1aca8c1d375423b975fe",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-22.tap",
+      "sha256": "a39dff4ea7c8f200d86ac3ef7c8b6847a8e867c88b23b365d59b1aa13bfd72c5",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-23.tap",
+      "sha256": "212345526cb60609e0f48400a09a04e36053ae216db0522e27411ef49bc03236",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-24.tap",
+      "sha256": "4f1eb0a1dd2da80a25ea09e95d8e7aae6cffda7d1de05a25800aa6a0a7d3d685",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-25.tap",
+      "sha256": "dfeaa496bd53c6d86159ad022fb01d7becc167a15d6d68c3df866a549c5b68b9",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-26.tap",
+      "sha256": "21703d134985bcbf513f388dd31be77d37fc39343b68e98f741efd6490d8dd46",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-27.tap",
+      "sha256": "a85860325378533577324010c069bfe3ddab5398897165bef983eb22b02da90e",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-28.tap",
+      "sha256": "0b835db7ef3ef906d7dd3bce9286db3f9c3aed8495e1014c76eaf2103058b35c",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-29.tap",
+      "sha256": "2a436f3812f770d95b175448227f50718b99ead27263bb951493332347c1c637",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-30.tap",
+      "sha256": "7ce4344c3ce37fffec4884106028cb8b33a2a79bc0d0a7545f970a26667f51a3",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-31.tap",
+      "sha256": "09352d68b1ea1c608b9d59016464f2401e2311a2e3254be822418cc5bba270a3",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-owned-resources.json",
+      "sha256": "f368633f34fd67d115316d5d3cadd60e8b71272637a4f1f2b0efeea90f4b9f51",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-receipts.json",
+      "sha256": "9179aaba650a52a091ef6f999606303dc9fe041d1eef278ca4e369cae7c621a2",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-result.json",
+      "sha256": "f3fe59432ba7ada4b9c2d8aa8be0271eb2151e66a4998cde916ff836069046a9",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/full-selected-files.json",
+      "sha256": "4a570ddfa4010092739ab2b2905403346a6abce25bf63990855cf6a8e0dcd216",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/harness-before.json",
+      "sha256": "ff32b00fb8689ce07dfb8c5c1ce3a96d3ea489f7f885fd261335fbfe87158af0",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/host-listeners-after.txt",
+      "sha256": "2a8c2f8245795f6db7980ec9693a5f8775145e3f7d0ce3a2f1e9f9036de5b2cd",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/host-listeners-before.txt",
+      "sha256": "2a8c2f8245795f6db7980ec9693a5f8775145e3f7d0ce3a2f1e9f9036de5b2cd",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/host-mysql-after.txt",
+      "sha256": "1ee0d6445a7aa7750042597d1a3ed35f88cc3e108455cd22abfb90ac65a4a37d",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/host-mysql-before.txt",
+      "sha256": "1ee0d6445a7aa7750042597d1a3ed35f88cc3e108455cd22abfb90ac65a4a37d",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/host-preflight.json",
+      "sha256": "1ffd9fcb25a4f6c2726648688bacb5c9ccedb7f0881227d3fa6a2d462782a3b2",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/host-preflight.py",
+      "sha256": "ae1b547a64f9c22ecd24644490d8f5b6201a7b107d82bb591a0d165c86e9b291",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/host-processes-after.txt",
+      "sha256": "6affa5984bc97c4a768ce3a8a2323969c2cca1597904ff6c152e5a9991dfbb5b",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/host-processes-before.txt",
+      "sha256": "010c74834a08e7422ea5d2e4ddae98296da2dffc6817c8af7b25c217d0160bc4",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/host-tcp-after.txt",
+      "sha256": "39e386ebdac65514790a31cd98bcfdc0a1a70b1ff411caf69e356da0212728e5",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/host-tcp-before.txt",
+      "sha256": "a0c008f6280d7eb35bba681c9f16944bda29ff52f8c9468c6216ee8c36617390",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/host-unix-after.txt",
+      "sha256": "54024503bc8db7b3a2fc819d062e11677fba8a1d9ce59fc6b7dbc8251bbb8eb7",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/host-unix-before.txt",
+      "sha256": "b7fa84dc15d93208840874cbc1274c8648c924ef9d5039a53e87156037cf0a45",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/identity-before.json",
+      "sha256": "872d2dd0f5cf42cc2e9a11917144804bdcd8e94e5391bf2b56f3d4d4435fe0b5",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/independent-review.md",
+      "sha256": "a8f88d826b1da1b539af604c13d71cc7fdb4ccdd82f0e212892fcc5fa9b36710",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/interrupted-job.mjs",
+      "sha256": "711d98936952f5e794bbaaa7913e9946622b1b4e5b0cb4cbf7249cadcf89d262",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/interruption-evidence.json",
+      "sha256": "6799223d24e53abe96acadf86258e3f6eac4a3c8badaa8191fb266470b4c9268",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/safety-preload.mjs",
+      "sha256": "4598375906d7de8a61c5d8c93808351182330e8b192c1b0a50e63ef08700a095",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/safety-registry.jsonl",
+      "sha256": "e1d351ffe416db52f5ffd06155e9f15203164e2904cdb8e6fd04b28aa2a7eb4c",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/sec02-01.tap",
+      "sha256": "84d236f384c5d9599f0201b2030cb70bb679003d215147e4c6ab3c531f7a9e0e",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/sec02-live.test.mjs",
+      "sha256": "3332a9ba1bd586df9bb527f47eb5cccd33efd1b35c89bcaf227dddbbae93e57e",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/sec02-owned-resources.json",
+      "sha256": "155fe5a212777306b152e7452d2e7e2c77fbda4189df4dfbc312c6104217e02e",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/sec02-receipts.json",
+      "sha256": "604b47079be2ad8dca129db1036fd10ba94edcc97a2a0f1045abdd73abd42259",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/sec02-result.json",
+      "sha256": "67765add1ba0c105deb0afff3ed98def73a2e208a8327a6613c3119c097e962f",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/sec02-selected-files.json",
+      "sha256": "286d97aeb87a51d4d2d3013376308bd68fe51ce4251a54cd14c9d1be32000287",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/sec03-cleanup.json",
+      "sha256": "9c530fcfef6315fc3d8e720214733bac7218cc556cc90aca7ff7dec596a0e350",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/sec03-evidence.json",
+      "sha256": "e424d43f86666a008e3e42bf82f668b129868372b8b16e8e0394e8268f719100",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/sec03-index-plan.json",
+      "sha256": "6eecd07cc10ebe78279df56669e9402a837ebe7cb335eefbfacce37c6d900b84",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/sec03-isolation.json",
+      "sha256": "82ac0b8f3c6edd35c4b25fd8b001ad554ee68f77ea17df5ac991ead0f88651b7",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/sec03-live.test.mjs",
+      "sha256": "275cafa44cf2dded3a43df871d6ace97c021ec4ce57c1254f9424d89e56f0eb9",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/sec03-mysql.log",
+      "sha256": "09795a2e7c9b877e0ae3e429055cac874cd5c3021a8e49c7e4f3e9829d3beab6",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/02d4c9cc-138e-418a-a26c-acb3e1dcb7c9.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/0fe86052-8012-46f7-9e25-80a84e6b2562.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/1966a685-6621-4edc-be6a-2a0aeabfbd71.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/1e2da31a-8fe4-43ac-b814-38e3e7d332b3.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/204a0af1-b82c-47b8-b7e8-9a3264700682.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/2831b497-23c5-4685-94a5-ebec7d0f46c1.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/297daa6c-ea3c-43e7-aa4a-37b7e8e68628.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/2981dbd0-1739-4f82-add9-d3c5adf07c10.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/2d4a5c4b-acc2-4c52-ad1d-cf67688432fd.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/3b18c85d-2971-4340-aed5-ee290a9c1c85.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/45acf1a7-1491-4838-b44a-c98c0087fe22.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/472648e7-b12e-4d34-a7f1-e8f14b12ad3c.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/4747d091-1465-4ebb-9a78-544353ae105a.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/4e3ff99e-ba47-4432-ad66-e1564aaa595a.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/5435a81a-bdcc-4a45-b5ce-a63fc7ea23c9.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/54f226b0-dce4-4349-a71e-79e5173e14af.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/5ee58675-1849-43ca-8e7b-7260d44dfc96.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/6ca96f76-ffaf-412e-a681-241ecd285f85.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/72ecc950-8c50-4b64-b3da-4053b6938708.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/73f77156-cad1-45e8-ab42-60be3af18be6.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/7507e329-c239-416f-864d-253d21fddde8.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/76f7954f-fef3-477a-9547-c237f43113fd.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/78957302-8d5c-4709-af28-12d6d45c6362.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/879833b8-39c4-41f1-868a-9de08c98f467.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/91d90e5e-0ccf-4dd1-8f2e-06d71646da51.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/91f6a11c-5caf-4469-bc04-f322d6e5c49e.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/9b9ca760-634f-442c-a03f-32fad327be0a.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/a63af0ca-3d94-4a09-9148-b1c007b80b2c.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/acdf68ab-36bc-4f58-9d3e-5baa0b53252e.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/afe40c15-98c6-408b-9e3f-649c9aacc450.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/b3ebfd1e-5180-4cdc-8e79-b54d90a3370f.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/b45d767a-9185-4537-a52e-f5ee8e9ab751.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/b8bbd0a2-2c19-4d6f-8f6c-610512d676fc.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/bbf99ad2-5448-4599-9ee8-6a931149c259.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/bc62e190-cdc5-4b2e-9722-11e9cee130d1.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/bd98f66a-2898-4122-a132-c4723fd443bf.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/cb7e9b73-e0de-4499-827f-11f4255424a0.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/ce1a30b0-dd22-4a98-83e0-db890d9a809b.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/cf87e175-e8a0-4d0e-9af9-cd46f727cda5.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/d182296d-7e07-4f35-a820-5276d327227c.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/d6475b7f-1428-44e3-ba05-d1e63cf05a9f.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/d99cff74-e666-435e-9c07-ba629ed0c6f3.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/dab16260-99a5-475d-9d6f-eaf394afc7eb.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/e7121224-b3e2-44a1-8fdd-8d045ff5983a.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/e7579644-e8cc-4754-bb21-c14d4e7afad4.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/eac15b2c-8912-4390-a90d-0463d755b352.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/f105ef21-1cf2-4fdf-9996-d4a5cb4d6261.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/synthetic-image-evidence/fd20283d-a612-4526-a80e-4f3732f9c6a0.png",
+      "sha256": "2efe2b1fb00e6b67b4ac69174a907af2788397970225bf1de75c2921a9ac6435",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/temporary-roots-before.json",
+      "sha256": "52c0bafc5b18bc13f386f4a72f790d9c22705758f5cf43d73ddd4b76e89fe64e",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-mysql-20261129/worktrees-before.json",
+      "sha256": "5d723c0dd0c24f73e383d357d6ae7819536bcd6ba4e7b51f26e6596f1c7d8304",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/artifact-sha256.json",
+      "sha256": "7471148a85ee68b7ce5277bf9aadac97e67c1f97fc3b4615d9b0eec8214a097c",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/01.tap",
+      "sha256": "24cf6ae79f87ae8a29e29a683494104e4f1c9d7df33fea0b5006357b7b075560",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/02.tap",
+      "sha256": "07c16cfa7462fc051813b757110b5ff53ea499c478827b3d14cdc096b80a7822",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/03.tap",
+      "sha256": "7eb4e1ad753f240c63088ef910f87385efc99f46bf7bee11db9d318a282a61c6",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/04.tap",
+      "sha256": "ef56214049c90dea581c024a3f3529cb271e07afec0751d73158fe8199049d60",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/05.tap",
+      "sha256": "9c29f39f48c50dd833e0856ffd08603ecaef2514be12144e2c34eb53703e1cf4",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/06.tap",
+      "sha256": "7153d0a39ee7655d8b1ad390b2fb4a0dc43f1f8779e25b7d1ae8613a122ff762",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/07.tap",
+      "sha256": "6a8895a21bccd5766045021099e2c52463fe52d16c7d0c9d86c57b8d7e28403c",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/08.tap",
+      "sha256": "fc07b66a84dd1d94209bd87d665aae46ebeae0878f4d092ceba514026da13019",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/09.tap",
+      "sha256": "d0de68c858c109fd2a74d7232e3546cceb6df6b5d379766202ce66ef75eed210",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/10.tap",
+      "sha256": "f56cade32f9c12865f8e02ba4465f55ddad693a4ce75a47434d397db61793caa",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/11.tap",
+      "sha256": "831769500a4a8943505ac1b25f032e2d316dc7cdbbc0565e8c5c11e48525012b",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/12.tap",
+      "sha256": "16e52241a234c27df757163f402e2ae2344cbed1c2bab3935807f18ac9ad14eb",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/13.tap",
+      "sha256": "abd506addafb3f21c0b36f293473562e1f4d74624ce00e95a37aac9f5b5fbef0",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/14.tap",
+      "sha256": "8d2156f7086fa5e65698a4f4b43c720afd8c4343f71eb9f115f6bdd7b5318d47",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/15.tap",
+      "sha256": "42cff88aaa446c52c0cdb332fdd630f9118407a9c594be67c7edfe2a4568cce2",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/16.tap",
+      "sha256": "0227d4b281d7cfe70e4c0a535a0fafbbf4e1ecac083cdb91c07611c0f93a953b",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/17.tap",
+      "sha256": "5755a591cfb243843bc63779c36a8dd308bb50da99b4b78d4b3386918a7af714",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/18.tap",
+      "sha256": "377fc0f5950310c5ec7eee42d960e17caf36740661eb6c1064135c621c3dd2d0",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/19.tap",
+      "sha256": "ec5cc952d55f32e2b9eda620b3cf425058ced127e53ef6076b1bb4bafb0d85db",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/20.tap",
+      "sha256": "cbce2bf07c76df097e1ac768687b2895d6a9f27ac3393842aee27571d68239b1",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/21.tap",
+      "sha256": "30492a9edf73d5c15dc65295cda9de2dfa82ac450d533f0bef6d10421a9ecc8c",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/22.tap",
+      "sha256": "cb250fb739e4dbb1d64b7f097ba42788ccd7099af6dcb98c50cc886b09a2f351",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/23.tap",
+      "sha256": "33cc19c59f75b8957333e043c3277572e02e79bac63105ca901d47a311cde699",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/24.tap",
+      "sha256": "da7371d8db92193a902a5d3f6a19ac075d5e93937620c3bf878b563463e13834",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/25.tap",
+      "sha256": "366bad7f560bd8f813b093b6cada0ba7dabda311f262b1937e627e53ed3ebb47",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/26.tap",
+      "sha256": "4603fc9a452e4c2296ae92c912b882f811d71f97ffd10ee7bca01ca7bf081195",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/27.tap",
+      "sha256": "c49c0b10fe055f7270630d969c4b352f19522ff7528ae84a5ae26f325e62a895",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/28.tap",
+      "sha256": "4c8815980472b5189f5a7740fba78df3cbfa61d723bf09ca19300a5fee5824ba",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/29.tap",
+      "sha256": "3aabff40e0ddac55f2b288e2216127ac6b041b6f837eeba2a30d3497d8899d58",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/30.tap",
+      "sha256": "19f4110f1ee5637f817c620929b0b8b09c73e26a2f77a67766446b9f299a7f39",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/31.tap",
+      "sha256": "fff172dbee0e5b45fa7be8cccc1ee4871256e77b388eb15c751226774ed25d8f",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/32.tap",
+      "sha256": "0a246908ebd521012b4fcec0edb56b196b4ae2adf44f905c36e4d47f419987ac",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/33.tap",
+      "sha256": "5ee588e5cf2513cabd1df7a0922bc89e6e5e88bd21b2d569ab10046107cb73e6",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/34.tap",
+      "sha256": "9a30a17091a71f11bf098352bb7928fed89b0b8ff7c1b86ec944e7ce5e436fdd",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/35.tap",
+      "sha256": "df78bd1d1c549d6c02bbb416e318ac379660390dfcad265cba3531d5b9ecadb6",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-receipts/summary.json",
+      "sha256": "77d62eb134982f634884e308609f2c862624e2f6b3e8df18419b3b9443bbe647",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/backend-unit.log",
+      "sha256": "cf81ba5d0170b995f9526c556b099b2a6632be559c64ef9c73b7adb0d684b428",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/build.log",
+      "sha256": "9200f5e4de8d909f05de8ccb503fac97ba9f738555c85d52aec9f2e2a94595df",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/check-receipts.json",
+      "sha256": "15737af60e7aba77ff543d781c04b2dbf514a7471389d6330425db4a6437da3a",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/checks.py",
+      "sha256": "b70d1fab6ee7914e91a26b0a0317fd6cd9ef0eb651e750120e5126ae7a2dcb7b",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/database-free.log",
+      "sha256": "7d3d4559bd7a281c5a48f8364a56f47b11c865c7bc9975a48859fcc619117132",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/diff-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/docs.py",
+      "sha256": "cb5c8c09cc7858766dac0895b5835cb1752fe0cdd335ff2212cae1d2011691fb",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/documentation-validator.txt",
+      "sha256": "af69c1d14e0af8d5d3634abbc35e4849bfc5c9088427dc205efef9eb536b2b0c",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/finalize.py",
+      "sha256": "5ebf344105e23d2a84082a5fbafa5cc7cace4f15b5eaca3b23976118be9c6d1b",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/focused-final.tap",
+      "sha256": "cc011776288e4ec0cabd5d4a27d07d59d4351a22949a23ad16fe979fd10aa0a1",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/focused-initial.tap",
+      "sha256": "eadb3e587e8aad6d48830bbb86364893db0080fad21e1f33ba90c1a72e4d9c00",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/full-unit.log",
+      "sha256": "961aab53452d9067c7f3961cc65841a9f0a792ba99340748901ec47f0fdbcacb",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/implementation-before.json",
+      "sha256": "0a179e61c73f2d4a9fbf05c87a10939c5644111ec873a33fb5ee1eb8c7d0c2bf",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/independent-review.md",
+      "sha256": "a82c968acb929939f870ab6763f248612abf3b7c2d0943ace42e535f1933cade",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/integration-receipts/01.tap",
+      "sha256": "6283eb5a76291d34ec9747568d10941f6a070b1294197d3bb5063b7ae56664ad",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/integration-receipts/02.tap",
+      "sha256": "10d9dd1f02a91ed9f3bb39b8070d5b28c7cd31dd6108a8424cc7dfcd06002086",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/integration-receipts/03.tap",
+      "sha256": "9913694daec1e73b05efd0f41624cffbdb9070154f411acb1b4feab340d1fe34",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/integration-receipts/04.tap",
+      "sha256": "4162b6312f7acbf8b6c841dc4e94a0df1f4301c823911f658e22b85a8a5961f2",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/integration-receipts/05.tap",
+      "sha256": "ebfa5558ca144b00cae98427b98c41c6ddc746f7fb9428d87aaadd0734015058",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/integration-receipts/06.tap",
+      "sha256": "9339e90497d9a36d2cb18444cff8cf40680c251f8d9825ac24ab67b19775f08b",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/integration-receipts/07.tap",
+      "sha256": "5eb979b40fdc5ac66ca78fc835eae5cc2cde257c35d8cc9b9965b410100410fa",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/integration-receipts/08.tap",
+      "sha256": "366217264fd485ff341b9ab2f573a65c4879c1844a8f6d54856e4f67542a7d95",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/integration-receipts/summary.json",
+      "sha256": "3f3f3fe6bb6d986784b1ea74804e598d58d0f96b436d99823eefc5977093a281",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/lint-initial.log",
+      "sha256": "70ca44dce39fe7dd150944f48a9d9f0a1a599e5bcb99ba497d531349e64010ee",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/lint.log",
+      "sha256": "70ca44dce39fe7dd150944f48a9d9f0a1a599e5bcb99ba497d531349e64010ee",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/npm-test.log",
+      "sha256": "b8425e6555654b9ee3b73f4329df75dea7903c30d2b5ede26c3d6f4686f9cc7e",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/prerequisite.json",
+      "sha256": "b79a7d015105c2e41434c5399c8fe4fdaf384bb6b6287ae67389179712e4d57d",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/preservation-after.json",
+      "sha256": "5bbc97f1944bed28e70cee40a3ef1a85d43d965f0c473acb136873685f1f586d",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/publish.py",
+      "sha256": "7206c9fcd21bd9bc5df92810f2c6204a7be545a9a04d3534d18cc35e37072c62",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/transfer.json",
+      "sha256": "c7c2f4af6146fcaf5d8d97291fd96349133b19cb45f1188745795cc81418fa08",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/01.tap",
+      "sha256": "d8ecc239aeea7730b0d5f4efd60e26018b87755bbcdb65dedd72157d3c656a16",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/02.tap",
+      "sha256": "35d78268519ebd320c3c49d9ff06486458a944d479a756daa9c09e53de04ef4f",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/03.tap",
+      "sha256": "dc97d3ff9aa576b2c50053b23d58cc0c582b8093145233cc5e5463d7d22079b6",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/04.tap",
+      "sha256": "5ec4488a1daba14050e9f2e6d5e3cafc9c9a1f08407b3ff2769bb7ae5fdf583f",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/05.tap",
+      "sha256": "b1e57c44dfc370b12b9605c6265066c2e10b2747fe07ab236676c63d58c033d7",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/06.tap",
+      "sha256": "433e5928d7c8750ae9026ff5f1c866586f09854f8950e3b725c5c038bcf97e44",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/07.tap",
+      "sha256": "51737220d210740fb35dc6259a52e6a9242f4f1a7b2b6aeae66be6e878c63aae",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/08.tap",
+      "sha256": "b3a755971d062ae0e98a78e9388a76a83623b6f3a951366b762f7a65037c7e9d",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/09.tap",
+      "sha256": "bddf326d7592ae5cb907a493d9477b71a15551f47f386400852a7a6e9cb939a1",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/10.tap",
+      "sha256": "0c3554e7dc7aefb717b8f48a6c198885873230e2536489e04e80a06d7878d40f",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/11.tap",
+      "sha256": "6b5884e51341042fc8ff8cf498e484c2fdd7f16d784aa31efbca924e3c1b5999",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/12.tap",
+      "sha256": "c39464206202aaa641d518a1fc14c44dfa783b231c1707ea77d12fc09fa0410f",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/13.tap",
+      "sha256": "44c2c136441af16394167d180b9049a05ae8983d421e1ce5cf6cd45af402d001",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/14.tap",
+      "sha256": "38ef3fc3afd8f1936559ce86812655dfe83f6bfccc072869ab48ca300793f940",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/15.tap",
+      "sha256": "c3078f54428528fe630d702f194f5e99cb20caf854c226103e2df454129bc56e",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/16.tap",
+      "sha256": "7ebc1832abad05fa543098a1cd7f939aec017d2f153df75bcab636dac3bb46ed",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/17.tap",
+      "sha256": "2f5af4eb36ee05c76906aab7235fbc03491d060541b4502eb7368a2b7b512912",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/18.tap",
+      "sha256": "806e2c3f046f9fc61ea7ecc067ccb10734136a43b45aa74a227455e260cfe4bc",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/19.tap",
+      "sha256": "962b3da143cbc0f610f2167f94809de5ab5c8200c831f436ebffc33007431f98",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/20.tap",
+      "sha256": "8cf69d23399293c5c13014753273d1583acffdc78b3577809d230f957f0017a5",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/21.tap",
+      "sha256": "a6f90ed3befed0a8a6c67bdcb22607c665e343f98abed42be6da90e173af3b93",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/22.tap",
+      "sha256": "11f7694d6299cf5683649add22302a0f1a5048735ce103d550061183f565e206",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/23.tap",
+      "sha256": "c39dc1f9f95394148f50bdc22a44a4f2803b2060b4207ccd0295069866029d1a",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/24.tap",
+      "sha256": "7ac3bfa8b6c076ac5ea9d5b46bc82f4d92236e75fc6d28f2a8829687744138c0",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/25.tap",
+      "sha256": "7b2a3b03429b0868894edcb79f6c0d26d919731d81ea6a594f54cffe7afd9f56",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/26.tap",
+      "sha256": "9f95be035cd9667ecd019429f44eba487650963a26240c90e3fac099153d3d39",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/27.tap",
+      "sha256": "a7ddbb20a4e98e1b3ccbf60668a6d149fcd3bbc88e29241591f360b40b21c8e1",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/28.tap",
+      "sha256": "640b29f36ac6b4a23ee87c874fe7a3a8ad963b04367be46199230784da9c2ccd",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/29.tap",
+      "sha256": "1ab060d1de736e1cd81fd2a95c4e0fc54aae99564f5ef56abefd1b7a62f8299a",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/30.tap",
+      "sha256": "44397bd1ef1fccdd9a85e75a3b7808d401beb5844bf585df7e4d424ab231778c",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/31.tap",
+      "sha256": "4c6a542739dcc0487a6b2ac65fb3c8e3f719d65ec760379e8214be0c5579d070",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/32.tap",
+      "sha256": "1122957421306324b5e8a6b5255dbc6a94f9d0abc08ac1c452ea671f9942964c",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/33.tap",
+      "sha256": "ef1395a6fdcdf5feab58819c8b66fa104bd8e8437b4ce18ea3111f89ddf0a25c",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/34.tap",
+      "sha256": "ad82857ec53b48c1167b6f5962f5154c751082466f580b29a067dbc7ad6bc9f0",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/35.tap",
+      "sha256": "58eb1ddd35b2b4d6e5e77d29b260789d89e84c60a3749edac40871aea49f438e",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/36.tap",
+      "sha256": "863dd9c3541783cee34e14577d831371e345df64a2b7634b77b0b3902359ca8a",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/37.tap",
+      "sha256": "d5edbc4ded0ad4633b386b03d303c546b5b8856773116fce0a45cd4097c074b1",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/38.tap",
+      "sha256": "8d4de2f4234f6efe4b62db42f534b64baac3279d3c82e30d819d801110656ad2",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/39.tap",
+      "sha256": "aa1b51306dce9f6704ac3a608cbbef105af2f40099db340120ec0072c16e4c1a",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/40.tap",
+      "sha256": "81265c76f804b0b00c71fe346376fb2fe41eb79726042ddef54cb0d115d1014d",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/41.tap",
+      "sha256": "1fb002dc254b1eb93cb3aab61e28149e3e1132fa5196885ccc26a7eb70366177",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/42.tap",
+      "sha256": "7f28daa1e0bc5d40192fe8bd4fb60811f0bea274afe1c1129e3243e0bdec96c2",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/43.tap",
+      "sha256": "2bc05ca1f992a12c3758223929dff95f3ab4f28660c82a95bddc21930e4a68ec",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/44.tap",
+      "sha256": "f9b78aab7d03e5b44aba43e26addd227e07d339605ee1f476af0a40f9e64e2a7",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/45.tap",
+      "sha256": "27778966b5d11e5eeaa8c523d9526051694bcfe714c24274d477482abe00a750",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/46.tap",
+      "sha256": "0c3e60b7366166bb6916a0a14b2b2acaf184c589f5698ae38d01e8e93eedbb17",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/47.tap",
+      "sha256": "bfb6ba0562a50455f95b59c28c48a02a3f733623071da481f4eecfe2821a5b71",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/unit-receipts/summary.json",
+      "sha256": "80a5b3535c5f7dfb06927c77d6f25d45c500b8d8721d5875a42c2bc44575682e",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/verify.py",
+      "sha256": "2bab79ef1ad4015cc7b1fd492f694413e4edddb85a72cd872146b3c09fd779db",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-offline-20261127/worktrees-before.json",
+      "sha256": "0ebc68f075b79baabc4228f6c23da139f6ec6db9e5abec03f0fa5e16c2c5da3e",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-resume-20261129/artifact-sha256.json",
+      "sha256": "d2c0793426ab7303ad0d1f70975f22fafd6d8e51da6143575e16844eefc46761",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-resume-20261129/independent-review.md",
+      "sha256": "6a41ffcea4c4c8782246a185f1a6378a6e15226ad7772a3003a72603b7026a5c",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-resume-20261129/resume-audit.json",
+      "sha256": "dce20de8075d7575ad3c20a3e7577586bbed25b7d568d3b5a5dc86d8850edc4c",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/02-FEATURES/identity-accounts/evidence/sec-03-resume-20261129/resumption-receipt.json",
+      "sha256": "18e0a7396a48e74578c985e5f40f5fe959a8a08571925aa7fff194b7d6f9847d",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation/before.json",
+      "sha256": "82442826550ba493e58d19bb9f26db2ced7996af27fc354b64711921df91c06e",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation/candidate-staging-manifest.json",
+      "sha256": "b26834cff1da461cba000dfec6e587e492b26c3e30839f24799156ca5afbd512",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation/documentation-provenance.json",
+      "sha256": "2ba4d19354a1346d31f5e4c985028afabd19bc833100a431b1e0d3fdb7adf8ca",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation/evidence-staging-manifest.json",
+      "sha256": "188e8ed5046d6ed63f3da2e3b1cf80d744d63b7a301533a1f1e95353e4e79c5c",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation/independent-review.md",
+      "sha256": "24265cad7e7ecebcd29b5c2bb6a5d297e91271902596636916c90ebdddc37df3",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation/reviewed-ignored-logs.txt",
+      "sha256": "62a07b9bc2ab6eaf0b38961ebad55ac914000735fb2dc66645c14c46adc88a9f",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation/staging-paths.txt",
+      "sha256": "c74d3e7df3e96ddd388f278024b6e336e0dee67d65bf65149dad980fe5ac766b",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation/validator-exception/amendment-delta.json",
+      "sha256": "5545a61211a702efa7eb16d80007133f6da3f89dea610a17bf1623b9601568d7",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation/validator-exception/approval.json",
+      "sha256": "3da59601408278cb2105f8fa79905b9e5befa9e9afb3e760269d40acae1e5426",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation/validator-exception/approved-pre-amendment-manifest.json",
+      "sha256": "416b8e398159d3ddb85b6414f96b5b7ff77e5e9c53a70db32bef73986f8c15bb",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation/validator-exception/independent-review.md",
+      "sha256": "9863ca60ebfc7573eac129be922ec2b551e07b6e472929043282d0360cb66f42",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation/validator-exception/verification.json",
+      "sha256": "da5b472ed9f3fa977d37674d3e72e72832b72df644cd753eb6d53a5901bf1cda",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation/validator-result.json",
+      "sha256": "04a5be48887c764b5f4487d5e853028cf9dc4a2fc0401a6642607dffba16595b",
+      "presentInPublicCandidate": false
+    },
+    {
+      "path": "AI-DOCS/03-DELIVERY/security-integration-preparation/verification.json",
+      "sha256": "7ef485f47b61121ab49850818aaa9a23ead42ff5b3be66b3e10d13875c2a4040",
+      "presentInPublicCandidate": false
+    }
+  ]
+}

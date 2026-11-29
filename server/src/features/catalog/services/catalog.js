@@ -67,7 +67,7 @@ export function createCatalogService({ repository, storage }) {
       if (!Array.isArray(uploads) || uploads.length < 1 || uploads.length > 4 || uploads.some((upload) => !upload)) {
         throw new CatalogError('IMAGE_LIMIT_EXCEEDED')
       }
-      // All file writes wrap the transaction, so insert/commit failures compensate every new image.
+      // All file writes wrap the transaction; uncertain outcomes preserve every new image.
       return withImages(uploads, (paths) => repository.createProduct(validated, paths))
     },
     async requireAvailableVariant(variantId) {

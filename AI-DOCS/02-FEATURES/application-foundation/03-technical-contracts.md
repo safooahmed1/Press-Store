@@ -285,3 +285,24 @@ Server descriptors may mount canonical multi-segment lowercase kebab-case paths,
 ## 2026-11-06 — HOME reuses approved nested mount composition
 
 HOME-DEC-002 authorizes reusing the exact FND-DEC-012 loader/test changes and CAT-DEC-009 resource-scoped guards/fixture-prefix changes from the SET worktree. /admin/homepage is an independent nested mount; CAT falls through for it, retaining guards on CAT resources. No SET feature/migration/business implementation, new environment reader, pool or dependency is transferred. Original SET work remains separate/unmodified, and full owner integration remains open.
+
+
+## SEC-03 — AUTH consumption and narrow JOB-FND-001 teardown hardening
+
+User approved AUTH as an additional consumer of the existing job manifest/registry/dedicated autocommit query/named-lock interface. AUTH job policy remains owned by identity-accounts JOB-AUTH-001. No registry signature, HTTP contract, SQL transaction interface or ORD algorithm changes.
+
+Contain a synchronous dedicated mysql2 connection.destroy() exception in runner teardown so it cannot bypass safe job.finished reporting. Mark the outcome failed/JOB_FAILED, omit success counts, and never claim disposal succeeded or earlier autocommit deletes rolled back. Existing release-lock-failure fallback still relies on successful connection destruction. Logging/reporting exceptions remain contained. Real mysql2 destruction is synchronous; unresolved disposal remains operational intervention, never immediate batch retry/reuse. Existing ORD runner behavior requires regression coverage.
+
+SEC-01/SEC-02 source/test prerequisites are carried forward from their accepted hash manifest, not by importing dirty owner documents. Their accepted contracts/evidence remain in the preserved prerequisite worktrees; no change to those controls or historical records is authorized.
+
+## 2026-11-27 — SEC-02 transaction outcome and image safety amendment
+
+Approved coordinated BE remediation; this section supersedes blanket rollback/compensation promises above for uncertain outcomes. DB-FND-001 keeps existing error codes, safe messages, transaction-only handles and no retries. Private error metadata distinguishes NOT_STARTED (no transaction start attempted), ROLLED_BACK (pre-COMMIT rollback acknowledged), ROLLBACK_UNCONFIRMED, COMMIT_UNKNOWN (set before asynchronous COMMIT; any missing acknowledgement), and COMMITTED. An uncertain COMMIT is never reclassified by subsequent ROLLBACK; its connection is discarded. Release/disposal failures do not replace a primary error or acknowledged committed result. Metadata survives supported cause/AggregateError wrappers and cannot downgrade a dangerous outcome.
+
+STO-FND-001 keeps put/delete/urlFor/withCompensation signatures and validation. withCompensation deletes new files for ordinary pre-transaction failures, NOT_STARTED and ROLLED_BACK; it preserves files for ROLLBACK_UNCONFIRMED, COMMIT_UNKNOWN and COMMITTED. Nested upload scopes preserve every published member of an uncertain batch. Owners must propagate transaction exceptions (or preserve their cause); no callback may hide a committed write behind an unrelated error. Callbacks do not perform fallible post-commit work inside compensation scopes. Optional onReconciliationRequired receives no arguments and is best-effort, including async rejection; default warning has fixed safe text/code. No paths/driver causes are emitted.
+
+FND HTTP composition emits a non-throwing database.reconciliation.required warning with server requestId and fixed IMAGE_RECONCILIATION_REQUIRED code for preservation outcomes. Public errors remain unchanged, including generic 500 INTERNAL_ERROR for ambiguous DB failures. CAT/HOME obsolete cleanup occurs only after acknowledged success outside new-file scopes. No migration, automatic retry, collector, destructive reconciliation or distributed atomicity promise. Recovery: 09-SEC-02-image-reconciliation.md.
+
+## 2026-11-30 — Public candidate disposition
+
+Earlier pending/authorization statements above are historical. The accepted source now has the prior verified24/26/225 integration gates; see the public SEC-03 report derivatives and delivery security-publication attestation. No raw archive is included. The new candidate requires separate validation-exception and publication approval; no done/merge-ready or production gate is promoted.

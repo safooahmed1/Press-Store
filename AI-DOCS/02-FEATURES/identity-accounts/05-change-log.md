@@ -119,3 +119,24 @@ CAT-DEC-006 approves transfer of the existing unmodified fixed-scope AUTH guard/
 
 CUS-DEC-002 adds bounded paging and an aggregate count to READ-AUTH-001 on
 `work/CUS-backend`. The customer summaries use the existing four identity fields.
+
+
+## SEC-03 — Bounded expired-session cleanup implementation, 2026-11-27
+
+Added AUTH job/repository cleanup contract, bounded fixed-cutoff execution, manifest, and narrow FND safe teardown reporting. Retains session/HTTP behavior and all accepted prerequisite controls. No migration/scheduler/dependency/frontend changes. Test results remain to be recorded; no completion/security acceptance or commit.
+
+Offline evidence: focused82/82, backend318/318, full units365/365, DB-free80/80, lint/build/diff pass. Independent review PASS WITH WARNINGS. Exact counts/limits: AUTH09-SEC-03-offline-report.md. Status in-progress pending separate live/operational gates; commit None.
+
+
+## 2026-11-29 — SEC-03 resumption handoff
+
+Verified all prior checks already completed (lint exit0), unchanged263 source hashes/24 accepted overlay files,116 original evidence hashes and12 existing worktrees. Final independent post-archive audit PASS WITH WARNINGS. No application/test changes or test reruns; report09 now records actual completion and resume audit. Offline gate finished; task remains in-progress pending separate live/operational approval and original validator. No completion commit or security/production promotion.
+
+
+## 2026-11-29 — SEC-03 bounded live verification evidence
+
+SEC-03 focused24/24, SEC-02 preservation26/26 and full225/225 pass; combined275/275 with no failed/skipped/cancelled/blocked cases. Independent review recommends PASS WITH WARNINGS. Actual index/precision/races/ACK/interruption evidence and strict host cleanup/system preservation pass. Implementation/fixtures/accepted overlays unchanged. See AUTH10-SEC-03-mysql-verification.md. Original validator and operational/production gates remain open; no acceptance checkbox, done/merge-ready or commit promotion.
+
+## 2026-11-30 — Public candidate disposition
+
+Earlier pending/authorization statements above are historical. The accepted source now has the prior verified24/26/225 integration gates; see the public SEC-03 report derivatives and delivery security-publication attestation. No raw archive is included. The new candidate requires separate validation-exception and publication approval; no done/merge-ready or production gate is promoted.

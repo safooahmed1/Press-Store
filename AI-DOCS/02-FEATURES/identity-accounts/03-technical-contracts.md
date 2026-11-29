@@ -68,6 +68,7 @@ Success response:
 |---|---:|---|---|
 | `VALIDATION_FAILED` | 422 | Invalid fields | Show field messages |
 | `PHONE_UNAVAILABLE` | 409 | Registration phone already used | Show safe phone conflict |
+| `RATE_LIMITED` | 429 | Approved SEC-01 request or password-work admission exhausted | Respect positive integer Retry-After |
 | `INVALID_CREDENTIALS` | 401 | Login fails | Generic message |
 | `AUTH_REQUIRED` | 401 | Missing/expired session | Clear private cache and show login |
 
@@ -193,3 +194,30 @@ order. It accepts an integer limit from 1 through 50 and a nonnegative safe inte
 offset. Items use the existing summary fields `customerId`, `firstName`, `lastName`,
 and `phone`. `countCustomers()` returns the aggregate count. Only the summary
 columns are selected for these reads.
+
+
+## SEC-03 — Approved JOB-AUTH-001 implementation policy
+
+User approved bounded BE remediation on 2026-11-27. Register auth.cleanup-expired-sessions through JOB-FND-001, outside login/session lookup/HTTP startup. The job captures the runner's canonical UTC startedAt cutoff once. expires_at <= cutoff is expired, matching authentication's expires_at > now boundary; last_seen_at never renews absolute expiry.
+
+createSessionRepository exposes additive deleteExpired(cutoffDate, limit=500), usable with the runner's borrowed {query} handle. Validate finite MySQL-range Date and integer1..500 before SQL. Execute parameterized DELETE FROM sessions WHERE expires_at <= ? ORDER BY expires_at, session_id_hash LIMIT ?. Return only a validated acknowledged integer affectedRows0..limit. No new pool, explicit transaction, select-ID list, OFFSET, role filter, raw token/hash logging or migration. Existing sessions_expiry index is reused; actual plan is a separately approved MySQL gate.
+
+cleanupExpiredSessions receives {query,cutoff,monotonic?}; canonical UTC ISO cutoff must roundtrip exactly and fit MySQL's Date range. Batch500, max20 acknowledged DELETE statements, max10000 deletions,30s monotonic batch-admission budget. Set SESSION innodb_lock_wait_timeout=2 on the dedicated connection. The dedicated job-process invocation MUST set existing MYSQL_QUERY_TIMEOUT_MS=5000; generic runner/HTTP configuration remains unchanged. Job performs each DELETE in autocommit on the same connection holding the named lock. No assumption of one all-or-nothing job transaction. Actual runtime may exceed admission budget by the in-flight operation/runner setup/cleanup.
+
+Return safe integer counters {batches,deleted,limited}. batches includes an acknowledged empty DELETE. Stop on count<500; limited=1 means a batch/time budget stopped admission, not proof backlog remains. Reject invalid/backward/nonfinite monotonic readings before admitting further work. No immediate retry after failure or missing DELETE acknowledgement; failed logs omit counts rather than claiming zero/rollback. Earlier batches may be committed; next scheduled invocation reevaluates eligibility idempotently.
+
+Both scopes are cleaned without identity-table writes. Existing creation/rotation/logout/lookup/cookies/CSRF/rate limits and HTTP contracts are unchanged; no renewal is introduced. Concurrent expiry extension is a defensive DB test, not a new API. Proposed external cadence15min, never installed/enabled by this change. Operator runbook and required live matrix:08-SEC-03-session-cleanup-runbook.md.
+
+## SEC-01 bounded AUTH-005 admission contract — 2026-11-21
+
+The user reauthorized the AUTH-DEC-012 policy for the pinned combined backend; see the SEC-01 decision entry in 06-decisions.md. This is backend remediation only, not full AUTH-005/INT completion. Existing sessions, guards, cookie attributes, phone/password rules, scrypt costs/encoding, Origin policy and success/error envelopes are unchanged.
+
+- Request limits: customer/admin login each have 10 admissions per scope + normalizePhone identity per 15 minutes, plus a common 60 admissions per TCP peer per 15 minutes. Registration has a separate 5 admissions per peer per hour. Invalid phone input consumes peer quota only. No new phone quota is added to registration.
+- Origin validation precedes admission; existing global body parsing precedes AUTH. All admitted later failures count (including media/field/storage/hash saturation), successful authentication does not reset counters, and denied requests neither partially charge other buckets nor extend windows. Each window begins on first admission.
+- One HMAC-keyed counter graph is shared by customer/admin routes through the existing manifest context. Constructor createAuthAbuseControls({clock?,maxKeys?}) permits trusted test injection only; production defaults are a monotonic clock and at most 10,000 entries. No request controls this injection. The synchronous admission decision reserves all required buckets together. Expired entries alone are reclaimed; a cached earliest expiry avoids rescanning the full map on each saturated request. Restart resets counters; multi-process coordination is not supplied.
+- Only req.socket.remoteAddress is used for peer identity, validated as an IP address. Forwarded, X-Forwarded-For, X-Real-IP, forwarded host and protocol never select a quota key. Missing/invalid peer or invalid/backward clock fails closed through safe INTERNAL_ERROR. No proxy trust configuration is changed.
+- createHashingLimiter() supplies two active operations and zero waiting queue. The module-level runPasswordWork(work) is shared by hashPassword and verifyPassword, including dummy hashes and explicit bootstrap work in the same process. Permits release in finally on underlying settlement, never on request disconnect or caller abandonment. No cost, salt, encoding or timing-safe comparison changes.
+- Exhaustion raises an AUTH-specific admission error. Route mapping returns 429 RATE_LIMITED, the existing requestId envelope, generic message, no-store and positive integer Retry-After. Window denial uses the longest currently blocking expiry; key capacity uses next live expiry; hash saturation uses 1 second. Retry-After is advisory, not reserved future admission. Unknown internal/control errors retain the existing safe 500 boundary.
+- Denied admissions issue/clear no cookies and create/rotate no sessions. Logout/current-session/account reads remain independent. Customer and admin APIs use the same safe overload response. Consumer acknowledgement and real browser integration remain gates; no frontend implementation is included.
+
+Offline evidence and failure history are recorded in verification-matrix.md under SEC-01. Actual MySQL transaction/persistence/security regressions require separate approval. No migration, new dependency or production data source was introduced.

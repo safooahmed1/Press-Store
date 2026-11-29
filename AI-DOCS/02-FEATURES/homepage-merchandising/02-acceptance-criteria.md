@@ -55,3 +55,7 @@ Hero controls/announcements, pause/reduced motion, image alt text, section headi
 ## 2026-11-06 — Backend verification only
 
 HOME-001 appendix provides API/content/limit/CAT/storage/security evidence only. The approved policy makes either disabled/absent banner null, including banner1; initial missing hero is unavailable. Both full-feature Passed boxes remain unchecked pending FE/carousel/browser/CAT consumer/full HOME-004/hosting/recovery/original docs validation gates. No fixture/UI/production success is invented.
+
+## 2026-11-27 — SEC-02 bounded acceptance overlay
+
+Required: unknown COMMIT/rollback outcomes preserve all potentially referenced image files; confirmed rollback and pre-transaction failures compensate; acknowledged success retains current cleanupPending/HTTP/security behavior; focused/offline and separately approved disposable-MySQL regressions plus independent review pass. Existing feature acceptance boxes are unchanged. SEC-02 full integration acceptance remains pending.

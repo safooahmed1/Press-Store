@@ -268,3 +268,7 @@ CAT-DEC-011, approved with HOME-DEC-002, owns all added merchandising data work.
 - SQL remains in CAT repositories, validation/projection in CAT services. HOME does not import repositories or directly access tables. Existing CAT publicQuery validator and bounded multipart catalogBody are reused for internal CTA query syntax and data/images transport, without changing their existing behavior; HOME enforces one image per slide before file writes.
 
 Existing public/product/classification API contracts are unchanged. Full owner/FE fixture acknowledgement, load/production isolation/migration/consumer verification and ordinary integration baseline remain open; not a full CAT-006 pass.
+
+## 2026-11-27 — SEC-02 image outcome consumer amendment
+
+Consume amended DB-FND-001/STO-FND-001 transaction outcome semantics. Keep repository exceptions intact through recursive image scopes. On COMMIT_UNKNOWN or ROLLBACK_UNCONFIRMED retain all newly published images and skip obsolete-image cleanup; public failure is not proof of rollback. Delete obsolete files only after acknowledged success, outside compensation. Existing cleanupPending, versions, validation, guards and HTTP DTOs remain unchanged. Product soft-delete history and inactive hero references remain protected. No blind mutation retries or automatic garbage collection. FND manual reconciliation runbook owns recovery prerequisites.

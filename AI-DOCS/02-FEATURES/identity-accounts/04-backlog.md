@@ -127,3 +127,24 @@ AUTH-003 remains blocked on original documentation validation; AUTH remains 0/5.
 review PASS WITH WARNINGS and scope are recorded in verification-matrix §28. No completion,
 acceptance waiver, PR, merge, deployment or next task. Resulting hash/push result reported in chat;
 no circular follow-up commit.
+
+
+## SEC-03 — BE remediation overlay, 2026-11-27
+
+SEC-03 is in-progress on codex/sec-03-expired-session-cleanup. Accepted prerequisite source inventory256/256 and overlay24/24 verified before edits. Scope AUTH cleanup plus approved FND teardown guard/tests/docs. Existing feature task statuses/acceptance boxes unchanged. Commit None (prohibited); original docs validator and live/operational gates remain separate. Evidence will be recorded after observed verification.
+
+Offline evidence: focused82/82, backend318/318, full units365/365, DB-free80/80, lint/build/diff pass. Independent review PASS WITH WARNINGS. Exact counts/limits: AUTH09-SEC-03-offline-report.md. Status in-progress pending separate live/operational gates; commit None.
+
+
+## 2026-11-29 — SEC-03 resumption handoff
+
+Verified all prior checks already completed (lint exit0), unchanged263 source hashes/24 accepted overlay files,116 original evidence hashes and12 existing worktrees. Final independent post-archive audit PASS WITH WARNINGS. No application/test changes or test reruns; report09 now records actual completion and resume audit. Offline gate finished; task remains in-progress pending separate live/operational approval and original validator. No completion commit or security/production promotion.
+
+
+## 2026-11-29 — SEC-03 bounded live verification evidence
+
+SEC-03 focused24/24, SEC-02 preservation26/26 and full225/225 pass; combined275/275 with no failed/skipped/cancelled/blocked cases. Independent review recommends PASS WITH WARNINGS. Actual index/precision/races/ACK/interruption evidence and strict host cleanup/system preservation pass. Implementation/fixtures/accepted overlays unchanged. See AUTH10-SEC-03-mysql-verification.md. Original validator and operational/production gates remain open; no acceptance checkbox, done/merge-ready or commit promotion.
+
+## 2026-11-30 — Public candidate disposition
+
+Earlier pending/authorization statements above are historical. The accepted source now has the prior verified24/26/225 integration gates; see the public SEC-03 report derivatives and delivery security-publication attestation. No raw archive is included. The new candidate requires separate validation-exception and publication approval; no done/merge-ready or production gate is promoted.
