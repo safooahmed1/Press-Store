@@ -1,3 +1,4 @@
+import { requiresImagePreservation } from '../platform/db/transaction-outcome.js'
 import { access } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -57,6 +58,15 @@ export async function createApp({ config, manifests = [],
     })
   }
   app.use(notFound)
+  app.use((error, req, res, next) => {
+    if (requiresImagePreservation(error)) {
+      try {
+        Promise.resolve(logger.log('database.reconciliation.required', { level: 'warn',
+          requestId: res.locals.requestId, errorCode: 'IMAGE_RECONCILIATION_REQUIRED' })).catch(() => {})
+      } catch { /* Reconciliation telemetry cannot alter mutation semantics. */ }
+    }
+    next(error)
+  })
   app.use(httpErrorBoundary)
   return app
 }

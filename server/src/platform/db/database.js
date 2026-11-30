@@ -1,6 +1,7 @@
 import { AsyncLocalStorage } from 'node:async_hooks'
 import { createPool } from 'mysql2/promise'
 import { DatabaseError, safeDatabaseError } from './database-error.js'
+import { recordTransactionOutcome } from './transaction-outcome.js'
 
 export function connectionOptions(config) {
   return {
@@ -19,7 +20,7 @@ export async function databaseOperation(connection, operation, timeout) {
       Promise.resolve().then(operation),
       new Promise((resolve, reject) => {
         timer = setTimeout(() => {
-          connection.destroy()
+          try { connection.destroy() } catch { /* Disposal must not suppress the deadline. */ }
           reject(new DatabaseError('DB_TIMEOUT'))
         }, timeout)
       }),
@@ -75,7 +76,16 @@ export function createDatabase(config, { poolFactory = createPool } = {}) {
   async function transaction(work) {
     if (typeof work !== 'function') throw new TypeError('Expected a transaction callback')
     if (transactionContext.getStore()?.active) throw new DatabaseError('DB_TRANSACTION_FAILED')
-    const connection = await acquire()
+    let connection
+    try { connection = await acquire() } catch (error) {
+      throw recordTransactionOutcome(error, 'NOT_STARTED')
+    }
+    let phase = 'NOT_STARTED'
+    let discarded = false
+    const discard = () => {
+      discarded = true
+      try { connection.destroy() } catch { /* Never replace the primary result/error. */ }
+    }
     let active = true
     let failed = false
     let queryQueue = Promise.resolve()
@@ -95,6 +105,8 @@ export function createDatabase(config, { poolFactory = createPool } = {}) {
     }
     try {
       await session(connection)
+      // A lost START acknowledgement also requires rollback confirmation.
+      phase = 'ROLLBACK_UNCONFIRMED'
       await control(connection, 'START TRANSACTION')
       const result = await transactionContext.run(context,
         () => work(Object.freeze({ query: queryInTransaction })))
@@ -103,17 +115,32 @@ export function createDatabase(config, { poolFactory = createPool } = {}) {
       context.active = false
       // Even a swallowed query error must never allow partial application writes.
       if (failed) throw new DatabaseError('DB_TRANSACTION_FAILED')
+      // Set this before scheduling COMMIT: any missing acknowledgement is ambiguous.
+      phase = 'COMMIT_UNKNOWN'
       await control(connection, 'COMMIT')
+      phase = 'COMMITTED'
       return result
     } catch (error) {
       active = false
       context.active = false
       await queryQueue
-      try { await control(connection, 'ROLLBACK') } catch {
-        connection.destroy()
+      if (phase === 'COMMIT_UNKNOWN') {
+        // ROLLBACK cannot prove that a previous COMMIT did not succeed.
+        discard()
+      } else if (phase !== 'NOT_STARTED') {
+        try {
+          await control(connection, 'ROLLBACK')
+          phase = 'ROLLED_BACK'
+        } catch { phase = 'ROLLBACK_UNCONFIRMED'; discard() }
       }
-      throw error
-    } finally { active = false; context.active = false; connection.release() }
+      throw recordTransactionOutcome(error, phase)
+    } finally {
+      active = false
+      context.active = false
+      if (!discarded) {
+        try { await connection.release() } catch { discard() }
+      }
+    }
   }
 
   return Object.freeze({ query, transaction,

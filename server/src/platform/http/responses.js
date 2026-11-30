@@ -1,3 +1,4 @@
+import { requiresImagePreservation } from '../db/transaction-outcome.js'
 const ERROR_CODE = /^[A-Z][A-Z0-9_]*$/
 
 function safeFieldErrors(fieldErrors) {
@@ -58,6 +59,8 @@ export function notFound(req, res) {
 // Express requires four parameters to recognize error middleware.
 export function httpErrorBoundary(error, req, res, next) {
   if (res.headersSent) return next(error)
+  if (requiresImagePreservation(error)) return sendError(res,
+    new HttpError(500, 'INTERNAL_ERROR', 'An unexpected error occurred'))
   if (error instanceof HttpError) return sendError(res, error)
   if (error?.type === 'entity.parse.failed') {
     return sendError(res, new HttpError(400, 'VALIDATION_FAILED', 'Request body is invalid'))
