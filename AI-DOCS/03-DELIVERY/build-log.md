@@ -12,7 +12,7 @@
 | FND | feature | in-progress | `feature/FND-application-foundation` | 3/6 | 2026-10-27: FND-006 local production preparation under FND-DEC-005; 3 config/4 fake-DB production, 15 unit-file/45 non-live-MySQL integration checks, lint/build/install pass; verification-matrix §18 | FND-002/FND-005/FND-006 blocked: validator missing, upstream/actual host/real-DB/session/recovery gates open; FND-005 cleanup resolved by user |
 | UI | feature | in-progress | `feature/UI-design-system-app-shell` | 4/4 | 2026-10-28: UI-004 admin layout; UI/foundation/lint/build/audit/docs gates pass | FND must be present in main and shared visual acceptance matrix closed before merge |
 | AUTH | feature | planned | `feature/AUTH-identity-accounts` | 0/5 | Planning only; no implementation evidence | A-005 before AUTH-001 |
-| CAT | feature | in-progress | `feature/CAT-integration` | 3/6 | CAT-002/003 accepted on `origin/Back-end`; CAT-004 fixture-backed FE task on `work/CAT-frontend`, verification-matrix §21; CAT-005 admin contract frozen, §22 | CAT-001 blocked; backend history reconciliation and full integration remain open |
+| CAT | feature | in-progress | `feature/CAT-integration` | 4/6 | CAT-002/003 accepted on `origin/Back-end`; CAT-004/005 fixture-backed FE tasks on `work/CAT-frontend`, verification-matrix §§21/23 | CAT-001 blocked; backend history reconciliation and full integration remain open |
 | SET | feature | planned | `feature/SET-store-settings` | 0/3 | Planning only; no implementation evidence | A-004 optional social scope |
 | HOME | feature | planned | `feature/HOME-homepage-merchandising` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
 | CART | feature | planned | `feature/CART-persistent-cart` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
@@ -21,6 +21,11 @@
 | ADM | feature | planned | `feature/ADM-admin-dashboard` | 0/3 | Planning only; no implementation evidence | Owner projection contracts not implemented |
 
 ## 2. Activity
+
+### 2026-12-20 — CAT-005 fixture-backed admin frontend
+
+- Built CAT admin lists/forms and production HTTP adapter against API-CAT-002; CAT-only route registration was separately approved under CAT-DEC-016. FE lane is `ready-for-integration`, not feature-complete.
+- Verification and limitations are recorded in verification-matrix §23. Planned task commit: `feat(CAT-005): build admin catalog experience`. CAT-006 retains live API, security, MySQL/storage, cross-feature and history-reconciliation gates.
 
 ### 2026-12-20 — CAT-005 admin contract preparation
 

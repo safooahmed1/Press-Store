@@ -17,3 +17,11 @@ Implemented the public Shop and Product Details, production HTTP adapter, galler
 ## 2026-12-20 — CAT-005 admin contract preparation
 
 Added the frozen `API-CAT-002` admin frontend baseline (transport, authorization, DTOs, multipart protocol, pagination, validation, mutation responses, and error behavior) under CAT-DEC-015 and implementation-bound assumption A-022. The baseline matches the admin code on `work/CAT-frontend` `f84a151`, with the unchanged core matching accepted CAT-003 checkpoint `a6603ca`; this is documentation preparation only. Documentation validator, source comparison, lint, and whitespace evidence are recorded in verification-matrix §22. No CAT-005 UI implementation, server behavior change, live API/storage/browser check, feature acceptance, merge, push, or release is claimed. Planned documentation task subject: `docs(DOCS-CAT-002): freeze catalog admin frontend contract`.
+
+## 2026-12-20 — CAT-005 frontend work started
+
+Started CAT-005 on `work/CAT-frontend` with the frozen API-CAT-002 baseline. The user approved the bounded manifest route-registration addition recorded in CAT-DEC-016. Use existing UI-UI-005 white/black/red semantic tokens and Archivo typography: compact, left-aligned catalog rows and clear sectioned editing forms, with no new palette, shared shell, or decorative dashboard; mobile layouts stack the same controls. Fixtures are test/development-only and do not satisfy CAT-006 live integration.
+
+## 2026-12-20 — CAT-005 fixture-backed admin frontend
+
+Implemented paginated admin product/category/brand lists and forms, versioned edits/deletions, product image ordering and uploads, explicit variants/availability, flags, safe error and recovery states, and real HTTP adapter. Focused fixture, accessibility, catalog command, lint/build, and responsive browser fixture evidence are recorded in verification-matrix §23. The FE lane is ready for integration; fixture success does not establish real authentication, MySQL, storage, server conflict behavior, or feature acceptance. Admin-wide navigation composition remains ADM-owned. Planned task subject: `feat(CAT-005): build admin catalog experience`.

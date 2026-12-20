@@ -1,5 +1,18 @@
 # Verification Matrix
 
+## 23. CAT-005 fixture-backed admin frontend — 2026-12-20
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused component/adapter tests | Node v24.15.0: `node --test src/features/catalog/admin/admin.component.test.js` | 13/13 passed: transport/multipart/versioned delete, currency/text/images, empty/auth/error states, category and brand forms, stale conflict/input preservation, pagination, ordered images, variant validation, creation and delete confirmation/focus. Fixtures do not prove backend behavior. |
+| Accessibility tooling | axe in focused component tests | No reported violations for admin list and product form fixture markup; color contrast disabled because JSDOM lacks canvas. Not a complete manual accessibility audit. |
+| Catalog test command | Node v24.15.0: `npm run test -- catalog` | Exit 0, 44 reported tests/files, including 13 admin and nine storefront fixture checks; name-filtered runner also reports files without matching tests. No live backend integration claimed. |
+| Lint and build | Node v24.15.0: `npm run lint`; `npm run build` | Both pass. No typecheck script exists. |
+| Browser fixture smoke | Chrome DevTools against temporary in-memory fixture API and Vite; product/category edit at 390×844, 768×1024, 1440×900; brand create/edit/delete at 390×844 | No horizontal overflow observed in measured views. Product edit save and delete-confirmation display, category edit view, and brand create/edit/confirmed delete were exercised against the temporary fixture, not a live API. Screenshots temporarily outside repository. |
+| Documentation and diff | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .`; `git diff --check`; `git diff --cached --check` | Pass. |
+| Intermediate failures | Initial lint and focused test runs; final reruns above | Initial lint rejected a non-component export; corrected. Two initial tests used exact label queries that included the visible required marker; corrected, and test query/mutation cache timers were bounded so the runner exits. One batch was interrupted by an environment restart; the interrupted checks were rerun successfully. Initial staged whitespace check found an extra EOF blank line; corrected. |
+| Limitations | Fixture and design review only | No real API/session, MySQL, storage, uploaded-image rendering, cross-feature integration, full contrast audit, feature acceptance, merge, or release is claimed. CAT-006 and the separate admin navigation owner retain those gates. Existing unrelated `package-lock.json` modification is preserved. |
+
 ## 22. CAT-005 admin-contract preparation — 2026-12-20
 
 | Check | Command or procedure | Observed result |

@@ -32,3 +32,9 @@
 - **Provenance:** The frozen baseline matches the admin implementation present on `work/CAT-frontend` baseline `f84a151` (introduced with `6e5cbbf`). `multipart.js`, `admin-catalog.js`, `admin-input.js`, and `catalog-input.js` are byte-identical to accepted CAT-003 checkpoint `a6603ca`; later changes to `admin-routes.js` and `repositories/admin-catalog.js` are guard placement, curation-revision, image-preservation, and internal product-count additions that do not change the frozen API shapes. Full backend history remains on its own branch; no merge or history rewrite is claimed.
 - **Compatibility and consumers:** CAT-005 must build its production adapter and contract fixtures against this baseline and keep fixtures test/development-only. CAT-006 owns real API, MySQL/storage, security, responsive browser, and cross-feature verification. Existing public `API-CAT-001`/`UI-CAT-001` behavior under CAT-DEC-014 is unchanged.
 - **Outstanding:** CAT-005 UI implementation and fixture checks; CAT-006 live integration and feature gates; backend history reconciliation before lane integration. No live API, browser, storage, or CAT-005 completion is claimed here.
+
+## CAT-DEC-016 — Bounded CAT-005 route registration
+
+- **Status:** `approved` by the user on 2026-12-20.
+- **Decision:** In addition to `src/features/catalog/admin/**`, CAT-005 may edit `src/features/catalog/manifest.js` solely to register CAT-owned admin routes. This makes the authorized pages reachable through the existing feature route discovery seam.
+- **Boundary:** No edits to router composition, shared UI or admin shell internals, authentication, backend, or other feature source. Admin-wide navigation composition remains ADM-owned. The CAT-005 API contract and CAT-006 live integration gate are unchanged.
