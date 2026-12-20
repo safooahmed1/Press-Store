@@ -12,7 +12,7 @@
 | FND | feature | in-progress | `feature/FND-application-foundation` | 3/6 | 2026-10-27: FND-006 local production preparation under FND-DEC-005; 3 config/4 fake-DB production, 15 unit-file/45 non-live-MySQL integration checks, lint/build/install pass; verification-matrix §18 | FND-002/FND-005/FND-006 blocked: validator missing, upstream/actual host/real-DB/session/recovery gates open; FND-005 cleanup resolved by user |
 | UI | feature | in-progress | `feature/UI-design-system-app-shell` | 4/4 | 2026-10-28: UI-004 admin layout; UI/foundation/lint/build/audit/docs gates pass | FND must be present in main and shared visual acceptance matrix closed before merge |
 | AUTH | feature | planned | `feature/AUTH-identity-accounts` | 0/5 | Planning only; no implementation evidence | A-005 before AUTH-001 |
-| CAT | feature | in-progress | `feature/CAT-integration` | 3/6 | CAT-002/003 accepted on `origin/Back-end`; CAT-004 fixture-backed FE task on `work/CAT-frontend`, verification-matrix §21 | CAT-001 blocked; CAT-005 admin contract unfrozen; backend history reconciliation and full integration remain open |
+| CAT | feature | in-progress | `feature/CAT-integration` | 3/6 | CAT-002/003 accepted on `origin/Back-end`; CAT-004 fixture-backed FE task on `work/CAT-frontend`, verification-matrix §21; CAT-005 admin contract frozen, §22 | CAT-001 blocked; backend history reconciliation and full integration remain open |
 | SET | feature | planned | `feature/SET-store-settings` | 0/3 | Planning only; no implementation evidence | A-004 optional social scope |
 | HOME | feature | planned | `feature/HOME-homepage-merchandising` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
 | CART | feature | planned | `feature/CART-persistent-cart` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
@@ -21,6 +21,12 @@
 | ADM | feature | planned | `feature/ADM-admin-dashboard` | 0/3 | Planning only; no implementation evidence | Owner projection contracts not implemented |
 
 ## 2. Activity
+
+### 2026-12-20 — CAT-005 admin contract preparation
+
+- User directed completion of the CAT-005 admin contract preparation so implementation can start. Added the frozen `API-CAT-002` admin baseline (transport, auth, DTOs, multipart protocol, pagination, validation, mutation responses, errors) in CAT contracts §3 under CAT-DEC-015 and implementation-bound A-022.
+- Baseline matches the admin code on `work/CAT-frontend` `f84a151`; core admin files match accepted CAT-003 checkpoint `a6603ca` and later amendments do not change frozen API shapes. No server behavior, CAT-005 frontend code, dependencies, or shared paths changed.
+- Observations in verification-matrix §22: prescribed documentation validator, source comparison, lint under Node v22 (not the Node 24 CAT feature gate), and whitespace passed. No live API, MySQL, storage, browser, feature acceptance, merge, push, or release is claimed. Planned documentation commit: `docs(DOCS-CAT-002): freeze catalog admin frontend contract`.
 
 ### 2026-12-20 — CAT-004 fixture-backed frontend
 

@@ -1,5 +1,16 @@
 # Verification Matrix
 
+## 22. CAT-005 admin-contract preparation — 2026-12-20
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Core source comparison | `git diff --quiet a6603ca HEAD -- server/src/features/catalog/routes/multipart.js server/src/features/catalog/services/admin-catalog.js server/src/features/catalog/services/admin-input.js server/src/features/catalog/services/catalog-input.js` | Exit 0; multipart and admin service/input core match accepted CAT-003 checkpoint. |
+| Later admin source delta | `git diff --stat a6603ca HEAD -- server/src/features/catalog/routes/admin-routes.js server/src/features/catalog/repositories/admin-catalog.js` | Two files changed (6+/3- lines and 27-line repository delta): guard placement, curation revision/advance, image-preservation, and an internal product-count helper; source inspection confirmed no frozen request/response shape change. |
+| Documentation validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | PASS: generated project documentation is structurally valid. |
+| Whitespace | `git diff --check` | Exit 0. |
+| Lint | `npm run lint` under Node v22.23.2 | Exit 0; not a Node 24 CAT feature gate, no application tests/build claimed. |
+| Scope and limitations | `git status --short`; diff review | Only CAT contract/backlog/change-log/decision, assumption register, and CAT delivery documentation changed; pre-existing `package-lock.json` modification preserved unstaged. No server/client implementation, live API/MySQL/storage/browser check, feature acceptance, merge, push, or release claimed. |
+
 ## 21. CAT-004 fixture-backed storefront — 2026-12-20
 
 | Check | Command or procedure | Observed result |

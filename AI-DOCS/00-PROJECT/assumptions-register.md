@@ -22,3 +22,7 @@ Active noncritical implementation assumption recorded on `origin/Back-end` for C
 ## A-021 — Customer navigation shop alias
 
 Active noncritical integration assumption for CAT-004: the existing UI-owned customer navbar links to `/shop`, while the CAT-owned canonical Shop route is `/products`. CAT supplies a client redirect from `/shop` to `/products`, preserving query parameters, without editing the shared navbar or changing the canonical route. This compatibility alias is not a PRD requirement and can be removed through normal owner coordination if the shared navigation is corrected.
+
+## A-022 — CAT admin list and multipart implementation bounds
+
+Active noncritical implementation assumption frozen for CAT-005: admin product/category/brand lists use the same `page`/`pageSize` bounds as A-011 (default 1/24, maximum 48, maximum page 100000, ascending resource ID), and image mutations use the existing CAT-003 multipart protocol and STO-FND-001 limits (one `data` JSON field, at most four `images` parts, 5 MiB per file, four files, 64 KiB metadata, 6 parts, and a 4×5 MiB+128 KiB total body bound). These implementation bounds are not quoted PRD requirements; see CAT contracts §3 and CAT-DEC-015 for the CAT-005 frontend baseline.
