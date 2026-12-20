@@ -68,6 +68,22 @@ Success response:
 | `VALIDATION_FAILED` | 422 | Invalid filter/range | Mark/reset invalid filter |
 | `PRODUCT_NOT_FOUND` | 404 | Deleted/missing product | Show not-found action |
 
+#### CAT-004 public-read baseline — initial FE freeze
+
+The following describes the public implementation present at `main` baseline `6e5cbbf` and the documented CAT-002 surface on `origin/Back-end`. It is frozen for CAT-004 fixture-backed frontend work under CAT-DEC-014; it is not full feature or live consumer integration acceptance.
+
+| Path | Success `data` | Query |
+|---|---|---|
+| `GET /api/v1/products` | `items` of the summary shown above, with pagination `meta` | `categoryId`, `brandId`, `minPriceMinor`, `maxPriceMinor`, `size`, `color`, `page`, `pageSize` only |
+| `GET /api/v1/products/:id` | Summary plus `description`, `category: {categoryId, name}`, `brand: {brandId, name}` and ordered `images: [{role, order, imageUrl}]` | None |
+| `GET /api/v1/categories` | `items: [{categoryId, name, imageUrl}]`, with pagination `meta` | `page`, `pageSize` only |
+| `GET /api/v1/brands` | `items: [{brandId, name}]`, with pagination `meta` | `page`, `pageSize` only |
+
+- Pagination and presentation bounds are A-011. IDs are canonical positive unsigned BIGINT decimal strings; money amounts are safe integer EGP minor units; `discountPercent` is a JSON number. Images are ordered by slot, with slot zero `main` and later slots `additional`.
+- Price minimum and maximum are inclusive nonnegative integer minor-unit bounds on the final discounted unit price. The existing implementation uses exact half-up unit rounding; the user approved this interpretation for the proposed frontend baseline. All filters combine with AND, and color and size must match the same active variant.
+- Only active variants are returned. Nondeleted products without active variants remain browseable when variant filters are absent. A valid empty or out-of-range page returns 200 with an empty `items` array and matching total. Deleted products return 404 `PRODUCT_NOT_FOUND`; malformed IDs or invalid, duplicate, unsupported, or inconsistent query parameters return 422 `VALIDATION_FAILED`.
+- Success uses the HTTP-FND-001 `{data, meta?}` envelope; errors use `{error: {code, message, requestId, fieldErrors?}}`. Public routes return `Cache-Control: no-store`. The observed source comparison and synthetic checks do not establish live database or browser integration.
+
 ### API-CAT-002 — Admin catalog CRUD
 | Field | Value |
 |---|---|
@@ -116,7 +132,9 @@ None.
 
 | Contract ID | Component | Props/Input | States | Consumers | Accessibility |
 |---|---|---|---|---|---|
-| UI-CAT-001 | `catalog.add-to-cart` intent | `{ variantId, quantity }` emitted only after a valid color/size selection | unavailable handler, pending, success, validation/error | CART registers the handler through APP-FND-001 | Product Details keeps focus, announces result, and links to login/cart recovery |
+| UI-CAT-001 | `catalog-add-to-cart` intent | `{ variantId, quantity }` emitted only after a valid color/size selection | unavailable handler, pending, success, validation/error | CART registers the handler through APP-FND-001 | Product Details keeps focus, announces result, and links to login/cart recovery |
+
+The frozen intent uses the APP-FND-001 lowercase kebab-case rule. `variantId` is the selected active variant's canonical decimal string; `quantity` is an integer from 1 to 99, matching the existing CART-001 implementation and user-approved CART-DEC-002 on `origin/Back-end`. CART owns payload and cart validation; CAT must not implement cart persistence. This corrects the previous dotted name, which the FND registry rejects. Live consumer integration remains subject to CAT-DEC-014.
 
 ## 7. Permissions and Security
 

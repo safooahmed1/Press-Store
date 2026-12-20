@@ -9,3 +9,15 @@
 - **Alternatives:** Numeric stock, independent color/size lists, destructive order-linked deletes.
 - **Consequences:** CART/ORD must always call READ-CAT-001 before checkout; public reads hide removed options.
 - **Affected contracts/tasks:** CAT-001–CAT-006; READ-CAT-001; CART and ORD consumers.
+
+## CAT-DEC-014 — Public frontend baseline and action-ID correction
+
+- **Status:** `approved` for the initial CAT-004 public frontend baseline; full feature integration remains open.
+- **Date:** 2026-12-20
+- **Decision:** Freeze `catalog-add-to-cart` for UI-CAT-001 instead of the dotted name, preserving the existing payload and CART ownership. Freeze the implemented inclusive final-discounted-price interpretation and the public-read baseline in CAT contracts §3 for CAT-004.
+- **Rationale:** APP-FND-001 rejects periods in action IDs. The existing public catalog repository already filters on exact final discounted unit price; this interpretation is not attributed to the PRD.
+- **Acknowledgement:** The user approved proceeding in response to the explicit request for BE/FE owner acknowledgement or authority to approve on their behalf. This is recorded as user-provided approval; no separately named BE or FE signoffs are claimed.
+- **Baseline exception:** The user requested a bounded CAT integration preparation branch from `main` at `6e5cbbf`, although FND/AUTH formal integration gates remain open. Existing `origin/work/CAT-backend` was developed on a different baseline; no same-parent history or merge is claimed. This preparation does not waive any feature, hosting, release, or live-integration gate.
+- **Compatibility and consumers:** CAT-004 emits UI-CAT-001 and CART-003 registers it; both must use the corrected name and contract fixtures. HOME consumes catalog projections; CART and ORD consume CAT availability/pricing contracts. No published frontend handler is asserted to exist. `API-CAT-002` and CAT's internal consumer contracts are not frozen by this preparation.
+- **Outstanding:** CAT-004 must add contract fixtures and complete its own UI checks. Reconcile the complete backend branch history before lane integration. Live API and cross-feature checks remain mandatory integration gates, not prerequisites for starting the fixture-backed FE task. No live verification is claimed.
+- **Provenance:** `origin/Back-end` CAT-DEC-003 defines exact money rounding, CAT-DEC-005 records the original final-price disposition, and CAT-DEC-007/008 record user-accepted CAT-002/003 tracking and their checkpoints. Their full historical records remain on that branch and have not been replaced by this preparation.

@@ -14,3 +14,7 @@
 ## 2026-10-23 — A-002 confirmation history
 
 A-002 previously remained pending: explicit SQL migrations and a small parameterized MySQL query layer were proposed, with the concrete driver to be chosen during FND-002 and any required ORM/query builder awaiting confirmation. User approval of FND-DEC-002 D2 confirms the choice above; it does not claim dependency installation, database connectivity, hosting compatibility, or task completion.
+
+## A-011 — CAT public read pagination and presentation bounds
+
+Active noncritical implementation assumption recorded on `origin/Back-end` for CAT-002: product, category and brand reads default to page 1 and page size 24, with maximum page size 48 and maximum page 100000. Results use ascending resource ID order. Product details reject query parameters. Categories and brands use paginated `data.items` and `meta`; category items include an image URL. Color and size filters match the same active variant. Products with no active variants remain browseable without variant filters. These are implementation bounds, not quoted PRD requirements; see CAT contracts §3 and CAT-DEC-014 for the CAT-004 frontend baseline.

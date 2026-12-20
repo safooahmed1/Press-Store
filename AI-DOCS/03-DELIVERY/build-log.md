@@ -12,7 +12,7 @@
 | FND | feature | in-progress | `feature/FND-application-foundation` | 3/6 | 2026-10-27: FND-006 local production preparation under FND-DEC-005; 3 config/4 fake-DB production, 15 unit-file/45 non-live-MySQL integration checks, lint/build/install pass; verification-matrix §18 | FND-002/FND-005/FND-006 blocked: validator missing, upstream/actual host/real-DB/session/recovery gates open; FND-005 cleanup resolved by user |
 | UI | feature | in-progress | `feature/UI-design-system-app-shell` | 4/4 | 2026-10-28: UI-004 admin layout; UI/foundation/lint/build/audit/docs gates pass | FND must be present in main and shared visual acceptance matrix closed before merge |
 | AUTH | feature | planned | `feature/AUTH-identity-accounts` | 0/5 | Planning only; no implementation evidence | A-005 before AUTH-001 |
-| CAT | feature | planned | `feature/CAT-catalog-discovery` | 0/6 | Planning only; no implementation evidence | Dependencies not implemented |
+| CAT | feature | in-progress | `feature/CAT-integration` | 2/6 accepted | CAT-002/003 task tracking accepted on `origin/Back-end`; CAT-004 public FE baseline frozen under CAT-DEC-014 | CAT-001 blocked; backend history reconciliation and full integration remain open |
 | SET | feature | planned | `feature/SET-store-settings` | 0/3 | Planning only; no implementation evidence | A-004 optional social scope |
 | HOME | feature | planned | `feature/HOME-homepage-merchandising` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
 | CART | feature | planned | `feature/CART-persistent-cart` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
@@ -21,6 +21,13 @@
 | ADM | feature | planned | `feature/ADM-admin-dashboard` | 0/3 | Planning only; no implementation evidence | Owner projection contracts not implemented |
 
 ## 2. Activity
+
+### 2026-12-20 — CAT public contract preparation
+
+- User approved a bounded CAT integration preparation from `main` `6e5cbbf`, the kebab-case `catalog-add-to-cart` action ID, and final discounted unit price for public filtering. The existing CAT backend branch has a different baseline; no merge or shared frozen-parent claim is made.
+- API-CAT-001 and UI-CAT-001 details and the CART consumer reference are documented under CAT-DEC-014. CAT backend history remains on `origin/Back-end`; this task does not rewrite its historical evidence.
+- User approved proceeding in response to the BE/FE acknowledgement or authority request; separate named owner signoffs were not observed. The initial CAT-004 public frontend baseline is frozen; CAT-004 may use fixtures. Live API cross-feature checks remain a separate integration gate. No frontend implementation, backend change, feature acceptance, merge, push or release is claimed. Planned documentation commit: `docs(DOCS-CAT-001): freeze catalog frontend contracts`.
+- Preflight evidence and limitations are recorded in verification-matrix §20. The original documentation validator is present in this environment and passed; this does not rewrite earlier environments' BLOCKED / NOT RUN history.
 
 ### 2026-10-28 — UI-002 primitives implementation in progress
 

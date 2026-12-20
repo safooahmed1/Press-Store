@@ -17,7 +17,7 @@ This is the Frontend developer entry point, not a duplicate specification. Canon
 | Order | Feature | Workstream | Tasks | Depends On | Branch | Owned Source | Current State |
 |---:|---|---|---|---|---|---|---|
 | 1 | AUTH | WS-AUTH-FE | AUTH-004 | UI primitives; frozen AUTH API contract | `work/AUTH-frontend` | `src/features/auth/**` | planned |
-| 2 | CAT | WS-CAT-FE | CAT-004–CAT-005 | UI shells; frozen CAT contracts | `work/CAT-frontend` | `src/features/catalog/**` | planned |
+| 2 | CAT | WS-CAT-FE | CAT-004–CAT-005 | UI shells; frozen CAT contracts | `work/CAT-frontend` | `src/features/catalog/**` | CAT-004 public contract frozen under CAT-DEC-014; admin contract not yet frozen |
 | 3 | SET | WS-SET-FE | SET-002 | admin shell; frozen SET contract | `work/SET-frontend` | `src/features/settings/**` | planned; parallel-safe with CAT-FE |
 | 4 | HOME | WS-HOME-FE | HOME-002–HOME-003 | UI shells; frozen HOME/CAT contracts | `work/HOME-frontend` | `src/features/homepage/**` | planned |
 | 5 | CART | WS-CART-FE | CART-003 | UI shell; frozen CART/CAT contracts | `work/CART-frontend` | `src/features/cart/**` | planned; parallel-safe with HOME-FE |

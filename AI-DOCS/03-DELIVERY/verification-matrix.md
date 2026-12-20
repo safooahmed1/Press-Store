@@ -1,5 +1,17 @@
 # Verification Matrix
 
+## 20. CAT public-contract preparation — 2026-12-20
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Existing registry tests | `node --test src/app/feature-actions.test.js` | 5/5 pass under Node v22.23.2; this is below the project's supported Node 24 and is not a CAT completion gate. |
+| Specific ID behavior | `node --input-type=module -e 'import assert from "node:assert/strict"; import {createFeatureActionRegistry} from "./src/app/feature-actions.js"; const r=createFeatureActionRegistry(); assert.throws(()=>r.register("catalog.add-to-cart",()=>{}),/kebab-case/); r.register("catalog-add-to-cart",x=>x); assert.deepEqual(await r.dispatch("catalog-add-to-cart",{variantId:"7",quantity:2}),{variantId:"7",quantity:2}); console.log("PASS: old ID rejected; new ID dispatches payload")'` | Pass under Node v22.23.2; synthetic handler only, no CART or HTTP integration. |
+| Public-source comparison | `git diff --quiet origin/Back-end main -- server/src/features/catalog/routes/public-routes.js server/src/features/catalog/services/public-catalog.js server/src/features/catalog/services/public-input.js server/src/features/catalog/repositories/public-catalog.js` | Exit 0; these four source files match. The backend branch contains tests absent from `main`; no test-history equivalence is inferred. |
+| Documentation validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Passed in the current environment. Earlier missing-validator evidence remains historical. |
+| Whitespace | `git diff --check` | Exit 0. |
+| Lint | `npm run lint` | Exit 0 under Node v22.23.2; not a Node 24 CAT feature gate. |
+| Remaining | CAT-004 fixture checks; backend history reconciliation; later real API and cross-feature checks | Not run or not yet obtained; no feature, frontend, live API, browser, hosting, or release acceptance claimed. |
+
 ## 1. Task Verification
 
 | Task ID | Requirement IDs | Acceptance Criteria | Focused Checks | Broader Checks | Manual Evidence | Required for Done |

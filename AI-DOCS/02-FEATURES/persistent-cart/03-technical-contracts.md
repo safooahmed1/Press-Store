@@ -84,6 +84,8 @@ None.
 
 CAT owns and emits UI-CAT-001 from Product Details. CART-003 registers the handler through APP-FND-001, authenticates the user experience, calls API-CART-001, and returns pending/success/error state without editing CAT-owned files.
 
+The action ID for the CAT-004 frontend baseline is `catalog-add-to-cart`; use the CAT-owned UI-CAT-001 definition for payload and states. The former dotted name is rejected by APP-FND-001. Fixture coverage and live integration remain required under CAT-DEC-014; this documentation amendment does not implement CART-003.
+
 ## 7. Permissions and Security
 
 Customer ID is session-derived. No arbitrary customer/cart ID endpoint. API applies CSRF and never returns another customer's cart.
