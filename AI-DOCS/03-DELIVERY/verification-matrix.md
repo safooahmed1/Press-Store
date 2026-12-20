@@ -1,5 +1,17 @@
 # Verification Matrix
 
+## 21. CAT-004 fixture-backed storefront — 2026-12-20
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused component tests | Node v24.15.0: `node --test src/features/catalog/shop/catalog.component.test.js` | 9/9 pass: HTTP adapter, filter requests and validation, pagination, empty/error recovery, gallery, matching variants, quantity, pending/failed/success cart intent, keyboard activation, and fixture markup. Fixture behavior does not prove backend filtering. |
+| Automated accessibility | axe in focused tests | No reported violations for Shop and detail fixture markup; color-contrast rule disabled because JSDOM has no canvas. Not a full manual accessibility audit. |
+| Catalog test command | Node v24.15.0: `npm run test -- catalog` | Exit 0, 31 reported tests/files including the nine CAT fixture checks; name-filtered runner also reports files without matching tests. Not evidence of live backend integration. |
+| Lint and build | Node v24.15.0: `npm run lint` and `npm run build` | Both pass. No typecheck script exists. |
+| Browser fixture smoke | Chrome DevTools with temporary same-origin fixture proxy and Vite, Shop and detail at 390×844, 768×1024, 1440×900 | No horizontal overflow observed in measured views. Mobile filter expands, images load, gallery switches, and `/shop?categoryId=2#top` redirects preserving query/hash. Responsive screenshots stored temporarily outside repository. Not a live API or actual storage check. |
+| Documentation and diff | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .`; `git diff --check` | Pass. |
+| Limitations | Existing Vite development proxy handles `/api` but not `/uploads`; browser smoke supplied images via temporary fixture proxy. | No live MySQL, real API, storage, CART handler, production browser, feature-level acceptance, merge or release is claimed. Live integration belongs to CAT-006. |
+
 ## 20. CAT public-contract preparation — 2026-12-20
 
 | Check | Command or procedure | Observed result |

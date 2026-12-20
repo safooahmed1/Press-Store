@@ -162,4 +162,4 @@ Money, availability, variant identity, flags, image limits, or public DTO change
 
 ## 13. Assumptions and TODOs
 
-None.
+A-021 records a `/shop` to `/products` compatibility redirect for the existing customer navbar. The canonical Shop route remains `/products`.

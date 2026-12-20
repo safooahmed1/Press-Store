@@ -18,3 +18,7 @@ A-002 previously remained pending: explicit SQL migrations and a small parameter
 ## A-011 — CAT public read pagination and presentation bounds
 
 Active noncritical implementation assumption recorded on `origin/Back-end` for CAT-002: product, category and brand reads default to page 1 and page size 24, with maximum page size 48 and maximum page 100000. Results use ascending resource ID order. Product details reject query parameters. Categories and brands use paginated `data.items` and `meta`; category items include an image URL. Color and size filters match the same active variant. Products with no active variants remain browseable without variant filters. These are implementation bounds, not quoted PRD requirements; see CAT contracts §3 and CAT-DEC-014 for the CAT-004 frontend baseline.
+
+## A-021 — Customer navigation shop alias
+
+Active noncritical integration assumption for CAT-004: the existing UI-owned customer navbar links to `/shop`, while the CAT-owned canonical Shop route is `/products`. CAT supplies a client redirect from `/shop` to `/products`, preserving query parameters, without editing the shared navbar or changing the canonical route. This compatibility alias is not a PRD requirement and can be removed through normal owner coordination if the shared navigation is corrected.

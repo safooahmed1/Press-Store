@@ -12,7 +12,7 @@
 | FND | feature | in-progress | `feature/FND-application-foundation` | 3/6 | 2026-10-27: FND-006 local production preparation under FND-DEC-005; 3 config/4 fake-DB production, 15 unit-file/45 non-live-MySQL integration checks, lint/build/install pass; verification-matrix §18 | FND-002/FND-005/FND-006 blocked: validator missing, upstream/actual host/real-DB/session/recovery gates open; FND-005 cleanup resolved by user |
 | UI | feature | in-progress | `feature/UI-design-system-app-shell` | 4/4 | 2026-10-28: UI-004 admin layout; UI/foundation/lint/build/audit/docs gates pass | FND must be present in main and shared visual acceptance matrix closed before merge |
 | AUTH | feature | planned | `feature/AUTH-identity-accounts` | 0/5 | Planning only; no implementation evidence | A-005 before AUTH-001 |
-| CAT | feature | in-progress | `feature/CAT-integration` | 2/6 accepted | CAT-002/003 task tracking accepted on `origin/Back-end`; CAT-004 public FE baseline frozen under CAT-DEC-014 | CAT-001 blocked; backend history reconciliation and full integration remain open |
+| CAT | feature | in-progress | `feature/CAT-integration` | 3/6 | CAT-002/003 accepted on `origin/Back-end`; CAT-004 fixture-backed FE task on `work/CAT-frontend`, verification-matrix §21 | CAT-001 blocked; CAT-005 admin contract unfrozen; backend history reconciliation and full integration remain open |
 | SET | feature | planned | `feature/SET-store-settings` | 0/3 | Planning only; no implementation evidence | A-004 optional social scope |
 | HOME | feature | planned | `feature/HOME-homepage-merchandising` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
 | CART | feature | planned | `feature/CART-persistent-cart` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
@@ -21,6 +21,11 @@
 | ADM | feature | planned | `feature/ADM-admin-dashboard` | 0/3 | Planning only; no implementation evidence | Owner projection contracts not implemented |
 
 ## 2. Activity
+
+### 2026-12-20 — CAT-004 fixture-backed frontend
+
+- Shop and detail implemented on `work/CAT-frontend` from `ed638b4`, with real HTTP production adapter and fixture-only tests. Planned commit: `feat(CAT-004): build storefront catalog experience`. Browser smoke used a temporary fixture proxy; no live API, CART consumer, storage, or feature-level acceptance claimed.
+- Node 24 focused tests, catalog-filtered test command, lint, build, docs validation, and browser measurements are recorded in verification-matrix §21. Vite's existing proxy does not forward `/uploads`; real local image-serving composition remains to be coordinated outside this task.
 
 ### 2026-12-20 — CAT public contract preparation
 
