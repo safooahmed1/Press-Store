@@ -489,3 +489,14 @@ live MySQL, real hosting/session smoke, full-feature acceptance or completion cl
 ## 2026-12-21 — AUTH-004 integration review
 
 Node v24.24.0: node --test src/features/auth/api/auth-api.test.js src/features/auth/auth-004.component.test.js src/features/auth/manifest.test.js passed 7/7 after correcting the multiple-alert query and test cache timers. npm run test -- auth passed 25/25. npm run lint, npm run build, git diff --check, and the prescribed documentation validator passed. This is fixture-only FE evidence. AUTH-005 and live security verification remain open.
+
+## 2026-12-21 — AUTH-004 password policy reconciliation
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused AUTH frontend | Node 24.24.0 with `node --test --test-isolation=none src/features/auth/api/password-policy.test.js src/features/auth/api/auth-api.test.js src/features/auth/auth-004.component.test.js src/features/auth/manifest.test.js` | 12/12 passed. Covers the inclusive 15/128 code-point bounds, invalid 14/129 and unpaired surrogates, unmodified valid input across all three forms, generic credential failure, safe account DTOs, and the existing axe check. |
+| Prescribed AUTH command | `npm run test -- auth` | Exit 0. The focused run above establishes the individual case count. |
+| Chrome fixture smoke | Headless Chrome against Vite and a temporary signed-out HTTP fixture at 375×812, 768×1024, and 1440×900. | Registration and both login screens had no horizontal overflow. At 375px, Enter submitted the registration form, validation focused the password, and the hint and error were associated with the field. No POST occurred for the invalid input. An initial automation attempt did not dispatch the keyboard input text; the corrected rerun passed. |
+| Repository checks | `npm run lint`, `npm run build`, original documentation validator, working-tree and staged whitespace checks | Passed. |
+
+The FE verification gate is satisfied against fixtures. Live auth integration, final owner handoff and AUTH-005 remain separate from this correction.

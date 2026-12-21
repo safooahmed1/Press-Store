@@ -10,3 +10,7 @@
 ### 2026-12-21 — AUTH-004 integration review
 
 - Corrected the registration test to select the first field message when multiple validation alerts are present. Set test-only React Query garbage collection to zero and use the JSDOM canvas stub pattern. No production behavior changed.
+
+### 2026-12-21 — AUTH-004 password policy reconciliation
+
+Customer registration and customer/admin sign-in now validate the approved AUTH-DEC-003 Unicode password bounds and submit valid passwords unchanged. Registration explains the length rule through the existing accessible field hint. Fixture errors use the validation envelope, and registration and session fixtures return only the documented account fields. The user authorized the frontend correction. Planned local subject `fix(AUTH-004): align forms and fixtures with password policy`. Browser and component verification used fixtures.

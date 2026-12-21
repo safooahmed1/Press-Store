@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button, Field } from '../../../shared/ui/primitives/index.js'
 import { fieldErrors, normalizeEgyptianPhone } from '../api/auth-api.js'
+import { meetsPasswordPolicy, passwordHint, passwordPolicyError } from '../api/password-policy.js'
 
 const phoneHint = 'Use 01xxxxxxxxx or +201xxxxxxxxx.'
 
@@ -15,6 +16,7 @@ function clientErrors(values, registration) {
   if (registration && !values.lastName.trim()) errors.lastName = 'Enter your last name.'
   if (!normalizeEgyptianPhone(values.phone)) errors.phone = 'Enter an Egyptian mobile number.'
   if (!values.password) errors.password = 'Enter your password.'
+  else if (!meetsPasswordPolicy(values.password)) errors.password = passwordPolicyError
   return errors
 }
 
@@ -65,7 +67,7 @@ export function AuthForm({ registration = false, mutation, onSuccess, admin = fa
         <Field id="last-name" name="lastName" label="Last name" required value={values.lastName} onChange={update} error={errors.lastName} autoComplete="family-name" />
       </div> : null}
       <Field id="phone" name="phone" label="Phone number" hint={phoneHint} required value={values.phone} onChange={update} error={errors.phone} inputMode="tel" autoComplete="tel" dir="ltr" />
-      <Field id="password" name="password" label="Password" required value={values.password} onChange={update} error={errors.password} type="password" autoComplete={registration ? 'new-password' : 'current-password'} />
+      <Field id="password" name="password" label="Password" hint={registration ? passwordHint : undefined} required value={values.password} onChange={update} error={errors.password} type="password" autoComplete={registration ? 'new-password' : 'current-password'} />
       <Button type="submit" pending={mutation.isPending} pendingLabel={registration ? 'Creating account' : 'Signing in'}>{registration ? 'Create account' : 'Sign in'}</Button>
       {!admin && <p className="text-sm text-muted">{registration ? 'Already registered? ' : 'New to Press Store? '}<Link className="font-semibold text-ink underline decoration-signal-red underline-offset-4" to={registration ? '/login' : '/register'}>{registration ? 'Sign in' : 'Create an account'}</Link></p>}
     </form>

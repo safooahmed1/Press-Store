@@ -302,3 +302,7 @@
 ### 2026-12-21 — AUTH-004 integration review
 
 Corrected the frontend test assertion for multiple field alerts and test-only query cleanup. Node 24 focused tests 7/7, AUTH test command 25/25, lint, build, documentation validation and whitespace checks passed. No live AUTH acceptance is claimed.
+
+### 2026-12-21 — AUTH-004 password policy reconciliation
+
+On `work/AUTH-frontend`, the focused AUTH suite passed 12/12. The prescribed AUTH test command, lint, build, original documentation validator and Chrome fixture checks passed. Planned local subject `fix(AUTH-004): align forms and fixtures with password policy`. The backend and integration branches were not changed.

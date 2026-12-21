@@ -19,3 +19,7 @@
 - **Alternatives:** Local-only input; multi-country phone support.
 - **Consequences:** AUTH-004 fixtures and client validation use only these formats. Any later phone geography or authentication contract change follows the critical contract-change rule.
 - **Affected contracts/tasks:** A-005; AUTH-001 through AUTH-005; API-AUTH-001/002.
+
+## AUTH-DEC-003 frontend reconciliation
+
+The user authorized AUTH-004 to implement the already approved policy recorded on `feature/AUTH-integration` at `828a923`. Client validation counts 15–128 well-formed Unicode code points and preserves the original password for customer registration and customer/admin login. Fixture validation and response fields now match the documented contract. This is a consumer reconciliation to the existing policy. No separately named owner acknowledgement or live AUTH-005 acceptance is recorded.
