@@ -320,3 +320,7 @@
   production wiring 4/4, lint/build/audit, whitespace, and the prescribed documentation validator all
   pass; see verification-matrix §19. FND remains 3/6 with FND-002/FND-005/FND-006 blocked. No push, merge,
   PR, deployment, or UI navigation migration is implied.
+
+### 2026-12-21 — CAT-005 AUTH manifest compatibility
+
+Verified `work/CAT-frontend` after restricting route discovery to `auth/manifest.js`. The focused admin suite passed 21/21, storefront passed 9/9, and catalog runner, lint and build passed. The isolated AUTH-present candidate also passed 21/21 admin checks and built without bundling the AUTH manifest test. Planned local subject `fix(CAT-005): discover only the AUTH route manifest`. Feature integration remains open.

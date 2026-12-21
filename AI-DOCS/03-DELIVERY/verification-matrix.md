@@ -1,5 +1,14 @@
 # Verification Matrix
 
+## 25. CAT-005 AUTH route discovery compatibility — 2026-12-21
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Direct component checks | Node 24.24.0 with `node --test --test-isolation=none src/features/catalog/admin/admin.component.test.js` and the same command for `src/features/catalog/shop/catalog.component.test.js` | CAT-005 21/21 and CAT-004 9/9 passed on `work/CAT-frontend`. |
+| AUTH-present candidate | Same admin command, lint and build after adding AUTH-004 files from `8c6741d` in an isolated snapshot | 21/21 admin checks passed, including discovering the login link through the actual manifest. Lint and build passed. |
+| Catalog runner and build | `npm run test -- catalog`, `npm run lint`, `npm run build` on the frontend branch | All exit 0. |
+| Documentation and diff | Original documentation validator, `git diff --check`, `git diff --cached --check` | Passed. No merge or live CAT integration is claimed. |
+
 ## 24. CAT-005 admin access correction and CAT-004 regression — 2026-12-21
 
 | Check | Command or procedure | Observed result |

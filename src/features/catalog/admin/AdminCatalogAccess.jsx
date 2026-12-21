@@ -4,7 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Button } from '../../../shared/ui/primitives/Button.jsx'
 import { adminApi } from './admin-api.js'
 
-const authManifests = import.meta.glob('../../auth/manifest.*', { eager: true })
+const authManifests = import.meta.glob('../../auth/manifest.js', { eager: true })
 const hasAdminLogin = Object.values(authManifests).some(({ feature }) =>
   feature?.routes?.some(({ path }) => path === '/admin/login'))
 

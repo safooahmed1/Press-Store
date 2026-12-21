@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import { after, afterEach, test } from 'node:test'
 import { JSDOM } from 'jsdom'
 import { createServer } from 'vite'
@@ -37,7 +38,7 @@ function fixture(overrides = {}) {
 function show(Page, path, api, props = {}) {
   const client = new query.QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 }, mutations: { retry: false, gcTime: 0 } } })
   const element = Page === listModule.ResourceList
-    ? h(accessModule.AdminCatalogAccess, { api }, (protectedApi) => h(Page, { ...props, api: protectedApi }))
+    ? h(accessModule.AdminCatalogAccess, { api, loginAvailable: false }, (protectedApi) => h(Page, { ...props, api: protectedApi }))
     : h(Page, { api, ...props })
   return render(h(query.QueryClientProvider, { client }, h(router.MemoryRouter, { initialEntries: [path] }, h(router.Routes, null,
     ...['/admin/products', '/admin/products/new', '/admin/products/:id/edit', '/admin/categories', '/admin/categories/new', '/admin/categories/:id/edit', '/admin/brands', '/admin/brands/new', '/admin/brands/:id/edit'].map((route) => h(router.Route, { key: route, path: route, element })),
@@ -107,7 +108,7 @@ test('catalog admin lists display empty, retry and unauthorized states', async (
   view.unmount()
   view = show(listModule.ResourceList, '/admin/products', fixture({ list: async () => { throw Object.assign(new Error(), { code: 'AUTH_REQUIRED', status: 401 }) } }), { kind: 'products' })
   assert.ok(await screen.findByText('Sign in as an admin to continue.'))
-  assert.equal(screen.queryByRole('link', { name: 'Admin sign in' }), null)
+  assert.equal(screen.queryByRole('link', { name: 'Admin sign in' })?.getAttribute('href'), undefined)
   view.unmount()
   show(listModule.ResourceList, '/admin/products', fixture({ list: async () => { throw new Error('offline') } }), { kind: 'products' })
   assert.ok(await screen.findByRole('button', { name: 'Try again' }))
@@ -304,6 +305,16 @@ test('catalog signed-out recovery links to admin login when AUTH provides it', a
   show(Page, '/admin/brands', fixture({ session: async () => { throw accessError(401) } }))
   assert.equal((await screen.findByRole('link', { name: 'Admin sign in' })).getAttribute('href'), '/admin/login')
   assert.equal(screen.queryByText('Private'), null)
+})
+
+test('catalog production page offers sign-in when the AUTH manifest is present', async () => {
+  const authManifest = 'src/features/auth/manifest.js'
+  const expected = existsSync(authManifest)
+    ? (await vite.ssrLoadModule('/' + authManifest)).feature.routes.find(({ path }) => path === '/admin/login')?.path
+    : undefined
+  show(productsModule.default, '/admin/products', fixture({ session: async () => { throw accessError(401) } }))
+  await screen.findByText('Sign in as an admin to continue.')
+  assert.equal(screen.queryByRole('link', { name: 'Admin sign in' })?.getAttribute('href'), expected)
 })
 
 test('catalog hides the form and ignores late reads when a save returns 401', async () => {

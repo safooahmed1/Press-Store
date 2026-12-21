@@ -29,3 +29,7 @@ Implemented paginated admin product/category/brand lists and forms, versioned ed
 ## 2026-12-21 — CAT-005 admin access correction
 
 All nine admin catalog routes verify the admin session before mounting private views or issuing catalog requests. A 401 shows inline sign-in recovery and offers the admin login action when the AUTH route is registered. A 403 shows a forbidden state without retry. Catalog reads and mutations that deny access close the private view, discard its page-scoped cache, and ignore late responses. The server guard and public storefront behavior remain unchanged. Fixture verification includes a fresh CAT-004 regression run. See verification-matrix §24. Planned correction subject `fix(CAT-005): guard admin catalog screens and handle expired sessions`.
+
+## 2026-12-21 — CAT-005 AUTH manifest compatibility
+
+Limit admin login route discovery to the production AUTH manifest and verify the default login action with AUTH present and absent. CAT-004 storefront regression passed. Planned local subject `fix(CAT-005): discover only the AUTH route manifest`. See verification-matrix §25.
