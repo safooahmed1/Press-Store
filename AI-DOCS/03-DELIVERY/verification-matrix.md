@@ -485,3 +485,7 @@ upload-serving code, tests and runbook for ownership, secret exposure, path hand
 `node --version` reported v24.18.1; `git diff --check` passed. Lockfile, DB/AUTH/client source
 unchanged; index empty. The final unchanged validator invocation still exited 2. No new dependency,
 live MySQL, real hosting/session smoke, full-feature acceptance or completion claim.
+
+## 2026-12-21 — AUTH-004 integration review
+
+Node v24.24.0: node --test src/features/auth/api/auth-api.test.js src/features/auth/auth-004.component.test.js src/features/auth/manifest.test.js passed 7/7 after correcting the multiple-alert query and test cache timers. npm run test -- auth passed 25/25. npm run lint, npm run build, git diff --check, and the prescribed documentation validator passed. This is fixture-only FE evidence. AUTH-005 and live security verification remain open.

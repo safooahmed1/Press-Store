@@ -298,3 +298,7 @@
   production wiring 4/4, lint/build/audit, whitespace, and the prescribed documentation validator all
   pass; see verification-matrix §19. FND remains 3/6 with FND-002/FND-005/FND-006 blocked. No push, merge,
   PR, deployment, or UI navigation migration is implied.
+
+### 2026-12-21 — AUTH-004 integration review
+
+Corrected the frontend test assertion for multiple field alerts and test-only query cleanup. Node 24 focused tests 7/7, AUTH test command 25/25, lint, build, documentation validation and whitespace checks passed. No live AUTH acceptance is claimed.

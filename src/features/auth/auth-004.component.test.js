@@ -10,8 +10,9 @@ Object.assign(globalThis, {
   IS_REACT_ACT_ENVIRONMENT: true,
 })
 Object.defineProperty(globalThis, 'navigator', { configurable: true, value: dom.window.navigator })
+window.HTMLCanvasElement.prototype.getContext = () => null
 
-const vite = await createServer({ root: process.cwd(), logLevel: 'silent' })
+const vite = await createServer({ root: process.cwd(), logLevel: 'silent', server: { middlewareMode: true } })
 const [react, query, router, testing, userEventModule, pages, hooks, fixtures, axeModule] = await Promise.all([
   import('react'), import('@tanstack/react-query'), import('react-router-dom'), import('@testing-library/react'),
   import('@testing-library/user-event'), vite.ssrLoadModule('/src/features/auth/pages/AuthPages.jsx'),
@@ -25,7 +26,7 @@ const userEvent = userEventModule.default
 const axe = axeModule.default?.run ? axeModule.default : axeModule
 
 function renderPage(Page, api, initialEntries = ['/login']) {
-  const client = new QueryClient({ defaultOptions: { queries: { retry: false } } })
+  const client = new QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 }, mutations: { gcTime: 0 } } })
   return render(createElement(QueryClientProvider, { client }, createElement(hooks.AuthApiProvider, { api },
     createElement(MemoryRouter, { initialEntries }, createElement(Page)),
   )))
@@ -39,7 +40,7 @@ test('AUTH-004 validates Egyptian phone input and moves focus to the first inval
   const user = userEvent.setup()
   await user.click(screen.getByRole('button', { name: 'Create account' }))
   assert.equal(document.activeElement, screen.getByLabelText(/First name/))
-  assert.match(screen.getByRole('alert').textContent, /Enter your first name/)
+  assert.equal(screen.getByText('Enter your first name.').getAttribute('role'), 'alert')
   await user.type(screen.getByLabelText(/First name/), 'Amina')
   await user.type(screen.getByLabelText(/Last name/), 'Ali')
   await user.type(screen.getByLabelText(/Phone number/), '+971501234567')
