@@ -20,8 +20,6 @@ export function QueryState({ query, children, backTo = '/admin/products' }) {
   if (query.isPending) return <p role="status" className="py-8 text-muted">Loading…</p>
   if (query.isError) {
     const code = query.error?.code
-    if (code === 'AUTH_REQUIRED' || query.error?.status === 401) return <div role="alert" className="border-s-4 border-signal-red bg-surface p-5"><p>Sign in as an admin to continue.</p><a className="mt-3 inline-block underline" href="/admin/login">Admin sign in</a></div>
-    if (code === 'FORBIDDEN' || query.error?.status === 403) return <p role="alert" className="border-s-4 border-signal-red bg-surface p-5">You do not have permission to access this page.</p>
     if (query.error?.status === 404 || /_NOT_FOUND$/.test(code ?? '')) return <div role="alert" className="border-s-4 border-signal-red bg-surface p-5">This item was not found. <Link className="underline" to={backTo}>Return to the list</Link></div>
     return <div role="alert" className="grid justify-items-start gap-3 border-s-4 border-signal-red bg-surface p-5"><p>Could not load this information.</p><Button variant="quiet" onClick={() => query.refetch()}>Try again</Button></div>
   }
@@ -29,8 +27,6 @@ export function QueryState({ query, children, backTo = '/admin/products' }) {
 }
 
 const messages = {
-  AUTH_REQUIRED: 'Your session has ended. Sign in as an admin and try again.',
-  FORBIDDEN: 'You do not have permission to make this change.',
   EDIT_CONFLICT: 'This item changed since you opened it. Reload the latest version and reconcile your changes.',
   RESOURCE_IN_USE: 'This item is used by a product and cannot be deleted.',
   NAME_UNAVAILABLE: 'This name is already in use.',

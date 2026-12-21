@@ -25,3 +25,7 @@ Started CAT-005 on `work/CAT-frontend` with the frozen API-CAT-002 baseline. The
 ## 2026-12-20 — CAT-005 fixture-backed admin frontend
 
 Implemented paginated admin product/category/brand lists and forms, versioned edits/deletions, product image ordering and uploads, explicit variants/availability, flags, safe error and recovery states, and real HTTP adapter. Focused fixture, accessibility, catalog command, lint/build, and responsive browser fixture evidence are recorded in verification-matrix §23. The FE lane is ready for integration; fixture success does not establish real authentication, MySQL, storage, server conflict behavior, or feature acceptance. Admin-wide navigation composition remains ADM-owned. Planned task subject: `feat(CAT-005): build admin catalog experience`.
+
+## 2026-12-21 — CAT-005 admin access correction
+
+All nine admin catalog routes verify the admin session before mounting private views or issuing catalog requests. A 401 shows inline sign-in recovery and offers the admin login action when the AUTH route is registered. A 403 shows a forbidden state without retry. Catalog reads and mutations that deny access close the private view, discard its page-scoped cache, and ignore late responses. The server guard and public storefront behavior remain unchanged. Fixture verification includes a fresh CAT-004 regression run. See verification-matrix §24. Planned correction subject `fix(CAT-005): guard admin catalog screens and handle expired sessions`.

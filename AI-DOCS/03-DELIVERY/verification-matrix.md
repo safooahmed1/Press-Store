@@ -1,5 +1,18 @@
 # Verification Matrix
 
+## 24. CAT-005 admin access correction and CAT-004 regression — 2026-12-21
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| CAT-005 focused | Node 24.24.0 with `node --test --test-isolation=none src/features/catalog/admin/admin.component.test.js` | 20/20 passed. Covers all nine direct entries, session response validation and manual recovery, 401 and 403, late response suppression, browser history, Strict Mode, and existing CRUD and form behavior. |
+| CAT-004 regression | Node 24.24.0 with `node --test --test-isolation=none src/features/catalog/shop/catalog.component.test.js` | 9/9 passed. Covers supported filters, pagination, gallery, variants, quantity, and cart intent with contract fixtures. |
+| Catalog runner | `npm run test -- catalog` | Exit 0. Runner reported 24 entries including file wrappers. The direct runs above establish the component test counts. |
+| Accessibility | axe in component tests and Chrome keyboard/focus smoke | Automated markup checks passed with contrast excluded in JSDOM. Chrome verified keyboard focus and focus on the permission alert. |
+| Browser | Headless Chrome via DevTools Protocol against Vite with a temporary same-origin HTTP fixture, including image responses. | At 390×844, 768×1024, and 1440×900, Shop, Product Details, product and category edit, and brand creation had no horizontal overflow. Verified gallery image loading and selection at all three viewports. Verified direct 403 and 401, public Shop while signed out, and a save returning 401 after the form opened as admin. The denied direct route issued no private catalog read. |
+| Browser timeout diagnosis | Inspect the selected DevTools target URL, then rerun against the page target. | The original script selected a Chrome extension background page and waited for an app selector there. After selecting the page, the rerun exposed a React Strict Mode remount issue in admin edit. Access lifecycle handling was corrected and a focused regression was added. The final Chrome run exited 0. |
+| Build and repository checks | `npm run lint`, `npm run build`, original documentation validator, `git diff --check`, `git diff --cached --check` | Passed. No typecheck script is available. |
+| Limits | Fixture-backed frontend verification. | Live AUTH, MySQL, image storage, and consumer integration remain part of CAT-006. The login link was exercised in the component test with login-route availability enabled. |
+
 ## 23. CAT-005 fixture-backed admin frontend — 2026-12-20
 
 | Check | Command or procedure | Observed result |

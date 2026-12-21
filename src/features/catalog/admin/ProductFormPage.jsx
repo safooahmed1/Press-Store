@@ -1,10 +1,11 @@
+import { AdminCatalogAccess } from './AdminCatalogAccess.jsx'
 import { useRef, useState } from 'react'
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Button } from '../../../shared/ui/primitives/Button.jsx'
 import { Field } from '../../../shared/ui/primitives/Field.jsx'
 import { CatalogImage } from '../shop/CatalogImage.jsx'
-import { adminApi, cleanupMessage } from './admin-api.js'
+import { cleanupMessage } from './admin-api.js'
 import { CatalogLayout, Heading, QueryState, ErrorNotice } from './AdminCommon.jsx'
 import { fileError, minorToPrice, priceToMinor, validDiscount, validText } from './admin-validation.js'
 
@@ -71,8 +72,12 @@ function ProductForm({ initial, api }) {
   </form>
 }
 
-export default function ProductFormPage({ api = adminApi }) {
+function ProductFormContent({ api }) {
   const { id } = useParams()
   const query = useQuery({ queryKey: ['admin-catalog', 'products', id], queryFn: ({ signal }) => api.detail('products', id, signal), enabled: Boolean(id), retry: false })
   return <CatalogLayout kind="products" title={id ? 'Edit product' : 'Add product'}><Heading title={id ? 'Edit product' : 'Add product'} description="Manage product details, images and available combinations." />{id ? <QueryState query={query}>{query.data && <ProductForm key={`${id}-${query.data.data.version}`} initial={query.data.data} api={api} />}</QueryState> : <ProductForm api={api} />}</CatalogLayout>
+}
+
+export default function ProductFormPage({ api }) {
+  return <AdminCatalogAccess api={api}>{(protectedApi) => <ProductFormContent api={protectedApi} />}</AdminCatalogAccess>
 }

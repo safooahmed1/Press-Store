@@ -15,6 +15,7 @@ export function multipart(data, files) {
 
 export function createAdminApi(client = apiClient) {
   return {
+    session: async (signal) => (await client.get('/auth/admin/session', { signal })).data,
     list: async (kind, page = 1, signal) => (await client.get(path(kind), { params: { page, pageSize: 24 }, signal })).data,
     detail: async (kind, id, signal) => (await client.get(path(kind, id), { signal })).data,
     create: async (kind, data, files = []) => (await client.post(path(kind), files.length ? multipart(data, files) : data)).data,

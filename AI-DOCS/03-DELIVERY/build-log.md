@@ -1,5 +1,10 @@
 # Build Log
 
+### 2026-12-21 — CAT-005 admin access correction
+
+- On `work/CAT-frontend`, all nine catalog admin routes verify the admin session before showing private content. CAT-005 admin tests passed 20/20 and the CAT-004 storefront regression passed 9/9 on Node 24.24.0. Catalog command, Chrome fixture smoke at three viewports, lint, and build passed. See verification-matrix §24 for the Chrome timeout diagnosis and rerun.
+- CAT FE remains `ready-for-integration`. CAT-001 and the real API/session integration gate remain open. Planned local correction subject `fix(CAT-005): guard admin catalog screens and handle expired sessions`.
+
 ### 2026-10-28 — UI-003 responsive navigation remediation
 
 - The customer mobile menu now closes at the `md` breakpoint and moves focus from a closing menu to `#main-content`. Direct component checks pass 6/6; UI suite 40/40; foundation 97/97; lint/build pass. Browser evidence at 390×844, 768×1024, 1440×900, and CSS 200% zoom has no observed horizontal overflow.
@@ -12,7 +17,7 @@
 | FND | feature | in-progress | `feature/FND-application-foundation` | 3/6 | 2026-10-27: FND-006 local production preparation under FND-DEC-005; 3 config/4 fake-DB production, 15 unit-file/45 non-live-MySQL integration checks, lint/build/install pass; verification-matrix §18 | FND-002/FND-005/FND-006 blocked: validator missing, upstream/actual host/real-DB/session/recovery gates open; FND-005 cleanup resolved by user |
 | UI | feature | in-progress | `feature/UI-design-system-app-shell` | 4/4 | 2026-10-28: UI-004 admin layout; UI/foundation/lint/build/audit/docs gates pass | FND must be present in main and shared visual acceptance matrix closed before merge |
 | AUTH | feature | planned | `feature/AUTH-identity-accounts` | 0/5 | Planning only; no implementation evidence | A-005 before AUTH-001 |
-| CAT | feature | in-progress | `feature/CAT-integration` | 4/6 | CAT-002/003 accepted on `origin/Back-end`; CAT-004/005 fixture-backed FE tasks on `work/CAT-frontend`, verification-matrix §§21/23 | CAT-001 blocked; backend history reconciliation and full integration remain open |
+| CAT | feature | in-progress | `feature/CAT-integration` | 4/6 | CAT-002/003 accepted on `origin/Back-end`; CAT-004/005 fixture-backed FE tasks and CAT-005 access correction on `work/CAT-frontend`, verification-matrix §§21/23/24 | CAT-001 blocked; backend history reconciliation and full integration remain open |
 | SET | feature | planned | `feature/SET-store-settings` | 0/3 | Planning only; no implementation evidence | A-004 optional social scope |
 | HOME | feature | planned | `feature/HOME-homepage-merchandising` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
 | CART | feature | planned | `feature/CART-persistent-cart` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |

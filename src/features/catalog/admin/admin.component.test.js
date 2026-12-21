@@ -9,11 +9,13 @@ Object.defineProperty(globalThis, 'navigator', { configurable: true, value: dom.
 window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} })
 window.HTMLCanvasElement.prototype.getContext = () => null
 const vite = await createServer({ root: process.cwd(), logLevel: 'silent', server: { middlewareMode: true } })
-const [React, testing, userModule, router, query, listModule, productModule, categoryModule, brandModule, apiModule, validation, axeModule] = await Promise.all([
+const [React, testing, userModule, router, query, listModule, productModule, categoryModule, brandModule, apiModule, validation, axeModule, accessModule, productsModule] = await Promise.all([
   import('react'), import('@testing-library/react'), import('@testing-library/user-event'), import('react-router-dom'), import('@tanstack/react-query'),
   vite.ssrLoadModule('/src/features/catalog/admin/ResourceList.jsx'), vite.ssrLoadModule('/src/features/catalog/admin/ProductFormPage.jsx'),
   vite.ssrLoadModule('/src/features/catalog/admin/CategoriesPage.jsx'), vite.ssrLoadModule('/src/features/catalog/admin/BrandsPage.jsx'), vite.ssrLoadModule('/src/features/catalog/admin/admin-api.js'),
   vite.ssrLoadModule('/src/features/catalog/admin/admin-validation.js'), import('axe-core'),
+  vite.ssrLoadModule('/src/features/catalog/admin/AdminCatalogAccess.jsx'),
+  vite.ssrLoadModule('/src/features/catalog/admin/ProductsPage.jsx'),
 ])
 const { createElement: h } = React
 const { render, screen, cleanup, waitFor, within } = testing
@@ -27,14 +29,18 @@ const category = { categoryId: '2', name: 'Coats', version: '1', imageUrl: '/upl
 const brand = { brandId: '3', name: 'Press', version: '1' }
 const envelope = (items, page = 1, total = items.length) => ({ data: { items }, meta: { page, pageSize: 24, total } })
 function fixture(overrides = {}) {
-  return { list: async (kind, page) => envelope(kind === 'products' ? [product] : kind === 'categories' ? [category] : [brand], page),
+  return { session: async () => ({ data: { admin: { adminId: '1' } } }),
+    list: async (kind, page) => envelope(kind === 'products' ? [product] : kind === 'categories' ? [category] : [brand], page),
     detail: async (kind) => ({ data: kind === 'products' ? product : kind === 'categories' ? category : brand }),
     create: async () => ({ data: { cleanupPending: false } }), update: async () => ({ data: { cleanupPending: false } }), remove: async () => ({ data: { cleanupPending: false } }), ...overrides }
 }
 function show(Page, path, api, props = {}) {
   const client = new query.QueryClient({ defaultOptions: { queries: { retry: false, gcTime: 0 }, mutations: { retry: false, gcTime: 0 } } })
+  const element = Page === listModule.ResourceList
+    ? h(accessModule.AdminCatalogAccess, { api }, (protectedApi) => h(Page, { ...props, api: protectedApi }))
+    : h(Page, { api, ...props })
   return render(h(query.QueryClientProvider, { client }, h(router.MemoryRouter, { initialEntries: [path] }, h(router.Routes, null,
-    ...['/admin/products', '/admin/products/new', '/admin/products/:id/edit', '/admin/categories', '/admin/categories/new', '/admin/categories/:id/edit', '/admin/brands', '/admin/brands/new', '/admin/brands/:id/edit'].map((route) => h(router.Route, { key: route, path: route, element: h(Page, { api, ...props }) })),
+    ...['/admin/products', '/admin/products/new', '/admin/products/:id/edit', '/admin/categories', '/admin/categories/new', '/admin/categories/:id/edit', '/admin/brands', '/admin/brands/new', '/admin/brands/:id/edit'].map((route) => h(router.Route, { key: route, path: route, element })),
   ))))
 }
 
@@ -55,6 +61,9 @@ test('catalog admin transport uses JSON, bounded multipart and versioned delete'
   assert.equal(calls[2][2].getAll('images').length, 1)
   assert.deepEqual(JSON.parse(calls[3][2].get('data')).images, [{ uploadIndex: 0 }])
   assert.deepEqual(calls[4], ['delete', '/admin/products/1', { data: { version: '2' } }])
+  const controller = new AbortController()
+  await api.session(controller.signal)
+  assert.deepEqual(calls[5], ['get', '/auth/admin/session', { signal: controller.signal }])
   assert.throws(() => apiModule.multipart(null, null))
 })
 
@@ -97,7 +106,8 @@ test('catalog admin lists display empty, retry and unauthorized states', async (
   assert.ok(await screen.findByText(/do not have permission/))
   view.unmount()
   view = show(listModule.ResourceList, '/admin/products', fixture({ list: async () => { throw Object.assign(new Error(), { code: 'AUTH_REQUIRED', status: 401 }) } }), { kind: 'products' })
-  assert.ok(await screen.findByRole('link', { name: 'Admin sign in' }))
+  assert.ok(await screen.findByText('Sign in as an admin to continue.'))
+  assert.equal(screen.queryByRole('link', { name: 'Admin sign in' }), null)
   view.unmount()
   show(listModule.ResourceList, '/admin/products', fixture({ list: async () => { throw new Error('offline') } }), { kind: 'products' })
   assert.ok(await screen.findByRole('button', { name: 'Try again' }))
@@ -108,12 +118,12 @@ test('catalog category creation validates inputs and submits a file', async () =
   const api = fixture({ create: async (...args) => { calls.push(args); return { data: { cleanupPending: false } } } })
   show(categoryModule.default, '/admin/categories/new', api)
   const user = userEvent.setup()
-  await user.click(screen.getByRole('button', { name: 'Add category' }))
+  await user.click(await screen.findByRole('button', { name: 'Add category' }))
   assert.ok(screen.getByText('Enter a name of up to 255 characters.'))
   assert.equal(document.activeElement.id, 'classification-name')
-  await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Knitwear')
+  await user.type(await screen.findByRole('textbox', { name: 'Name' }), 'Knitwear')
   await user.upload(screen.getByLabelText('Category image'), new File(['image'], 'knit.png', { type: 'image/png' }))
-  await user.click(screen.getByRole('button', { name: 'Add category' }))
+  await user.click(await screen.findByRole('button', { name: 'Add category' }))
   await waitFor(() => assert.equal(calls.length, 1))
   assert.equal(calls[0][0], 'categories')
   assert.deepEqual(calls[0][1], { name: 'Knitwear' })
@@ -140,7 +150,7 @@ test('catalog brand creation uses the image-free request contract', async () => 
   const calls = []
   show(brandModule.default, '/admin/brands/new', fixture({ create: async (...args) => { calls.push(args); return { data: { cleanupPending: false } } } }))
   const user = userEvent.setup()
-  await user.type(screen.getByRole('textbox', { name: 'Name' }), 'New brand')
+  await user.type(await screen.findByRole('textbox', { name: 'Name' }), 'New brand')
   await user.click(screen.getByRole('button', { name: 'Add brand' }))
   await waitFor(() => assert.equal(calls.length, 1))
   assert.deepEqual(calls[0], ['brands', { name: 'New brand' }, []])
@@ -186,7 +196,7 @@ test('catalog product form validates images and duplicate variants before submit
   show(productModule.default, '/admin/products/new', fixture({ create: async (...args) => { calls.push(args) } }))
   const user = userEvent.setup()
   await screen.findByRole('option', { name: 'Coats' })
-  await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Shirt')
+  await user.type(await screen.findByRole('textbox', { name: 'Name' }), 'Shirt')
   await user.type(screen.getByRole('textbox', { name: 'Description' }), 'Cotton')
   await user.selectOptions(screen.getByRole('combobox', { name: 'Category' }), '2')
   await user.selectOptions(screen.getByRole('combobox', { name: 'Brand' }), '3')
@@ -206,7 +216,7 @@ test('catalog product creation submits ordered uploads and canonical data', asyn
   show(productModule.default, '/admin/products/new', fixture({ create: async (...args) => { calls.push(args); return { data: { cleanupPending: false } } } }))
   const user = userEvent.setup()
   await screen.findByRole('option', { name: 'Coats' })
-  await user.type(screen.getByRole('textbox', { name: 'Name' }), 'Shirt')
+  await user.type(await screen.findByRole('textbox', { name: 'Name' }), 'Shirt')
   await user.type(screen.getByRole('textbox', { name: 'Description' }), 'Cotton')
   await user.selectOptions(screen.getByRole('combobox', { name: 'Category' }), '2')
   await user.selectOptions(screen.getByRole('combobox', { name: 'Brand' }), '3')
@@ -235,4 +245,143 @@ test('catalog admin list accessibility markup has no axe violations excluding JS
   await screen.findByRole('heading', { name: 'Jacket' })
   const result = await axeModule.default.run(document.body, { rules: { 'color-contrast': { enabled: false } } })
   assert.deepEqual(result.violations.map((entry) => entry.id), [])
+})
+
+const accessError = (status) => Object.assign(new Error('Access denied'), { status })
+
+test('catalog protects all nine admin entry points before mounting catalog controls', async () => {
+  for (const [path, Page] of [
+    ['/admin/products', productsModule.default],
+    ['/admin/products/new', productModule.default],
+    ['/admin/products/1/edit', productModule.default],
+    ['/admin/categories', categoryModule.default],
+    ['/admin/categories/new', categoryModule.default],
+    ['/admin/categories/2/edit', categoryModule.default],
+    ['/admin/brands', brandModule.default],
+    ['/admin/brands/new', brandModule.default],
+    ['/admin/brands/3/edit', brandModule.default],
+  ]) {
+    let deny
+    const requests = []
+    const api = fixture({
+      session: () => new Promise((resolve, reject) => { deny = reject }),
+      list: async () => { requests.push('list'); return envelope([product]) },
+      detail: async () => { requests.push('detail'); return { data: product } },
+    })
+    const view = show(Page, path, api)
+    assert.match(screen.getByRole('status').textContent, /Checking your admin session/)
+    assert.equal(screen.queryByRole('textbox'), null)
+    assert.equal(screen.queryByRole('link'), null)
+    await testing.act(async () => deny(accessError(403)))
+    assert.match((await screen.findByRole('alert')).textContent, /do not have permission/)
+    assert.equal(screen.queryByRole('button'), null)
+    assert.deepEqual(requests, [])
+    view.unmount()
+  }
+})
+
+test('catalog retries a failed session check on request and requires a valid admin response', async () => {
+  let calls = 0
+  const api = fixture({
+    session: async () => {
+      calls += 1
+      if (calls === 1) throw new Error('offline')
+      return calls === 2 ? { data: {} } : { data: { admin: { adminId: '1' } } }
+    },
+  })
+  show(brandModule.default, '/admin/brands/new', api)
+  const user = userEvent.setup()
+  await user.click(await screen.findByRole('button', { name: 'Try again' }))
+  await user.click(await screen.findByRole('button', { name: 'Try again' }))
+  assert.ok(await screen.findByRole('textbox', { name: /name/i }))
+  assert.equal(calls, 3)
+})
+
+test('catalog signed-out recovery links to admin login when AUTH provides it', async () => {
+  function Page({ api }) {
+    return h(accessModule.AdminCatalogAccess, { api, loginAvailable: true }, () => h('p', null, 'Private'))
+  }
+  show(Page, '/admin/brands', fixture({ session: async () => { throw accessError(401) } }))
+  assert.equal((await screen.findByRole('link', { name: 'Admin sign in' })).getAttribute('href'), '/admin/login')
+  assert.equal(screen.queryByText('Private'), null)
+})
+
+test('catalog hides the form and ignores late reads when a save returns 401', async () => {
+  let completeRead
+  let calls = 0
+  const api = fixture({
+    session: async () => ({ data: { admin: { adminId: '1' } } }),
+    create: async () => { calls += 1; throw accessError(401) },
+    list: async () => new Promise((resolve) => { completeRead = resolve }),
+  })
+  function Page({ api }) {
+    return h(accessModule.AdminCatalogAccess, { api }, (protectedApi) => h(ConcurrentRequests, { api: protectedApi }))
+  }
+  function ConcurrentRequests({ api }) {
+    const list = query.useQuery({ queryKey: ['admin-catalog', 'brands'], queryFn: () => api.list('brands') })
+    const save = query.useMutation({ mutationFn: () => api.create('brands', { name: 'Coats' }),
+      onSuccess: () => assert.fail('The denied save must not succeed') })
+    return h('div', null, h('p', null, 'Private draft'), h('button', { onClick: () => save.mutate() }, 'Save'),
+      list.data?.data.items.map((item) => item.name))
+  }
+  show(Page, '/admin/brands/new', api)
+  await userEvent.setup().click(await screen.findByRole('button', { name: 'Save' }))
+  assert.ok(await screen.findByText('Sign in as an admin to continue.'))
+  await testing.act(async () => completeRead(envelope([brand])))
+  assert.equal(calls, 1)
+  assert.equal(screen.queryByText('Private draft'), null)
+  assert.equal(screen.queryByText('Press'), null)
+  assert.equal(screen.queryByRole('button'), null)
+})
+
+test('catalog removes the list and delete dialog after a forbidden delete', async () => {
+  let calls = 0
+  show(brandModule.default, '/admin/brands', fixture({
+    remove: async () => { calls += 1; throw accessError(403) },
+  }))
+  const user = userEvent.setup()
+  await user.click(await screen.findByRole('button', { name: /Delete Press/ }))
+  await user.click(screen.getByRole('button', { name: 'Confirm delete' }))
+  assert.match((await screen.findByRole('alert')).textContent, /do not have permission/)
+  assert.equal(screen.queryByText('Press'), null)
+  assert.equal(screen.queryByRole('button'), null)
+  assert.equal(calls, 1)
+})
+
+test('catalog rechecks the session on browser history navigation before showing cached content', async () => {
+  let sessions = 0
+  function Page({ api }) {
+    const navigate = router.useNavigate()
+    return h(React.Fragment, null,
+      h('button', { onClick: () => navigate('/admin/brands/new') }, 'Next page'),
+      h('button', { onClick: () => navigate(-1) }, 'Back in history'),
+      h(brandModule.default, { api }))
+  }
+  show(Page, '/admin/brands', fixture({
+    session: async () => {
+      sessions += 1
+      if (sessions === 3) throw accessError(401)
+      return { data: { admin: { adminId: '1' } } }
+    },
+  }))
+  const user = userEvent.setup()
+  await screen.findByRole('heading', { name: 'Press' })
+  await user.click(screen.getByRole('button', { name: 'Next page' }))
+  await screen.findByRole('textbox', { name: /name/i })
+  await user.click(screen.getByRole('button', { name: 'Back in history' }))
+  const alert = await screen.findByRole('alert')
+  assert.match(alert.textContent, /Sign in as an admin/)
+  assert.equal(document.activeElement, alert)
+  assert.equal(screen.queryByRole('heading', { name: 'Press' }), null)
+  assert.equal(sessions, 3)
+})
+
+
+test('catalog detail loads through the session boundary in React Strict Mode', async () => {
+  function Page({ api }) {
+    return h(React.StrictMode, null, h(productModule.default, { api }))
+  }
+  show(Page, '/admin/products/1/edit', fixture())
+  assert.equal((await screen.findByRole('textbox', { name: /name/i })).value, 'Jacket')
+  assert.equal(screen.queryByRole('alert'), null)
 })
