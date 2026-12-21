@@ -28,7 +28,7 @@ The ordered-task rows above and this lane summary are the canonical DEC-008 assi
 
 | Task ID | Blocker | Owner/Decision Needed | Next Action |
 |---|---|---|---|
-| AUTH-005 | Live security verification and remaining AUTH-005 prerequisites. | AUTH integration owner | AUTH-004 password validation and fixture reconciliation is integrated. Record the owner handoff and reconcile the approved security baseline and evidence before AUTH-005 is separately authorized. |
+| AUTH-005 | Live security verification and remaining AUTH-005 prerequisites. | AUTH integration owner | The AUTH-004 policy reconciliation and delegated owner acknowledgement are recorded under AUTH-DEC-003. The main security baseline and test preservation inventory are reviewed in the integration plan. AUTH-005 composition and live checks await separate authorization. |
 
 ## Completion Summary
 

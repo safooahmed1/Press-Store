@@ -437,3 +437,7 @@ On `work/AUTH-frontend`, the focused AUTH suite passed 12/12. The prescribed AUT
 ## 2026-12-21 — AUTH-004 correction integrated locally
 
 The combined AUTH integration tree passed 12/12 focused FE tests, 152/152 unit tests, 71/71 disposable-MySQL integration tests, lint, build and docs validation. The merged client and backend password validators agreed for 529 synthetic inputs. Planned merge subject `merge(AUTH): integrate frontend password policy correction`. Main remains unchanged and no AUTH-005 work was started.
+
+## 2026-12-21 — AUTH-005 preparation review
+
+Recorded the user's delegation and completed the AUTH-004 frontend owner acknowledgement. Pinned main `6e5cbbf` as the security runtime and `80ab5f6` as the published policy, test and historical evidence reference. Read-only Git blob comparison matched 21/21 AUTH runtime files and identified the 12 existing integration tests and seven additional security tests to preserve. The original documentation validator and whitespace checks passed for the documentation update. AUTH-005 remains not started. Main and all runtime and test files are unchanged. Planned documentation subject `docs(AUTH): record frontend handoff and security baseline`.

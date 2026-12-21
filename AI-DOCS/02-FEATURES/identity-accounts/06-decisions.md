@@ -84,3 +84,7 @@
 ## AUTH-DEC-003 frontend reconciliation
 
 The user authorized AUTH-004 to implement the already approved policy recorded on `feature/AUTH-integration` at `828a923`. Client validation counts 15–128 well-formed Unicode code points and preserves the original password for customer registration and customer/admin login. Fixture validation and response fields now match the documented contract. This is a consumer reconciliation to the existing policy. No separately named owner acknowledgement or live AUTH-005 acceptance is recorded.
+
+### AUTH-DEC-003 delegated frontend owner acknowledgement — 2026-12-21
+
+The user explicitly delegated the AUTH-004 acknowledgement to Codex on behalf of the frontend owner. Under that delegation, the frontend password-policy reconciliation is accepted for the AUTH integration handoff. The correction is `3c7acc81a78c2129570b640cc449594d79625128`, integrated locally at `3fdc247551bf8a09c0eb71f69556fb418cf1699c`. The review relies on the recorded form and fixture checks and the 529 synthetic comparisons between the frontend and backend validators. This supersedes the earlier pending owner acknowledgement. Live AUTH-005 acceptance remains open.

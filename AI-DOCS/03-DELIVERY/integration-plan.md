@@ -96,3 +96,37 @@ AUTH-003 is not done, and neither lane/feature integration nor publication is au
 - AUTH-001–004 are present on `feature/AUTH-integration`. The frontend policy correction has been reconciled technically against AUTH-DEC-003. The user authorized the correction and lane merge. A separately identified owner acknowledgement for the INT handoff has not been recorded.
 - The integration branch and `main` at `6e5cbbf` have different AUTH and FND runtime source. Main carries abuse controls, shared authentication guards and session cleanup. The bounded approved security policy and evidence are recorded on `origin/Back-end`, including AUTH-DEC-012. Main omits some AUTH tests from these histories. Agree the exact baseline and scope for transferring the existing security controls and test evidence into the AUTH integration branch before starting the gate. This review does not authorize a merge into main or any AUTH-005 changes.
 - The existing AUTH tests are prerequisite evidence. Complete the agreed live browser/HTTP, isolation and full security suite during AUTH-005 on the reconciled baseline. Record applicable upstream environment evidence separately from local disposable database results.
+
+## 2026-12-21 — AUTH-005 security baseline selection and preservation review
+
+### Selected references
+
+| Role | Immutable commit | Purpose |
+|---|---|---|
+| Security runtime | `main` at `6e5cbbf0b4b18d3096a8de35d442a69fc0df2165` | Authoritative source for the runtime already in main, including authentication admission, shared guards, and expired-session cleanup. |
+| AUTH integration and lane evidence | `3fdc247551bf8a09c0eb71f69556fb418cf1699c` | Keep AUTH-001–004, the frontend policy correction, existing tests, and approved interface and delivery records. |
+| Published security policy, tests, and historical evidence | `origin/Back-end` at `80ab5f6eb6191b910b77a5082971297327c36b25` | Preserve the approved AUTH-DEC-012 policy, public security attestation, source parity, test sources and reporting derivatives. |
+
+The user's delegation closes the AUTH-004 owner acknowledgement documented under AUTH-DEC-003. This supersedes the pending handoff in the preceding review.
+
+### Runtime scope to reconcile in AUTH-005
+
+Git blob comparison found all 21 AUTH runtime JavaScript and SQL files on the selected main commit byte-identical to the published security reference. Eleven runtime files differ from the AUTH integration reference. They cover the admission controls and route wiring, manifest composition, identity and password services, shared guards, session repository, and cleanup job/manifest. The shared production composition files and database transaction outcome files inspected, together with the bootstrap CLI/configuration and package manifests, also match the published reference.
+
+Use the main runtime as the reference during the separately authorized AUTH-005 composition. Preserve existing customer/admin endpoint contracts, both session scopes, AUTH-004 and its policy, and the current migration history. Verify the FND runtime and job registry seams where required before composing the main AUTH code with the integration branch. Changes to those shared owner paths require the documented owner and consumer approval when a shared contract changes. Keep cleanup scheduling inactive unless separately approved. Review cross-feature consumers against the fixed guard contracts without importing unrelated feature implementation.
+
+### Tests and evidence to preserve
+
+Keep all 12 AUTH tests at `3fdc247`, comprising eight server tests and four frontend tests. Those eight server files also exist with identical Git blobs in the published security reference. None of the 19 distinct AUTH test files across the two references is present in the corresponding AUTH paths on the selected main runtime. Seven additional files to preserve from `80ab5f6` follow.
+
+| Coverage | Published test paths |
+|---|---|
+| Admission controls and HTTP/MySQL behavior | `server/src/platform/auth/auth-abuse.test.js`, `tests/integration/auth/auth-admission.integration.test.js`, `tests/integration/auth/auth-admission-mysql.integration.test.js` |
+| Shared authentication guards | `server/src/platform/auth/auth-guards.test.js` |
+| Expired-session cleanup and job behavior | `server/src/platform/auth/session-cleanup.test.js`, `server/src/features/auth/jobs/cleanup-expired-sessions.test.js`, `tests/integration/auth/session-cleanup.integration.test.js` |
+
+Preserve test assertions and their required helpers. Review the differing FND manifest and runtime regression tests by ownership before composing the baseline. Do not replace the AUTH integration fixture or live HTTP suites with the runtime-only main tree.
+
+At `80ab5f6`, the policy and provenance are in `AI-DOCS/02-FEATURES/identity-accounts/06-decisions.md`, `AI-DOCS/03-DELIVERY/security-publication/attestation.md`, `source-parity.json` in the same publication directory, and the public SEC-03 verification report. Refer to the published reports and digests without copying private evidence or reclassifying historical results as new runs. The historical missing-validator exception is specific to its published candidate. Run the original validator on the future combined baseline. Keep environment-specific acceptance, including trusted proxy deployment and scheduling, separate from local fixture checks.
+
+This review pins the reference and inventory. It does not compose the runtime, start AUTH-005, certify the live security gate, or merge into main. The separately authorized AUTH-005 task must compose the agreed scope, run the preserved unit and disposable-database tests plus the live browser, isolation and security checks, and record fresh evidence.
