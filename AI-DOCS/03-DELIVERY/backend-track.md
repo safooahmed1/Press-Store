@@ -17,7 +17,7 @@ This is the Backend developer entry point, not a second specification. Canonical
 | Order | Feature | Workstream | Tasks | Depends On | Branch | Owned Source | Current State |
 |---:|---|---|---|---|---|---|---|
 | 1 | AUTH | WS-AUTH-BE | AUTH-001–AUTH-003 | FND DB/HTTP contracts; A-005 | `work/AUTH-backend` | `server/src/features/auth/**`, `server/src/platform/auth/**`, bootstrap script | AUTH-001/002 remain blocked; AUTH-003 implemented under AUTH-DEC-007/008, blocked on original docs validator; full rerun and host cleanup passed, verification-matrix §27 |
-| 2 | CAT | WS-CAT-BE | CAT-001–CAT-003 | AUTH guard; FND DB/storage/HTTP | `work/CAT-backend` | `server/src/features/catalog/**` | CAT-002/003 accepted done (CAT-DEC-007); checkpoint commit/push authorized CAT-DEC-008. CAT-002 checkpoint 43ebb11; CAT-003 pending execution record. CAT-001 blocked, validator/full gates open. |
+| 2 | CAT | WS-CAT-BE | CAT-001–CAT-003 | AUTH guard; FND DB/storage/HTTP | `work/CAT-backend` | `server/src/features/catalog/**` | BE 3/3. CAT-001 verification closeout passed. CAT-002/003 accepted under CAT-DEC-007, checkpoints `43ebb11` and `a6603ca`. History reconciliation and live integration remain open. |
 | 3 | SET | WS-SET-BE | SET-001 | AUTH guard; FND DB/HTTP | `work/SET-backend` | `server/src/features/settings/**` | planned; parallel-safe with CAT-BE after dependencies |
 | 4 | HOME | WS-HOME-BE | HOME-001 | CAT admin/curation contract; FND storage | `work/HOME-backend` | `server/src/features/homepage/**` | planned |
 | 5 | CART | WS-CART-BE | CART-001–CART-002 | AUTH and CAT read contracts | `work/CART-backend` | `server/src/features/cart/**` | planned; parallel-safe with HOME-BE |

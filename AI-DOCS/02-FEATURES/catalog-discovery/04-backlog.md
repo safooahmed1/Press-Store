@@ -8,7 +8,7 @@
 
 | Order | Task ID | Parent/Sub-feature | Workstream | Summary | Requirement IDs | Depends On | Owned Paths | Verification | Status | Branch | Commit Ref | Evidence |
 |---:|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | CAT-001 | CAT/domain | WS-CAT-BE | Add catalog schema, money/discount, image, variant, and classification services | REQ-CAT-001, REQ-CAT-002, REQ-CAT-003, REQ-CAT-006, REQ-CAT-017, REQ-CAT-018 | FND-002, FND-004 | CAT server migrations/services | migration/unit tests | `blocked` | `work/CAT-backend` | User-authorized preservation checkpoint; planned chore(CAT-001): checkpoint verified catalog domain foundation | CAT-001 evidence appendix in verification-matrix; code checks pass, original docs validator BLOCKED / NOT RUN. |
+| 1 | CAT-001 | CAT/domain | WS-CAT-BE | Add catalog schema, money/discount, image, variant, and classification services | REQ-CAT-001, REQ-CAT-002, REQ-CAT-003, REQ-CAT-006, REQ-CAT-017, REQ-CAT-018 | FND-002, FND-004 | CAT server migrations/services | migration/unit tests | `done` | `work/CAT-backend` | Implementation checkpoint `2c6bb4f`; planned closeout `docs(CAT-001): record verified catalog domain closeout` | Original validator and isolated backend checks pass. See verification-matrix, CAT-001 closeout, 2026-12-21. |
 | 2 | CAT-002 | CAT/public-api | WS-CAT-BE | Implement paginated public list/detail/classification APIs and five filters | REQ-CAT-005, REQ-CAT-009, REQ-CAT-010, REQ-CAT-011, REQ-CAT-012, REQ-CAT-013, REQ-CAT-015, REQ-CAT-019 | CAT-001, FND-003 | CAT public routes/repos | filter/API tests | `done` | `work/CAT-backend` | Checkpoint 43ebb117945afe60babd86c12a55cd4091ea1514; accepted CAT-DEC-007; publication CAT-DEC-008 | 2026-11-04: accepted task tracking; verification appendix records 161 unit / 95 integration, lint/build/diff passes. Original validator BLOCKED / NOT RUN; checkpoint publication does not satisfy feature gates. |
 | 3 | CAT-003 | CAT/admin-api | WS-CAT-BE | Implement admin catalog CRUD, uploads, variants, flags, and safe deletion | REQ-CAT-004, REQ-CAT-016, REQ-CAT-017, REQ-CAT-018, REQ-CAT-019 | CAT-001, AUTH-AUTH-002, STO-FND-001 | CAT admin routes/services | admin/upload/conflict tests | `done` | `work/CAT-backend` | User-authorized checkpoint; planned chore(CAT-003): checkpoint verified admin catalog management; CAT-DEC-008 | 2026-11-04: accepted task tracking; verification appendix records 161 unit / 95 integration, lint/build/diff passes. Original validator BLOCKED / NOT RUN; checkpoint publication does not satisfy feature gates. |
 | 4 | CAT-004 | CAT/storefront | WS-CAT-FE | Build Shop/Product Details with required filters, variants, gallery, and exclusions | REQ-CAT-007, REQ-CAT-008, REQ-CAT-009, REQ-CAT-010, REQ-CAT-011, REQ-CAT-012, REQ-CAT-013, REQ-CAT-014, REQ-SCOPE-006, REQ-SCOPE-008, REQ-SCOPE-009, REQ-SCOPE-016 | CAT-002, UI-002 | `src/features/catalog/shop/**`, `product/**` | component/responsive tests | `not-started` | `work/CAT-frontend` | — | — |
@@ -29,12 +29,12 @@ The ordered-task rows above and this lane summary are the canonical DEC-008 assi
 
 | Task ID | Blocker | Owner/Decision Needed | Next Action |
 |---|---|---|---|
-| CAT-001; feature verification | Original required documentation validator is unavailable. | Original tooling owner / user | Keep BLOCKED / NOT RUN; no replacement. CAT-002/003 task tracking accepted under CAT-DEC-007; no validator or feature pass. |
+| CAT-006 | Backend history reconciliation and upstream integration gates remain open. | CAT integration owner | Reconcile the lane histories, confirm readiness and obtain merge authorization before composing the live CAT baseline. |
 
 ## Completion Summary
 
-- **Completed:** 2/6 — CAT-002 and CAT-003 done by user acceptance, CAT-DEC-007; BE 2/3 accepted.
-- **Next ready task:** None in the requested BE scope while CAT-001 remains formally blocked. CAT-004/005 are separately owned FE; CAT-006 INT prerequisites remain open. No next task authorized.
+- **Completed on this branch:** 3/6 — CAT-001 verified and CAT-002/003 accepted under CAT-DEC-007. BE is 3/3. The separately verified CAT-004/005 records remain on `work/CAT-frontend`.
+- **Next ready task:** None in CAT-BE. History reconciliation and upstream readiness precede CAT-006 in CAT-INT.
 - **Feature status:** `in-progress`
 
 ## 2026-11-04 — CAT-001 bounded backend implementation

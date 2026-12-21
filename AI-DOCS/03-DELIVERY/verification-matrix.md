@@ -870,3 +870,18 @@ Bounded closeout checks: task rows CAT-002/003 done by acceptance; CAT-001 block
 ## 2026-11-04 — Current checkpoint publication disposition
 
 CAT-DEC-008 authorizes separate CAT-002/CAT-003 checkpoint commits and non-force push. CAT-002 checkpoint is 43ebb117945afe60babd86c12a55cd4091ea1514. CAT-003 planned subject is chore(CAT-003): checkpoint verified admin catalog management; resulting hash/push confirmation are reported from Git after execution, not invented in this record. Earlier local/uncommitted/no-authorization entries remain historical and are superseded for this publication only. Task accounting remains CAT-002/003 accepted done (2/6, BE 2/3); CAT-001 blocked. Original docs validation BLOCKED / NOT RUN; feature remains in-progress, all three Passed boxes unchecked. No new code tests run for publication, no PR/merge/deploy/next task.
+
+## 2026-12-21 — CAT-001 verification closeout
+
+Verified `work/CAT-backend` at `a6603ca` with Node 24.24.0 and a temporary MySQL Community Server 8.4.13 executable. The test harness created private datadirs and used loopback connections. The original implementation checkpoint is `2c6bb4f`. The closeout changes documentation only.
+
+| Check | Command | Observed result |
+|---|---|---|
+| Original documentation validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | PASS. The historical unavailable-validator record is preserved. |
+| Focused domain and MySQL | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/catalog/services/catalog.test.js server/src/features/catalog/services/catalog-domain.integration.test.js` | 14/14 passed across 4 suites. Includes migration discovery, schema upgrade and rerun, images, exact money, variant availability, transaction rollback, file compensation and guarded classification deletion. |
+| Full unit | `npm run test` | 161/161 passed across 33 suites. The initial sandbox run denied a Foundation test's nested npm spawn with EPERM. The rerun outside the sandbox passed without changes to the runner or tests. |
+| Full integration | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` | 95/95 passed across 18 suites, including the public and admin catalog API checks. |
+| Lint/build and diff | `npm run lint`, `npm run build`, `git diff --check`, `git diff --cached --check` | Passed. |
+| Test cleanup | Check for MySQL test processes, disposable datadirs and temporary catalog storage after the suites exit. | No test MySQL processes, disposable datadirs or catalog storage directories remained. |
+
+All listed suites had zero skips, failures and cancellations in the passing runs. This evidence covers the backend branch. Integration history reconciliation, browser-to-API auth and storage checks, consumer scenarios and hosting verification remain open.

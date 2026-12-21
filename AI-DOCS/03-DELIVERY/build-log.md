@@ -453,3 +453,7 @@ CAT-002 source-only baseline was previously verified with 153 unit / 85 isolated
 ## 2026-11-04 — Current checkpoint publication disposition
 
 CAT-DEC-008 authorizes separate CAT-002/CAT-003 checkpoint commits and non-force push. CAT-002 checkpoint is 43ebb117945afe60babd86c12a55cd4091ea1514. CAT-003 planned subject is chore(CAT-003): checkpoint verified admin catalog management; resulting hash/push confirmation are reported from Git after execution, not invented in this record. Earlier local/uncommitted/no-authorization entries remain historical and are superseded for this publication only. Task accounting remains CAT-002/003 accepted done (2/6, BE 2/3); CAT-001 blocked. Original docs validation BLOCKED / NOT RUN; feature remains in-progress, all three Passed boxes unchecked. No new code tests run for publication, no PR/merge/deploy/next task.
+
+## 2026-12-21 — CAT-001 closeout on work/CAT-backend
+
+The original documentation validator, focused domain tests (14/14), full unit tests (161/161), full disposable MySQL integration tests (95/95), lint and build passed. CAT-001 closes against existing checkpoint `2c6bb4f`. CAT-BE is 3/3 and its current backend checks pass. Branch reconciliation and the upstream and live CAT integration gates remain open. Planned local closeout subject `docs(CAT-001): record verified catalog domain closeout`.
