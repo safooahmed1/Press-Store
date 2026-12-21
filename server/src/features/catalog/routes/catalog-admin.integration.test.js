@@ -34,7 +34,13 @@ describe('catalog admin real MySQL CRUD, uploads and security', {
     database = createDatabase(fixture.config)
     root = await mkdtemp(path.join(tmpdir(), 'press-cat003-images-'))
     const migrations = await loadMigrations()
-    await runMigrations({ config: fixture.config, migrations: migrations.filter(({ name }) => name !== 'cat_004_create_curation_state.sql') })
+    const firstCuration = 'cat_004_create_curation_state.sql'
+    assert.ok(migrations.some(({ name }) => name === firstCuration))
+    // Exercise the upgrade from a contiguous migration prefix. cat_005 depends on cat_004.
+    await runMigrations({
+      config: fixture.config,
+      migrations: migrations.filter(({ name }) => name < firstCuration),
+    })
     await runMigrations({ config: fixture.config, migrations })
     await runMigrations({ config: fixture.config, migrations })
     const now = new Date()

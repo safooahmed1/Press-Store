@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { existsSync } from 'node:fs'
 import { mkdtemp, readdir, rm } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -13,13 +14,23 @@ import { createImageStorage } from '../../../platform/storage/image-storage.js'
 import { createCatalogRepository } from '../repositories/catalog.js'
 import { createCatalogService } from './catalog.js'
 
+// The older backend baseline has no curation revision service. Its presence
+// requires the forward migration even if the migration file is accidentally omitted.
+const hasCurationRevision = existsSync(new URL('../repositories/curation-state.js', import.meta.url))
+
 const product = (categoryId, brandId, extra = {}) => ({ name: 'Jacket', description: 'Cotton jacket', categoryId,
   brandId, priceMinor: 10001, discountPercent: '12.50', variants: [{ color: 'Black', size: 'M' }], ...extra })
 
 describe('catalog migration discovery', () => {
   it('discovers immutable forward migrations through FND without startup wiring', async () => {
     const names = (await loadMigrations()).filter(({ name }) => name.startsWith('cat_')).map(({ name }) => name)
-    assert.deepEqual(names, ['cat_001_create_classifications.sql', 'cat_002_create_products.sql', 'cat_003_create_images_variants.sql', 'cat_004_create_curation_state.sql'])
+    assert.deepEqual(names, [
+      'cat_001_create_classifications.sql',
+      'cat_002_create_products.sql',
+      'cat_003_create_images_variants.sql',
+      'cat_004_create_curation_state.sql',
+      ...(hasCurationRevision ? ['cat_005_add_curation_revision.sql'] : []),
+    ])
   })
 })
 
@@ -47,8 +58,26 @@ describe('catalog isolated MySQL domain integrity', {
     const category = await service.createCategory({ name: 'Outerwear' }, upload)
     const brand = await service.createBrand({ name: 'Press' })
     categoryId = category.id; brandId = brand.id
+    await runMigrations({ config: fixture.config, migrations: migrations.slice(0, 4) })
+    const [originalState] = await database.query('SELECT state_id FROM catalog_curation_states')
+    assert.equal(originalState.state_id, 1)
     await runMigrations({ config: fixture.config, migrations })
+    if (hasCurationRevision) {
+      const [upgradedState] = await database.query(
+        'SELECT state_id, curation_version FROM catalog_curation_states',
+      )
+      assert.deepEqual({ ...upgradedState }, { state_id: 1, curation_version: 1 })
+      await assert.rejects(database.query('UPDATE catalog_curation_states SET curation_version = 0 WHERE state_id = 1'),
+        { code: 'DB_CONSTRAINT_FAILED' })
+      await database.query('UPDATE catalog_curation_states SET curation_version = 2 WHERE state_id = 1')
+    }
     await runMigrations({ config: fixture.config, migrations })
+    if (hasCurationRevision) {
+      const [retainedState] = await database.query(
+        'SELECT state_id, curation_version FROM catalog_curation_states',
+      )
+      assert.deepEqual({ ...retainedState }, { state_id: 1, curation_version: 2 })
+    }
     await assert.rejects(service.createBrand({ name: 'Press' }), { code: 'DB_CONSTRAINT_FAILED' })
     const beforeFiles = await readdir(root)
     await assert.rejects(service.createCategory({ name: 'Outerwear' }, upload), { code: 'DB_CONSTRAINT_FAILED' })

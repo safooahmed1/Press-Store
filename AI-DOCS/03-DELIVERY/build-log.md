@@ -457,3 +457,7 @@ CAT-DEC-008 authorizes separate CAT-002/CAT-003 checkpoint commits and non-force
 ## 2026-12-21 — CAT-001 closeout on work/CAT-backend
 
 The original documentation validator, focused domain tests (14/14), full unit tests (161/161), full disposable MySQL integration tests (95/95), lint and build passed. CAT-001 closes against existing checkpoint `2c6bb4f`. CAT-BE is 3/3 and its current backend checks pass. Branch reconciliation and the upstream and live CAT integration gates remain open. Planned local closeout subject `docs(CAT-001): record verified catalog domain closeout`.
+
+## 2026-12-21 — CAT backend migration compatibility follow-up
+
+Backend integration passed 95/95 on `work/CAT-backend`. Isolated CAT integration snapshot with all six restored test files and the unchanged fifth migration passed 24/24 focused MySQL checks. Lint, build and original docs validator passed. Planned local subject `test(CAT-001): preserve catalog migration upgrade coverage`. No branch merge and no CAT-006 execution.

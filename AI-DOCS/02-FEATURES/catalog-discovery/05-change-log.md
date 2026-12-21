@@ -35,3 +35,7 @@ CAT-DEC-008 authorizes separate CAT-002/CAT-003 checkpoint commits and non-force
 ## 2026-12-21 — CAT-001 verification closeout
 
 Reverified the existing domain implementation on `work/CAT-backend`. The original documentation validator now passes. Focused domain and migration checks, the full backend unit and integration suites, lint, and build passed. The integration suites used disposable MySQL 8.4.13 databases. CAT-001 closes on the backend branch with the original implementation checkpoint preserved. CAT-002/003 retain their accepted status under CAT-DEC-007. Planned closeout subject `docs(CAT-001): record verified catalog domain closeout`. See the CAT-001 closeout appendix in the verification matrix.
+
+## 2026-12-21 — CAT backend migration test compatibility
+
+Retain all six catalog backend test files and update the two migration fixtures on `work/CAT-backend`. The admin fixture migrates a contiguous prefix before applying the full sequence. The domain test verifies the original four migrations and requires the fifth when the newer curation revision repository is present. The CAT integration snapshot retains `cat_005_add_curation_revision.sql` unchanged. Its database test checks revision initialization, the positive constraint and preservation on rerun. Planned subject `test(CAT-001): preserve catalog migration upgrade coverage`.

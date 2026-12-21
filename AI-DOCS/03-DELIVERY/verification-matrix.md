@@ -885,3 +885,11 @@ Verified `work/CAT-backend` at `a6603ca` with Node 24.24.0 and a temporary MySQL
 | Test cleanup | Check for MySQL test processes, disposable datadirs and temporary catalog storage after the suites exit. | No test MySQL processes, disposable datadirs or catalog storage directories remained. |
 
 All listed suites had zero skips, failures and cancellations in the passing runs. This evidence covers the backend branch. Integration history reconciliation, browser-to-API auth and storage checks, consumer scenarios and hosting verification remain open.
+
+## 2026-12-21 — CAT migration compatibility follow-up
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Backend integration | Node 24.24.0, `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` on `work/CAT-backend` | 95/95 passed on the four-migration baseline with MySQL 8.4.13. |
+| CAT integration snapshot | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/catalog/services/catalog-domain.integration.test.js server/src/features/catalog/routes/catalog-public.integration.test.js server/src/features/catalog/routes/catalog-admin.integration.test.js` with the six preserved files on the newer CAT baseline | 24/24 passed, with zero skips or cancellations. Verified the unchanged fifth migration initializes the revision, rejects zero and preserves a changed revision across reruns. |
+| Lint, build, documentation and whitespace | `npm run lint`, `npm run build`, original docs validator, `git diff --check` and staged equivalent on `work/CAT-backend` | Passed. Only backend tests and the associated delivery records changed. |
