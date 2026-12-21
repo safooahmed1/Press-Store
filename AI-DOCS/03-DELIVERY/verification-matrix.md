@@ -798,3 +798,16 @@ Verified `work/AUTH-backend` at `f3f52da` on Node 24.24.0 with disposable MySQL 
 | Fixture cleanup | Inspect disposable MySQL processes and temporary data directories after tests | No test database processes or fixture directories remained. |
 
 This evidence closes the AUTH-002 backend task. The full AC-AUTH-001 feature acceptance still requires client integration evidence. AUTH-003 and AUTH-005 are outside this closeout.
+
+## 2026-12-21 — AUTH-003 verification closeout
+
+Verified `work/AUTH-backend` at `1879e0b`, with implementation checkpoint `7e3ca00` preserved. The closeout changes documentation only. Execution used Node 24.24.0 and disposable MySQL Community Server 8.4.13 on loopback.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused bootstrap and admin API | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/config/admin-bootstrap-config.test.js server/src/features/auth/services/auth-admin-bootstrap.test.js server/src/features/auth/routes/auth-admin.integration.test.js` | 9/9 passed. Covers CLI idempotency, concurrent singleton enforcement, admin/current-session/logout endpoints, absence of public admin registration, expiry and separation from customer sessions. |
+| Backend regression | `npm run test` and `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` | 140/140 unit and 71/71 integration cases passed. Zero failures, skips or cancellations. |
+| Build and documentation | `npm run lint`, `npm run build`, the original documentation validator, and working-tree and staged whitespace checks | Passed. Previous validator failures remain historical evidence. |
+| Fixture cleanup | Check test processes and disposable data directories after exit | No test MySQL process or disposable datadir remained. |
+
+This completes the AUTH-003 backend task. Feature acceptance checkboxes, production/hosting evidence, and the AUTH-005 live security and browser integration gate retain their separate status.

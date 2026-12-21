@@ -50,7 +50,7 @@
 - `npm run test -- ui` passed 23/23 with the existing child-process helper rerun using authorized elevated execution; `npm run lint` and `npm run build` passed. Chrome headless visual QA captured mobile/tablet/desktop evidence under the UI feature evidence directory.
 - UI-001 is done; UI remains in progress at 1/4. No push, merge, deployment, or next-task implementation occurred.
 | UI | feature | planned | `feature/UI-design-system-app-shell` | 0/4 | Planning only; no implementation evidence | A-003/A-004 affect content; A-007 reference screenshot unavailable |
-| AUTH | feature | in-progress | `feature/AUTH-integration` | 0/5 | 2026-11-02: AUTH-003 full rerun unit 140/140, actual-MySQL integration 71/71 (no skips), lint/build/diff and cleanup pass; verification-matrix §27 | AUTH-001/002/003 blocked on original validator; no commit authorized |
+| AUTH | feature | in-progress | `feature/AUTH-integration` | 3/5 on BE branch | 2026-12-21: AUTH-BE 3/3 verified on `work/AUTH-backend`, ready for integration | Lane composition and AUTH-005 remain open |
 | CAT | feature | planned | `feature/CAT-integration` | 0/6 | DEC-008 splits BE/FE/INT; no implementation evidence | Dependencies not implemented |
 | SET | feature | planned | `feature/SET-integration` | 0/3 | DEC-008 splits BE/FE/INT; no implementation evidence | A-004 optional social scope |
 | HOME | feature | planned | `feature/HOME-integration` | 0/4 | DEC-008 splits BE/FE/INT; no implementation evidence | Dependencies not implemented |
@@ -411,3 +411,7 @@ Original documentation validator, 13/13 focused identity and database-backed ses
 ## 2026-12-21 — AUTH-002 closeout on work/AUTH-backend
 
 Original documentation validator, 24/24 focused manifest/input/repository checks, 5/5 focused HTTP/core checks, 140/140 full unit checks, 71/71 full disposable-MySQL integration checks, lint and build passed. AUTH-BE is 2/3 complete on this branch. Planned local subject `docs(AUTH-002): record verified customer API closeout`. AUTH-003 and AUTH-005 remain separate gates. No code change or merge.
+
+## 2026-12-21 — AUTH-003 closeout on work/AUTH-backend
+
+Original documentation validator, 9/9 focused bootstrap/admin API checks, 140/140 unit checks, 71/71 isolated MySQL integration checks, lint and build passed. AUTH-BE is 3/3 and ready for integration. Planned local subject `docs(AUTH-003): record verified admin API closeout`. No AUTH-005 execution, merge, or release claim.

@@ -117,3 +117,7 @@ The original validator and isolated backend verification passed on `work/AUTH-ba
 ## 2026-12-21 — AUTH-002 customer API closeout
 
 Reverified customer registration, login, account reads, and logout on the existing implementation. The original documentation validator, focused inputs and routing checks, and HTTP scenarios with disposable MySQL passed. The existing FND composition amendment remains as approved in AUTH-DEC-005 / FND-DEC-009. The backend task closes with checkpoint `7f3849f` preserved. Customer browser integration and the full AUTH feature gate remain open. Planned closeout subject `docs(AUTH-002): record verified customer API closeout`.
+
+## 2026-12-21 — AUTH-003 admin API closeout
+
+Reverified single-admin bootstrap, its idempotent CLI, admin login/session/logout, and customer/admin isolation on the existing backend implementation. The original documentation validator and all focused and broader backend checks passed. AUTH-BE is complete and ready for integration. The implementation checkpoint `7e3ca00` remains unchanged. Planned local subject `docs(AUTH-003): record verified admin API closeout`. Live AUTH feature acceptance remains an AUTH-005 gate.
