@@ -770,3 +770,17 @@ merge, deployment, next task, acceptance change or completion claim. AUTH-003 st
 AUTH remains 0/5. Source/test/dependency content is unchanged since §27; no application test
 rerun is claimed for this documentation/Git-only step. Whitespace/staging inventory reviewed
 before commit; resulting hash and remote verification reported in chat without follow-up commit.
+
+## 2026-12-21 — AUTH-001 verification closeout
+
+The verified branch is `work/AUTH-backend` at `7e3ca00`, with the AUTH-001 implementation checkpoint `9b86081`. Tests used Node 24.24.0 and disposable MySQL Community Server 8.4.13. The current change is documentation only.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Original documentation validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Passed. The missing-validator results in §§22–23 remain historical evidence. |
+| Focused identity/session | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/auth/repositories/auth-identities.test.js server/src/features/auth/services/auth-core.test.js server/src/features/auth/services/auth-core.integration.test.js server/src/platform/auth/auth-sessions.test.js` | 13/13 passed. Includes migration discovery, populated upgrade and rerun, uniqueness and scope, rotation rollback, persistence across pool recreation, and session cookie properties. |
+| Full regression | `npm run test` and `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` | 140/140 unit and 71/71 integration cases passed with no skips or cancellations. |
+| Lint, build and whitespace | `npm run lint`, `npm run build`, `git diff --check`, `git diff --cached --check` | Passed. |
+| Fixture cleanup | Check for disposable MySQL processes and datadirs after test exits | No test MySQL processes or disposable datadirs remained. |
+
+AUTH-001 is complete on the backend branch with FND-002/003 accepted for downstream development and A-005 confirmed. The full AC-AUTH-003 feature checkbox stays open for AUTH-005. These results do not establish hosting or live cross-feature integration.

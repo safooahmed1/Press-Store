@@ -109,3 +109,7 @@ commands, logs and evidence: verification-matrix §27.
   no application test rerun for documentation/Git-only preservation. See §28 for review boundaries.
 - Original validation remains BLOCKED / NOT RUN, AUTH-003 blocked, AUTH 0/5. No completion,
   PR, merge, deployment or later task. Existing stashes and unrelated artifacts preserved.
+
+## 2026-12-21 — AUTH-001 identity and session closeout
+
+The original validator and isolated backend verification passed on `work/AUTH-backend`. The existing identity and scoped session implementation remains at checkpoint `9b86081`. FND-002 and FND-003 remain accepted dependencies for downstream development, and A-005 is confirmed by AUTH-DEC-002. This records the AUTH-001 task gate. AUTH-002/003 and AUTH-005 retain their separate gates. Planned closeout subject `docs(AUTH-001): record verified identity foundation closeout`.
