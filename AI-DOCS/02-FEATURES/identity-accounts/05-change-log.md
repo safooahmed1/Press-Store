@@ -134,3 +134,11 @@ Reverified single-admin bootstrap, its idempotent CLI, admin login/session/logou
 ## 2026-12-21 — Local AUTH backend lane integration
 
 Integrated `work/AUTH-backend` at `f2e1a97` into `feature/AUTH-integration`, whose existing AUTH-004 frontend tip was `8c6741d`. Resolved documentation conflicts by retaining the backend task closeouts and frontend completion evidence. Server, client, and dependency files match their owning inputs. The combined branch records four of five completed tasks. AUTH-005 remains a separate task.
+
+### 2026-12-21 — AUTH-004 password policy reconciliation
+
+Customer registration and customer/admin sign-in now validate the approved AUTH-DEC-003 Unicode password bounds and submit valid passwords unchanged. Registration explains the length rule through the existing accessible field hint. Fixture errors use the validation envelope, and registration and session fixtures return only the documented account fields. The user authorized the frontend correction. Planned local subject `fix(AUTH-004): align forms and fixtures with password policy`. Browser and component verification used fixtures.
+
+## 2026-12-21 — Local integration of the AUTH-004 policy correction
+
+Integrated frontend correction `3c7acc8` into `feature/AUTH-integration` at `828a923`. Reconciled five documentation conflicts while preserving the closed backend task records and the original frontend policy evidence. The existing backend and package files were unchanged. This integrates the AUTH-004 correction, with AUTH-005 remaining separate.

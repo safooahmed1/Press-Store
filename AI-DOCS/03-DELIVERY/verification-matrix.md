@@ -839,3 +839,27 @@ Scope is the local merge result of `work/AUTH-backend` at `f2e1a97` into `featur
 | Build, documentation and whitespace | `npm run lint`, `npm run build`, the original documentation validator, and working-tree/staged whitespace checks | Passed. |
 
 The local lane merge does not close the full AUTH-005 live browser and security gate. The AUTH-004 password-policy reconciliation/owner acknowledgement documented in the AUTH contract remains for INT. No deployment or merge into main is included.
+
+## 2026-12-21 — AUTH-004 password policy reconciliation
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused AUTH frontend | Node 24.24.0 with `node --test --test-isolation=none src/features/auth/api/password-policy.test.js src/features/auth/api/auth-api.test.js src/features/auth/auth-004.component.test.js src/features/auth/manifest.test.js` | 12/12 passed. Covers the inclusive 15/128 code-point bounds, invalid 14/129 and unpaired surrogates, unmodified valid input across all three forms, generic credential failure, safe account DTOs, and the existing axe check. |
+| Prescribed AUTH command | `npm run test -- auth` | Exit 0. The focused run above establishes the individual case count. |
+| Chrome fixture smoke | Headless Chrome against Vite and a temporary signed-out HTTP fixture at 375×812, 768×1024, and 1440×900. | Registration and both login screens had no horizontal overflow. At 375px, Enter submitted the registration form, validation focused the password, and the hint and error were associated with the field. No POST occurred for the invalid input. An initial automation attempt did not dispatch the keyboard input text; the corrected rerun passed. |
+| Repository checks | `npm run lint`, `npm run build`, original documentation validator, working-tree and staged whitespace checks | Passed. |
+
+The FE verification gate is satisfied against fixtures. Live auth integration, final owner handoff and AUTH-005 remain separate from this correction.
+
+## 2026-12-21 — AUTH-004 policy correction lane merge
+
+Verified the local merge tree of frontend `3c7acc8` into AUTH integration `828a923` on Node 24.24.0. Five conflicts were documentation only. Client source matches the FE parent. Server, bootstrap and dependency files match the integration parent.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused AUTH-004 | `node --test --test-isolation=none` for AUTH password policy, API adapter, component and manifest test files | 12/12 passed, including unchanged Unicode submission and exact allowed bounds. |
+| Client/server validation compatibility | Compare the production FE predicate with the backend password validator on the merged tree. Synthetic cases include ASCII, Arabic, supplementary characters, spaces, malformed Unicode and out-of-range lengths. | 529 comparisons matched. Each successful backend validation returned its original input. |
+| Full regression | `npm run test`, then `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` with disposable MySQL 8.4.13 | 152/152 unit and 71/71 integration checks passed with no skips, failures or cancellations. |
+| Repository gates | Lint, build, original documentation validator and staged/unstaged whitespace checks | Passed. |
+
+This evidence records the AUTH-004 merge. The complete AUTH-005 browser and security gate remains open. Neither main nor CAT integration was changed.

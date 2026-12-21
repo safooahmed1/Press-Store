@@ -90,3 +90,9 @@ bootstrap security semantics and Node lint coverage. API-AUTH-002 paths/DTOs rem
 No FE source/fixture or shared runtime/DB contract changes. AUTH-005 still owns rate limiting,
 reusable feature guards and full browser/security acceptance. See §26 evidence and cleanup blockers;
 AUTH-003 is not done, and neither lane/feature integration nor publication is authorized.
+
+## 2026-12-21 — AUTH-005 readiness after the AUTH-004 correction
+
+- AUTH-001–004 are present on `feature/AUTH-integration`. The frontend policy correction has been reconciled technically against AUTH-DEC-003. The user authorized the correction and lane merge. A separately identified owner acknowledgement for the INT handoff has not been recorded.
+- The integration branch and `main` at `6e5cbbf` have different AUTH and FND runtime source. Main carries abuse controls, shared authentication guards and session cleanup. The bounded approved security policy and evidence are recorded on `origin/Back-end`, including AUTH-DEC-012. Main omits some AUTH tests from these histories. Agree the exact baseline and scope for transferring the existing security controls and test evidence into the AUTH integration branch before starting the gate. This review does not authorize a merge into main or any AUTH-005 changes.
+- The existing AUTH tests are prerequisite evidence. Complete the agreed live browser/HTTP, isolation and full security suite during AUTH-005 on the reconciled baseline. Record applicable upstream environment evidence separately from local disposable database results.

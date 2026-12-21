@@ -1,7 +1,28 @@
 import { ApiError } from '../../../../shared/api/http-client.js'
+import { meetsPasswordPolicy, passwordPolicyError } from '../../api/password-policy.js'
+
+export const fixturePassword = 'correct-password'
+
+function checkPassword(password) {
+  if (!meetsPasswordPolicy(password)) {
+    throw new ApiError({
+      code: 'VALIDATION_FAILED',
+      status: 422,
+      message: 'Request validation failed',
+      fieldErrors: { password: passwordPolicyError },
+    })
+  }
+}
+
+function checkCredentials(password) {
+  checkPassword(password)
+  if (password !== fixturePassword) {
+    throw new ApiError({ code: 'INVALID_CREDENTIALS', message: 'Invalid credentials', status: 401 })
+  }
+}
 
 export const customerFixture = Object.freeze({
-  customer: Object.freeze({ customerId: 'customer-1', firstName: 'Amina', lastName: 'Ali', phone: '+201012345678' }),
+  customer: Object.freeze({ customerId: '1', firstName: 'Amina', lastName: 'Ali', phone: '+201012345678' }),
 })
 
 export function createAuthFixtureApi({ customer = null, admin = null } = {}) {
@@ -9,11 +30,13 @@ export function createAuthFixtureApi({ customer = null, admin = null } = {}) {
   let adminSession = admin
   return {
     async registerCustomer(payload) {
-      customerSession = { customer: { ...customerFixture.customer, ...payload, phone: payload.phone } }
+      checkPassword(payload.password)
+      const { firstName, lastName, phone } = payload
+      customerSession = { customer: { customerId: customerFixture.customer.customerId, firstName, lastName, phone } }
       return customerSession
     },
     async loginCustomer(payload) {
-      if (payload.password !== 'correct-password') throw new ApiError({ code: 'INVALID_CREDENTIALS', message: 'Invalid credentials', status: 401 })
+      checkCredentials(payload.password)
       customerSession = customerFixture
       return customerSession
     },
@@ -23,8 +46,8 @@ export function createAuthFixtureApi({ customer = null, admin = null } = {}) {
       return customerSession
     },
     async loginAdmin(payload) {
-      if (payload.password !== 'correct-password') throw new ApiError({ code: 'INVALID_CREDENTIALS', message: 'Invalid credentials', status: 401 })
-      adminSession = { admin: { adminId: 'admin-1' } }
+      checkCredentials(payload.password)
+      adminSession = { admin: { adminId: '1' } }
       return adminSession
     },
     async getAdminSession() {

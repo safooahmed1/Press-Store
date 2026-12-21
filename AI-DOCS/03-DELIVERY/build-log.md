@@ -429,3 +429,11 @@ Corrected the frontend test assertion for multiple field alerts and test-only qu
 ## 2026-12-21 — AUTH backend integrated locally
 
 Combined AUTH-BE `f2e1a97` with the existing AUTH-004 frontend on `feature/AUTH-integration` at `8c6741d`. The merge result passed 7/7 focused frontend checks, 147/147 unit tests, 71/71 isolated MySQL integration tests, lint, build, and the original documentation validator. Six documentation conflicts were resolved without changing implementation code. Planned local merge subject `merge(AUTH): integrate verified backend lane`. AUTH-005 and the merge to main remain separate.
+
+### 2026-12-21 — AUTH-004 password policy reconciliation
+
+On `work/AUTH-frontend`, the focused AUTH suite passed 12/12. The prescribed AUTH test command, lint, build, original documentation validator and Chrome fixture checks passed. Planned local subject `fix(AUTH-004): align forms and fixtures with password policy`. The backend and integration branches were not changed.
+
+## 2026-12-21 — AUTH-004 correction integrated locally
+
+The combined AUTH integration tree passed 12/12 focused FE tests, 152/152 unit tests, 71/71 disposable-MySQL integration tests, lint, build and docs validation. The merged client and backend password validators agreed for 529 synthetic inputs. Planned merge subject `merge(AUTH): integrate frontend password policy correction`. Main remains unchanged and no AUTH-005 work was started.

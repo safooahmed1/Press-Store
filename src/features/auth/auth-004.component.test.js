@@ -21,7 +21,7 @@ const [react, query, router, testing, userEventModule, pages, hooks, fixtures, a
 const { createElement } = react
 const { QueryClient, QueryClientProvider } = query
 const { MemoryRouter } = router
-const { cleanup, render, screen } = testing
+const { cleanup, fireEvent, render, screen, waitFor } = testing
 const userEvent = userEventModule.default
 const axe = axeModule.default?.run ? axeModule.default : axeModule
 
@@ -44,7 +44,7 @@ test('AUTH-004 validates Egyptian phone input and moves focus to the first inval
   await user.type(screen.getByLabelText(/First name/), 'Amina')
   await user.type(screen.getByLabelText(/Last name/), 'Ali')
   await user.type(screen.getByLabelText(/Phone number/), '+971501234567')
-  await user.type(screen.getByLabelText(/Password/), 'correct-password')
+  await user.type(screen.getByLabelText(/Password/), fixtures.fixturePassword)
   await user.click(screen.getByRole('button', { name: 'Create account' }))
   assert.equal(document.activeElement, screen.getByLabelText(/Phone number/))
 })
@@ -53,7 +53,7 @@ test('AUTH-004 keeps credentials safe, reports failures, and exposes accessible 
   renderPage(pages.CustomerLoginPage, fixtures.createAuthFixtureApi())
   const user = userEvent.setup()
   await user.type(screen.getByLabelText(/Phone number/), '01012345678')
-  await user.type(screen.getByLabelText(/Password/), 'wrong-password')
+  await user.type(screen.getByLabelText(/Password/), 'incorrect-password')
   await user.click(screen.getByRole('button', { name: 'Sign in' }))
   assert.match((await screen.findByRole('alert')).textContent, /incorrect/)
   assert.equal(screen.getByLabelText(/Phone number/).value, '01012345678')
@@ -65,3 +65,40 @@ test('AUTH-004 shows a safe account sign-in action when the session is absent', 
   renderPage(pages.AccountPage, fixtures.createAuthFixtureApi(), ['/account'])
   assert.equal((await screen.findByRole('link', { name: 'Go to sign in' })).getAttribute('href'), '/login')
 })
+
+for (const [name, page, method] of [
+  ['registration', pages.RegisterPage, 'registerCustomer'],
+  ['customer login', pages.CustomerLoginPage, 'loginCustomer'],
+  ['admin login', pages.AdminLoginPage, 'loginAdmin'],
+]) {
+  test(`AUTH-004 ${name} rejects invalid passwords and submits valid Unicode input unchanged`, async () => {
+    const api = fixtures.createAuthFixtureApi()
+    const submitted = []
+    api[method] = async (payload) => { submitted.push(payload); return {} }
+
+    renderPage(page, api)
+    const user = userEvent.setup()
+    if (method === 'registerCustomer') {
+      await user.type(screen.getByLabelText(/First name/), 'Amina')
+      await user.type(screen.getByLabelText(/Last name/), 'Ali')
+    }
+    await user.type(screen.getByLabelText(/Phone number/), '01012345678')
+    const password = screen.getByLabelText(/Password/)
+    const submit = screen.getByRole('button', { name: method === 'registerCustomer' ? 'Create account' : 'Sign in' })
+    for (const invalid of ['a'.repeat(14), '😀'.repeat(129), 'a'.repeat(15) + '\uD800']) {
+      fireEvent.change(password, { target: { value: invalid } })
+      await user.click(submit)
+      const alert = screen.getByText('Use a password between 15 and 128 characters.')
+      assert.equal(alert.getAttribute('role'), 'alert')
+      assert.equal(document.activeElement, password)
+      assert.ok(password.getAttribute('aria-describedby').split(' ').includes(alert.id))
+      assert.equal(submitted.length, 0)
+    }
+
+    const original = method === 'registerCustomer' ? ' ' + '😀'.repeat(126) + ' ' : ' ' + 'e\u0301'.repeat(6) + '😀 '
+    fireEvent.change(password, { target: { value: original } })
+    await user.click(submit)
+    await waitFor(() => assert.equal(submitted.length, 1))
+    assert.equal(submitted[0].password, original)
+  })
+}
