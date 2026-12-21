@@ -9,7 +9,7 @@
 | Order | Task ID | Parent/Sub-feature | Workstream | Summary | Requirement IDs | Depends On | Owned Paths | Verification | Status | Branch | Commit Ref | Evidence |
 |---:|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | AUTH-001 | AUTH/core | WS-AUTH-BE | Add identity/session schema, phone normalization, hashing, and secure session primitives | REQ-AUTH-001, REQ-AUTH-002, REQ-AUTH-010, REQ-AUTH-012 | FND-002, FND-003, A-005 confirmed/accepted | AUTH server/platform paths | migration/unit tests | `done` | `work/AUTH-backend` | Implementation checkpoint `9b86081`; planned closeout `docs(AUTH-001): record verified identity foundation closeout` | Original documentation validator and focused identity and session verification pass. See verification-matrix, AUTH-001 closeout, 2026-12-21. |
-| 2 | AUTH-002 | AUTH/customer | WS-AUTH-BE | Implement customer register/login/logout/account APIs | REQ-AUTH-003, REQ-AUTH-004, REQ-AUTH-005, REQ-AUTH-011 | AUTH-001 development dependency satisfied only by approved AUTH-DEC-004 | AUTH customer routes/services | API integration tests | `blocked` | `work/AUTH-backend` | Authorized checkpoint subject: `chore(AUTH-002): checkpoint verified customer authentication APIs`; completion commit: None. | 2026-11-02: user-requested full verification passes: unit 136/136; all integration with actual disposable MySQL 66/66, no skips; lint/build/whitespace pass; fixture cleanup verified. Original docs validator BLOCKED / NOT RUN; no completion commit. See verification-matrix §25. |
+| 2 | AUTH-002 | AUTH/customer | WS-AUTH-BE | Implement customer register/login/logout/account APIs | REQ-AUTH-003, REQ-AUTH-004, REQ-AUTH-005, REQ-AUTH-011 | AUTH-001 | AUTH customer routes/services | API integration tests | `done` | `work/AUTH-backend` | Implementation checkpoint `7f3849f`; planned closeout `docs(AUTH-002): record verified customer API closeout` | Original documentation validator, focused customer HTTP tests, and isolated backend verification passed. See verification-matrix, AUTH-002 closeout, 2026-12-21. |
 | 3 | AUTH-003 | AUTH/admin | WS-AUTH-BE | Implement single-admin bootstrap and separate admin auth APIs | REQ-AUTH-006, REQ-AUTH-007, REQ-AUTH-013, REQ-SCOPE-002 | AUTH-001 development dependency satisfied only by approved AUTH-DEC-007 | admin auth paths, bootstrap script; approved config/tooling in FND-DEC-010 | bootstrap/admin tests | `blocked` | `work/AUTH-backend` | Planned subject: `feat(AUTH-003): implement protected admin authentication`; no commit authorized. | 2026-11-02: full rerun unit 140/140, integration 71/71, no skips; lint/build/diff pass; host cleanup verified. Original validator BLOCKED / NOT RUN. See verification-matrix §27; no commit authorized. |
 | 4 | AUTH-004 | AUTH/UI | WS-AUTH-FE | Build responsive customer/admin auth and Account screens | REQ-AUTH-003, REQ-AUTH-004, REQ-AUTH-005 | AUTH-002, AUTH-003, UI-002 | `src/features/auth/**` | component/manual tests | `not-started` | `work/AUTH-frontend` | — | — |
 | 5 | AUTH-005 | AUTH/security | WS-AUTH-INT | Enforce fixed guards, isolation, CSRF/rate limits, and full auth security suite | REQ-AUTH-008, REQ-AUTH-009, REQ-AUTH-014 | AUTH-002–AUTH-004 | AUTH guards/tests | full security integration suite | `not-started` | `feature/AUTH-integration` | — | — |
@@ -28,13 +28,12 @@ The ordered-task rows above and this lane summary are the canonical DEC-008 assi
 
 | Task ID | Blocker | Owner/Decision Needed | Next Action |
 |---|---|---|---|
-| AUTH-002 | Separate task closeout pending. Earlier code/API and disposable MySQL evidence is recorded in §25. | AUTH backend owner | Review and record the AUTH-002 task gate under its own authorization. |
 | AUTH-003 | Separate task closeout pending. Earlier code and fixture cleanup evidence is recorded in §27. | AUTH backend owner | Review and record the AUTH-003 task gate under its own authorization after the preceding backend task. |
 
 ## Completion Summary
 
-- **Completed on this branch:** 1/5 (AUTH-BE 1/3). AUTH-004 completion is recorded separately on its integration branch.
-- **Next ready task:** AUTH-002 verification closeout in the same lane, subject to separate authorization. AUTH-005 remains pending both lane gates.
+- **Completed on this branch:** 2/5 (AUTH-BE 2/3). AUTH-004 completion is recorded separately on its integration branch.
+- **Next ready task:** AUTH-003 verification closeout in the same lane, subject to separate authorization. AUTH-005 remains pending both lane gates.
 - **Feature status:** `in-progress`
 
 ## 2026-11-02 — AUTH-001 local implementation

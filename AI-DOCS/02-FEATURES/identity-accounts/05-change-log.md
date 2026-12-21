@@ -113,3 +113,7 @@ commands, logs and evidence: verification-matrix §27.
 ## 2026-12-21 — AUTH-001 identity and session closeout
 
 The original validator and isolated backend verification passed on `work/AUTH-backend`. The existing identity and scoped session implementation remains at checkpoint `9b86081`. FND-002 and FND-003 remain accepted dependencies for downstream development, and A-005 is confirmed by AUTH-DEC-002. This records the AUTH-001 task gate. AUTH-002/003 and AUTH-005 retain their separate gates. Planned closeout subject `docs(AUTH-001): record verified identity foundation closeout`.
+
+## 2026-12-21 — AUTH-002 customer API closeout
+
+Reverified customer registration, login, account reads, and logout on the existing implementation. The original documentation validator, focused inputs and routing checks, and HTTP scenarios with disposable MySQL passed. The existing FND composition amendment remains as approved in AUTH-DEC-005 / FND-DEC-009. The backend task closes with checkpoint `7f3849f` preserved. Customer browser integration and the full AUTH feature gate remain open. Planned closeout subject `docs(AUTH-002): record verified customer API closeout`.

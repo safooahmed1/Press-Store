@@ -784,3 +784,17 @@ The verified branch is `work/AUTH-backend` at `7e3ca00`, with the AUTH-001 imple
 | Fixture cleanup | Check for disposable MySQL processes and datadirs after test exits | No test MySQL processes or disposable datadirs remained. |
 
 AUTH-001 is complete on the backend branch with FND-002/003 accepted for downstream development and A-005 confirmed. The full AC-AUTH-003 feature checkbox stays open for AUTH-005. These results do not establish hosting or live cross-feature integration.
+
+## 2026-12-21 — AUTH-002 verification closeout
+
+Verified `work/AUTH-backend` at `f3f52da` on Node 24.24.0 with disposable MySQL Community Server 8.4.13. The implementation checkpoint is `7f3849f`. The earlier unavailable-validator results in §§24–25 remain historical evidence.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused manifest and customer inputs | `node --test --test-isolation=none server/src/app/foundation-manifests.test.js server/src/features/auth/services/auth-customer-input.test.js server/src/features/auth/repositories/auth-identities.test.js` | 24/24 passed. Covers approved FND runtime loading, customer input validation, and safe identity projection. |
+| Focused customer HTTP and core MySQL | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/auth/routes/auth-customer.integration.test.js server/src/features/auth/services/auth-core.integration.test.js` | 5/5 passed. Exercises registration, normalized conflicts, login, own-account projection, restart persistence, logout, customer/admin scope separation, invalid input, store failure and atomic rollback. |
+| Full regression | `npm run test` and `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` | 140/140 unit and 71/71 integration cases passed, zero skips or cancellations. |
+| Docs and build checks | Original documentation validator, `npm run lint`, `npm run build`, and working-tree and staged whitespace checks | All passed. No typecheck script is available. |
+| Fixture cleanup | Inspect disposable MySQL processes and temporary data directories after tests | No test database processes or fixture directories remained. |
+
+This evidence closes the AUTH-002 backend task. The full AC-AUTH-001 feature acceptance still requires client integration evidence. AUTH-003 and AUTH-005 are outside this closeout.
