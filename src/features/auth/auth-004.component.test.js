@@ -13,10 +13,11 @@ Object.defineProperty(globalThis, 'navigator', { configurable: true, value: dom.
 window.HTMLCanvasElement.prototype.getContext = () => null
 
 const vite = await createServer({ root: process.cwd(), logLevel: 'silent', server: { middlewareMode: true } })
-const [react, query, router, testing, userEventModule, pages, hooks, fixtures, axeModule] = await Promise.all([
+const [react, query, router, testing, userEventModule, pages, hooks, fixtures, axeModule, landing] = await Promise.all([
   import('react'), import('@tanstack/react-query'), import('react-router-dom'), import('@testing-library/react'),
   import('@testing-library/user-event'), vite.ssrLoadModule('/src/features/auth/pages/AuthPages.jsx'),
   vite.ssrLoadModule('/src/features/auth/hooks/use-auth.js'), vite.ssrLoadModule('/src/features/auth/tests/fixtures/auth-fixtures.js'), import('axe-core'),
+  vite.ssrLoadModule('/src/features/admin-dashboard/navigation/AdminLanding.jsx'),
 ])
 const { createElement } = react
 const { QueryClient, QueryClientProvider } = query
@@ -102,3 +103,34 @@ for (const [name, page, method] of [
     assert.equal(submitted[0].password, original)
   })
 }
+
+
+test('AUTH-005 admin landing requires a fresh admin session and offers sign-in after denial', async () => {
+  const api = { getAdminSession: async () => { throw Object.assign(new Error('Expired'), { code: 'AUTH_REQUIRED' }) } }
+  renderPage(landing.default, api, ['/admin'])
+  assert.equal((await screen.findByRole('link', { name: 'Go to admin sign in' })).getAttribute('href'), '/admin/login')
+  assert.equal(screen.queryByRole('button', { name: 'Sign out' }), null)
+})
+
+test('AUTH-005 admin landing retries session verification and keeps sign-out retry available after failure', async () => {
+  let reads = 0
+  let logsOut = 0
+  const api = {
+    getAdminSession: async () => {
+      if (++reads === 1) throw new Error('Session temporarily unavailable')
+      return { admin: { adminId: '1' } }
+    },
+    logoutAdmin: async () => {
+      logsOut++
+      throw new Error('Logout temporarily unavailable')
+    },
+  }
+  renderPage(landing.default, api, ['/admin'])
+  const user = userEvent.setup()
+  await user.click(await screen.findByRole('button', { name: 'Try again' }))
+  await user.click(await screen.findByRole('button', { name: 'Sign out' }))
+  assert.match((await screen.findByRole('alert')).textContent, /Sign out failed/)
+  assert.ok(screen.getByRole('button', { name: 'Sign out' }))
+  assert.equal(screen.queryByRole('link', { name: 'Go to admin sign in' }), null)
+  assert.equal(logsOut, 1)
+})

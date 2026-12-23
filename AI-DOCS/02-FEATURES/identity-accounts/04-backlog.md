@@ -12,7 +12,7 @@
 | 2 | AUTH-002 | AUTH/customer | WS-AUTH-BE | Implement customer register/login/logout/account APIs | REQ-AUTH-003, REQ-AUTH-004, REQ-AUTH-005, REQ-AUTH-011 | AUTH-001 | AUTH customer routes/services | API integration tests | `done` | `work/AUTH-backend` | Implementation checkpoint `7f3849f`; planned closeout `docs(AUTH-002): record verified customer API closeout` | Original documentation validator, focused customer HTTP tests, and isolated backend verification passed. See verification-matrix, AUTH-002 closeout, 2026-12-21. |
 | 3 | AUTH-003 | AUTH/admin | WS-AUTH-BE | Implement single-admin bootstrap and separate admin auth APIs | REQ-AUTH-006, REQ-AUTH-007, REQ-AUTH-013, REQ-SCOPE-002 | AUTH-001 | admin auth paths, bootstrap script; approved config/tooling in FND-DEC-010 | bootstrap/admin tests | `done` | `work/AUTH-backend` | Implementation checkpoint `7e3ca00`; planned closeout `docs(AUTH-003): record verified admin API closeout` | Original documentation validator, focused admin bootstrap and HTTP checks, and isolated backend verification passed. See verification-matrix, AUTH-003 closeout, 2026-12-21. |
 | 4 | AUTH-004 | AUTH/UI | WS-AUTH-FE | Build responsive customer/admin auth and Account screens | REQ-AUTH-003, REQ-AUTH-004, REQ-AUTH-005 | frozen API-AUTH-001/002, UI-002; live API deferred to INT | `src/features/auth/**` | component/manual tests | `done` | `work/AUTH-frontend` | `feat(AUTH-004): build authentication screens` | Contract-fixture API/phone tests and component/axe checks pass; Node 24 lint/build pass; browser DOM QA shows no horizontal overflow at 375, 768, and 1440px. Fixture-only FE evidence; real API/auth security remain AUTH-005. 2026-12-21 test assertion and cache cleanup correction verified in delivery matrix. Password policy reconciliation verified on the FE branch; planned local subject `fix(AUTH-004): align forms and fixtures with password policy`. |
-| 5 | AUTH-005 | AUTH/security | WS-AUTH-INT | Enforce fixed guards, isolation, CSRF/rate limits, and full auth security suite | REQ-AUTH-008, REQ-AUTH-009, REQ-AUTH-014 | AUTH-002–AUTH-004 | AUTH guards/tests | full security integration suite | `not-started` | `feature/AUTH-integration` | — | — |
+| 5 | AUTH-005 | AUTH/security | WS-AUTH-INT | Enforce fixed guards, isolation, CSRF/rate limits, and full auth security suite | REQ-AUTH-008, REQ-AUTH-009, REQ-AUTH-014 | AUTH-002–AUTH-004 | AUTH guards/tests | full security integration suite | `done` | `feature/AUTH-integration` | `test(AUTH-005): enforce authentication security` | Full local security suite and Chrome acceptance passed, with targeted MySQL job verification and isolated consumer regression. See the 2026-12-23 verification-matrix closeout. |
 
 ## DEC-008 Effective Delivery Overlay
 
@@ -28,13 +28,13 @@ The ordered-task rows above and this lane summary are the canonical DEC-008 assi
 
 | Task ID | Blocker | Owner/Decision Needed | Next Action |
 |---|---|---|---|
-| AUTH-005 | Live security verification and remaining AUTH-005 prerequisites. | AUTH integration owner | The AUTH-004 policy reconciliation and delegated owner acknowledgement are recorded under AUTH-DEC-003. The main security baseline and test preservation inventory are reviewed in the integration plan. AUTH-005 composition and live checks await separate authorization. |
+| None. | Local AUTH acceptance passed. | None. | The merge to main requires separate authorization and post-merge checks. Deployment evidence is tracked in the verification matrix. |
 
 ## Completion Summary
 
-- **Completed:** 4/5, including AUTH-001–003 on BE and AUTH-004 on FE.
-- **Next INT task:** AUTH-005 after its remaining prerequisites and separate authorization.
-- **Feature status:** `in-progress`
+- **Completed:** 5/5, including AUTH-001–003 on BE, AUTH-004 on FE and AUTH-005 on INT.
+- **Next INT task:** None.
+- **Feature status:** `merge-ready`
 
 ## 2026-11-02 — AUTH-001 local implementation
 

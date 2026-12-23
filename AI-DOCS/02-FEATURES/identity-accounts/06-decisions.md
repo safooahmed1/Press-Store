@@ -88,3 +88,14 @@ The user authorized AUTH-004 to implement the already approved policy recorded o
 ### AUTH-DEC-003 delegated frontend owner acknowledgement — 2026-12-21
 
 The user explicitly delegated the AUTH-004 acknowledgement to Codex on behalf of the frontend owner. Under that delegation, the frontend password-policy reconciliation is accepted for the AUTH integration handoff. The correction is `3c7acc81a78c2129570b640cc449594d79625128`, integrated locally at `3fdc247551bf8a09c0eb71f69556fb418cf1699c`. The review relies on the recorded form and fixture checks and the 529 synthetic comparisons between the frontend and backend validators. This supersedes the earlier pending owner acknowledgement. Live AUTH-005 acceptance remains open.
+
+
+## AUTH-005 references for the approved security composition
+
+Use the accepted SEC-01 / AUTH-DEC-012 and SEC-03 policies at
+`80ab5f6eb6191b910b77a5082971297327c36b25:AI-DOCS/02-FEATURES/identity-accounts/06-decisions.md`
+and the corresponding technical contract sections at the same revision. The integration plan identifies the exact main source revision and the published verification provenance. The composition preserves the existing AUTH endpoints, session scope and password policy. The AUTH job manifest targets JOB-FND-001. Scheduling approval and deployment validation remain separate.
+
+## AUTH-005 landing and job dependencies
+
+The user authorized the FND-owned job runner composition and approved the bounded ADM-owned landing in ADM-DEC-005. The landing consumes the existing admin session and logout endpoints. The runner reuses JOB-FND-001 and stays outside HTTP startup. The approval covers local verification and a passing AUTH-005 completion commit on the integration branch.

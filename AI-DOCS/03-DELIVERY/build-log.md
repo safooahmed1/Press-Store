@@ -441,3 +441,17 @@ The combined AUTH integration tree passed 12/12 focused FE tests, 152/152 unit t
 ## 2026-12-21 — AUTH-005 preparation review
 
 Recorded the user's delegation and completed the AUTH-004 frontend owner acknowledgement. Pinned main `6e5cbbf` as the security runtime and `80ab5f6` as the published policy, test and historical evidence reference. Read-only Git blob comparison matched 21/21 AUTH runtime files and identified the 12 existing integration tests and seven additional security tests to preserve. The original documentation validator and whitespace checks passed for the documentation update. AUTH-005 remains not started. Main and all runtime and test files are unchanged. Planned documentation subject `docs(AUTH): record frontend handoff and security baseline`.
+
+
+## 2026-12-21 — AUTH-005 local security composition
+
+On the local AUTH integration worktree, composed the approved AUTH admission, guards and cleanup implementation from the pinned main source. The original twelve AUTH tests remain in the branch. Six published checks and their shared model were carried forward. The published runner integration was verified separately. Full units passed 228/228 and full local integration passed 84/84 with disposable MySQL. Chrome verified both authentication flows and production cookie attributes on local HTTPS. The absent protected `/admin` destination and absent FND runner on the AUTH integration branch prevent completion of the live feature gate. See the verification matrix for open evidence and the planned completion commit subject in the backlog.
+
+
+## 2026-12-23 — AUTH-005 integration closeout
+
+| ID | Kind | Status | Branch | Completed | Evidence | Next gate |
+|---|---|---|---|---:|---|---|
+| AUTH | feature | merge-ready | `feature/AUTH-integration` | 5/5 | 242 unit, 91 integration, 4 production wiring and 63 isolated consumer checks passed. Chrome and live cleanup passed with disposable MySQL. | Explicit authorization for the main merge and post-merge verification. |
+
+The FND runner matches the pinned main runtime. The protected ADM landing is bounded by ADM-DEC-005. Test coverage and the scope of isolated consumer and deployment evidence are recorded in the verification matrix. Planned completion subject `test(AUTH-005): enforce authentication security`.

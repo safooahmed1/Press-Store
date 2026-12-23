@@ -1,6 +1,23 @@
+export const EXPIRED_SESSION_BATCH_SIZE = 500
+
 /** DB-FND-001 only. Raw cookies/session tokens must never cross this persistence boundary. */
 export function createSessionRepository(database) {
   return Object.freeze({
+    /** JOB-AUTH-001: caller supplies the runner's dedicated autocommit query handle. */
+    async deleteExpired(cutoff, limit = EXPIRED_SESSION_BATCH_SIZE) {
+      if (!(cutoff instanceof Date) || !Number.isFinite(cutoff.getTime())
+        || cutoff.getUTCFullYear() < 1000 || cutoff.getUTCFullYear() > 9999
+        || !Number.isSafeInteger(limit) || limit < 1 || limit > EXPIRED_SESSION_BATCH_SIZE) {
+        throw new TypeError('Invalid expired-session deletion bounds')
+      }
+      const result = await database.query(`DELETE FROM sessions WHERE expires_at <= ?
+        ORDER BY expires_at, session_id_hash LIMIT ?`, [cutoff, limit])
+      const deleted = result.affectedRows
+      if (!Number.isSafeInteger(deleted) || deleted < 0 || deleted > limit) {
+        throw new Error('Invalid expired-session deletion count')
+      }
+      return deleted
+    },
     async rotate({ actorType, actorId, previousHash, sessionHash, now, expiresAt }) {
       await database.transaction(async (tx) => {
         if (previousHash) {

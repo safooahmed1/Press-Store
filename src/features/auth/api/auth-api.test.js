@@ -31,9 +31,10 @@ describe('AUTH-004 phone and error boundary', () => {
     await api.getCustomerSession()
     await api.loginAdmin({ phone: '+201012345678' })
     await api.getAdminSession()
+    await api.logoutAdmin()
     assert.deepEqual(calls.map((call) => `${call.method}:${call.path}`), [
       'post:/auth/customer/register', 'post:/auth/customer/login', 'post:/auth/customer/logout',
-      'get:/account', 'post:/auth/admin/login', 'get:/auth/admin/session',
+      'get:/account', 'post:/auth/admin/login', 'get:/auth/admin/session', 'post:/auth/admin/logout',
     ])
   })
 })

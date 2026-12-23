@@ -39,6 +39,9 @@ export function createAuthApi(client = apiClient) {
   async loginAdmin(payload) {
     return unwrap(await client.post('/auth/admin/login', payload))
   },
+  async logoutAdmin() {
+    return unwrap(await client.post('/auth/admin/logout'))
+  },
   async getAdminSession() {
     return unwrap(await client.get('/auth/admin/session'))
   },

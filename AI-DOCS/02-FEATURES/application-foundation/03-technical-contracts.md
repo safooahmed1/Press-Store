@@ -22,7 +22,7 @@
 | HTTP-FND-001 | error/transport | Success/error envelope and request ID | all features | §10 |
 | DB-FND-001 | service | Pool, transaction, migration interfaces | server features | §4 |
 | STO-FND-001 | service | Validated local image put/delete/public URL | CAT, HOME | §8 |
-| JOB-FND-001 | service | Feature job registration and run evidence | ORD | §5 |
+| JOB-FND-001 | service | Feature job registration and run evidence | ORD, AUTH | §5 |
 | CFG-FND-001 | configuration | Validated server configuration | platform/features | §9 |
 | APP-FND-001 | client integration | Feature action registration and dispatch | CAT, CART, app composition | §6 |
 
@@ -111,7 +111,13 @@ FND-DEC-002 approves the following behavior for future FND-002 implementation; i
 
 | Contract ID | Event/Job | Producer | Consumers | Payload | Retry/Ordering/Deduplication |
 |---|---|---|---|---|---|
-| JOB-FND-001 | feature job runner | FND | ORD | job name, started/finished time, counts, error summary | one named job lock; feature logic must be rerunnable |
+| JOB-FND-001 | feature job runner | FND | ORD, AUTH | job name, started/finished time, counts, error summary | one named job lock; feature logic must be rerunnable |
+
+The AUTH integration branch composes the existing FND job registry, runner and
+one-shot CLI from main `6e5cbbf`. It discovers `job` from feature-local
+`jobs/manifest.js` files and passes a fixed UTC cutoff and a prepared-query
+handle on the named-lock-owning MySQL connection. Job execution remains outside
+HTTP startup. See the upstream FND-DEC-013 and SEC-03 history at `80ab5f6`.
 
 ## 6. Shared UI Contracts
 

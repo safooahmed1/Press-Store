@@ -863,3 +863,40 @@ Verified the local merge tree of frontend `3c7acc8` into AUTH integration `828a9
 | Repository gates | Lint, build, original documentation validator and staged/unstaged whitespace checks | Passed. |
 
 This evidence records the AUTH-004 merge. The complete AUTH-005 browser and security gate remains open. Neither main nor CAT integration was changed.
+
+
+## 2026-12-21 — AUTH-005 local composition verification
+
+Scope is the working tree on `feature/AUTH-integration` based on `a560d1c`. Ten AUTH runtime files were composed from pinned main `6e5cbbf`. The remaining differing AUTH runtime file, the identity repository, contains unrelated customer directory and dashboard projections on main. Its existing integration-branch version was retained. Existing FE, BE and migration files outside the reviewed AUTH security paths were preserved.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Full unit suite | Node 24.24.0, `npm run test` | 228 passed, zero failures or skips. Includes the published admission, fixed guard and session cleanup unit tests. |
+| Full integration suite | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration`, MySQL 8.4.13 | 84 passed, zero failures or skips. Includes loopback HTTP and disposable MySQL, canonical login admission and Origin behavior, customer/admin session isolation, no denied persistence side effects, credential validation, bootstrap and rotation. |
+| Chrome | Built React app through Express with production cookie policy, local HTTPS and disposable MySQL | Customer registration, Account identity, customer-only admin denial, logout, sign-in and expired-session recovery action passed. Admin sign-in, redirect, scoped API session and API logout passed. Both cookies were Secure, HttpOnly, SameSite=Lax, host-only and scoped to `/`. The destination `/admin` rendered empty, with no ADM route in the branch manifest. |
+| Isolated job composition | `node --test --test-isolation=none tests/integration/auth/session-cleanup.integration.test.js server/src/jobs/job-runner.test.js` with pinned main runner/ORD files and published tests | 20 passed, zero failures or skips. The scratch fixture also passed real MySQL deletion of expired rows across both scopes, preservation of both active sessions and an idempotent repeat. |
+| Published consumer regression | Pinned main server with the published CART core, CAT admin, ORD customer history, and ORD admin integration suites on disposable MySQL | 36 passed, zero failures or skips. Includes horizontal ownership and fixed-role checks. Evidence applies to the isolated main source composition. |
+| Build and lint | `npm run lint` and `npm run build` | Exit 0. |
+| Local production wiring | `npm run test:production` | 4 passed, zero failures or skips. Foundation smoke uses a fake database. |
+| Documentation | Prescribed project documentation validator plus tracked and new-file whitespace review | Passed. |
+
+The first browser harness used HTTP and hit the production HTTPS origin check. The HTTPS retry reached the synthetic expiry step, which rejected a timestamp before creation. A retry with coherent fixture timestamps verified expiry. The scratch MySQL fixture initially omitted required creation/update timestamps and passed after supplying them. The isolated runner check initially failed at test startup and passed with the test isolation override in the authorized local execution environment.
+
+The runner composition and its integration test were run from a separate temporary tree. The integration branch lacks its FND-owned entry points and the ORD job manifest. The published test is retained at `80ab5f6:tests/integration/auth/session-cleanup.integration.test.js`. The protected admin landing destination, full consumer checks on the final integration tree, approved deployment proxy topology, and hosting-specific validation retain open evidence.
+
+## 2026-12-23 — AUTH-005 integration closeout rerun
+
+Scope is the reconciled `feature/AUTH-integration` tree based on `a560d1c`. The FND job registry, runner and CLI match main `6e5cbbf`. The protected ADM landing and the AUTH client use the existing API-AUTH-002 admin session and logout endpoints. ADM-DEC-005 records the authorized landing scope.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused UI and API | `node --test --test-isolation=none src/features/auth/auth-004.component.test.js src/features/auth/api/auth-api.test.js` | 11 passed, including session denial, retry, and sign-out failure recovery. |
+| Full unit | `npm run test` with Node 24.24.0 | 242 passed, zero failures or skips. Includes twelve FND runner cases. |
+| Full integration | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` with MySQL 8.4.13 | 91 passed, zero failures or skips. Includes AUTH admissions, persistence, scope isolation, bootstrap, rotation, Origin enforcement and seven cleanup runner cases. |
+| Production wiring | `npm run test:production` | 4 passed, zero failures or skips. Uses fake database for the Foundation wiring smoke. |
+| Live browser | Headless Chrome, built app on loopback HTTPS, disposable MySQL | Passed customer registration, Account, login, logout and expiry recovery. Confirmed anonymous and customer denial on `/admin`, valid admin sign-in and landing, 375/768/1440 px widths, expiry recovery, re-login, and UI logout. Both production cookies had Secure, HttpOnly, SameSite=Lax, host-only and root-path attributes. |
+| Live cleanup | Disposable MySQL, FND runner and AUTH job from the integration tree | Deleted expired rows across both actor scopes, retained active sessions, and reported zero deletions on an idempotent rerun. |
+| Consumer regression | Pinned main server with byte-matched AUTH guards and published CART, CAT, CUS, HOME, ORD, SET and ADM integration suites on disposable MySQL | 63 passed, zero failures or skips. This isolated tree includes the dependent feature implementations. |
+| Repository checks | Lint, build, original document validator and whitespace review | Passed. |
+
+The branch runner tests exercise the installed AUTH job. The earlier isolated run above retains the published ORD-specific cases from the unmodified upstream tests. The first sandbox run could not spawn the CLI, and the authorized full rerun passed both CLI cases. Hosted proxy and resource acceptance remain deployment evidence. No external scheduling was activated.

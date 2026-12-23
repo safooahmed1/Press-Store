@@ -4,6 +4,8 @@ import { validateRequest } from '../../../platform/http/validation.js'
 import { createSessionCookies } from '../../../platform/auth/session-cookies.js'
 import { createCustomerService, CustomerAuthError } from '../services/customers.js'
 import { customerInput } from '../services/customer-input.js'
+import { createAuthAbuseControls } from '../../../platform/auth/abuse-controls.js'
+import { limitAuthRequests, authAbuseErrors } from './abuse-boundary.js'
 
 export function mutationBoundary(production, appOrigin) {
   if (production && (!appOrigin || new URL(appOrigin).protocol !== 'https:'
@@ -32,7 +34,8 @@ function authErrors(error, req, res, next) {
 }
 
 /** Factories consume the single FND-owned pool; constructing a router never creates another pool. */
-export async function createCustomerRouters({ database, config, appOrigin } = {}) {
+export async function createCustomerRouters({ database, config, appOrigin,
+  authAbuseControls = createAuthAbuseControls() } = {}) {
   if (!database || typeof database.query !== 'function' || typeof database.transaction !== 'function'
     || !['development', 'test', 'production'].includes(config?.nodeEnv)) throw new Error('Auth runtime context required')
   const production = config.nodeEnv === 'production'
@@ -47,7 +50,8 @@ export async function createCustomerRouters({ database, config, appOrigin } = {}
   })
   const token = (req) => cookies.read('customer', req.get('cookie'))
   for (const [action, registration] of [['register', true], ['login', false]]) {
-    auth.post(`/customer/${action}`, mutations, requireJson, validateRequest('body', customerInput(registration)), async (req, res) => {
+    auth.post(`/customer/${action}`, mutations, limitAuthRequests(authAbuseControls, action, 'customer'),
+      requireJson, validateRequest('body', customerInput(registration)), async (req, res) => {
       const result = await service[action](req.validated.body, token(req))
       res.append('Set-Cookie', cookies.issue('customer', result.session))
       res.status(registration ? 201 : 200)
@@ -61,6 +65,7 @@ export async function createCustomerRouters({ database, config, appOrigin } = {}
   })
   account.get('/', async (req, res) => sendData(res, { customer: await service.account(token(req)) }))
   auth.use(authErrors)
+  auth.use(authAbuseErrors)
   account.use(authErrors)
   return { auth, account }
 }

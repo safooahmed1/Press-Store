@@ -13,9 +13,9 @@ export function useCustomerSession() {
   return useQuery({ queryKey: customerSessionKey, queryFn: api.getCustomerSession, retry: false })
 }
 
-export function useAdminSession() {
+export function useAdminSession(options = {}) {
   const api = useContext(AuthApiContext)
-  return useQuery({ queryKey: adminSessionKey, queryFn: api.getAdminSession, retry: false })
+  return useQuery({ ...options, queryKey: adminSessionKey, queryFn: api.getAdminSession, retry: false })
 }
 
 function useSessionMutation(action, sessionKey) {
@@ -45,6 +45,18 @@ export function useCustomerLogout() {
   return useMutation({
     mutationFn: api.logoutCustomer,
     onSuccess: () => queryClient.removeQueries({ queryKey: customerSessionKey }),
+  })
+}
+
+export function useAdminLogout() {
+  const api = useContext(AuthApiContext)
+  const queryClient = useQueryClient()
+  return useMutation({
+    mutationFn: api.logoutAdmin,
+    onSuccess: async () => {
+      await queryClient.cancelQueries({ queryKey: adminSessionKey })
+      queryClient.setQueryData(adminSessionKey, null)
+    },
   })
 }
 

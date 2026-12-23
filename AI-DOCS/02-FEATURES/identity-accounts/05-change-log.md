@@ -142,3 +142,13 @@ Customer registration and customer/admin sign-in now validate the approved AUTH-
 ## 2026-12-21 — Local integration of the AUTH-004 policy correction
 
 Integrated frontend correction `3c7acc8` into `feature/AUTH-integration` at `828a923`. Reconciled five documentation conflicts while preserving the closed backend task records and the original frontend policy evidence. The existing backend and package files were unchanged. This integrates the AUTH-004 correction, with AUTH-005 remaining separate.
+
+
+## 2026-12-21 — AUTH-005 local security composition started
+
+Composed the pinned AUTH admission policy, guard exports, and bounded session cleanup on the integration branch. Retained existing AUTH source outside the reviewed security paths, including the migration history, frontend, and twelve original AUTH test files. Added six published security test files and their model helper. The seventh published test requires the FND job runner and the ORD job manifest. It ran in a separate fixture composition and remains preserved at the pinned source revision. The absence of JOB-FND-001 on this branch and the empty ADM-owned landing route observed after successful browser admin login leave completion open.
+
+
+## 2026-12-23 — AUTH-005 integration closeout
+
+Composed the existing FND job runner and the limited ADM-owned protected landing approved in ADM-DEC-005. The landing checks the live admin session, offers sign-in recovery and invokes the existing admin logout endpoint. Branch-local unit, security integration, production wiring, browser, real MySQL cleanup, lint, build and documentation checks passed. The isolated consumer regression passed 63/63. AUTH is 5/5 and merge-ready. Planned local completion subject `test(AUTH-005): enforce authentication security`.
