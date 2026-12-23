@@ -130,3 +130,25 @@ Preserve test assertions and their required helpers. Review the differing FND ma
 At `80ab5f6`, the policy and provenance are in `AI-DOCS/02-FEATURES/identity-accounts/06-decisions.md`, `AI-DOCS/03-DELIVERY/security-publication/attestation.md`, `source-parity.json` in the same publication directory, and the public SEC-03 verification report. Refer to the published reports and digests without copying private evidence or reclassifying historical results as new runs. The historical missing-validator exception is specific to its published candidate. Run the original validator on the future combined baseline. Keep environment-specific acceptance, including trusted proxy deployment and scheduling, separate from local fixture checks.
 
 This review pins the reference and inventory. It does not compose the runtime, start AUTH-005, certify the live security gate, or merge into main. The separately authorized AUTH-005 task must compose the agreed scope, run the preserved unit and disposable-database tests plus the live browser, isolation and security checks, and record fresh evidence.
+
+
+## 2026-11-04 — CAT-002 public surface handoff boundary
+
+CAT-DEC-004 authorizes backend-only early development against CAT-001 checkpoint 2c6bb4f. API-CAT-001 public reads are implemented; exact shape/filters/disposition are canonical CAT contracts §15, CAT-DEC-005 and A-011. No full contract freeze, FE acknowledgement, fixture update, consumer integration or merge is claimed. Price interpretation and deployment transaction isolation/query performance remain visible for owner/integration verification. No CAT-003 or frontend work authorized.
+
+
+## 2026-11-04 — CAT-003 bounded owner handoff
+
+CAT-DEC-006/FND-DEC-011 approve only backend admin development and bounded AUTH guard/FND storage-context seams. Canonical API/transport and CMD-CAT-001 details are CAT contracts §16. All three CAT backend implementations are local/published as explicitly recorded, but formal completion gates remain blocked on original docs validator. FE owner acknowledgement/fixtures, browser/proxy/upload serving, full CAT-006 consumer/security/history/recovery/hosting validation and normal integration baseline/merges remain open. No merge or source publication inferred.
+
+## 2026-11-04 — Acceptance does not satisfy CAT integration gates
+
+CAT-DEC-007 closes CAT-002/CAT-003 task tracking by user acceptance. CAT-001 remains blocked, and frozen owner integration/source publication, FE/browser/consumer/security/hosting/recovery/validator gates remain open. No ready-for-integration or merge-ready claim; no merge authorization.
+
+## 2026-12-23 — SET-001 and SET-002 readiness review after CAT merge
+
+- `origin/work/SET-backend` at `0ac8db769620a35200c9b084b080e723f0bb2b61` records SET-001 accepted for task tracking under SET-DEC-004 and the published checkpoint under SET-DEC-005. The accepted exception did not claim the original docs validator or feature gate passed.
+- All six production paths in `server/src/features/settings/`, including the SET migration, are byte-identical between the merged main runtime and the published SET backend. The published branch also contains its README and two tests, which are absent from main. Its checkpoint is not an ancestor of main.
+- Main's SET owner backlog still says SET-001 is not started, and its owner documents do not contain SET-DEC-002–005 or the approved A-004 social policy. The published SET owner contract records the concrete initial version-0 provisioning, phone and optional social host rules. SET-002's frontend contract and fixtures require owner-first reconciliation onto the chosen SET integration baseline before implementation. No frontend owner acknowledgement or SET integration branch is inferred.
+- A temporary export of the merged source with published SET tests was checked on disposable MySQL. The older `0ac8db7` integration fixture stopped with `MIGRATION_OUT_OF_ORDER` and cancelled eight cases because it applied later migrations before SET. No existing database was touched. The newer migration-aware SET integration test from `80ab5f6`, paired with the published unit file, passed all 15 cases without skips or cancellations. This rerun did not alter either branch.
+- SET-002 remains `not-started`. Review and reconcile the accepted backend checkpoint, latest migration-aware tests and documented owner policy, then freeze and acknowledge API-SET-001 for the FE lane. Live SET consumer/privacy acceptance remains SET-003.

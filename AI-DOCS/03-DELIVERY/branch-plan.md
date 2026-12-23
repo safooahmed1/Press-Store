@@ -31,14 +31,14 @@ FND and UI are grandfathered existing feature branches. For AUTH and later featu
 | `work/WS-ORD-03-admin-operations` | workstream | ORD integration after WS-ORD-01 | WS-ORD-03 | ORD-006–ORD-008 | `feature/ORD-checkout-payments-orders` | admin/expiry suite; A-001 resolved; explicit merge instruction | planned |
 | `feature/CUS-customer-directory` | feature | `main` after ORD/AUTH | WS-CUS-01 | CUS-001–CUS-003 | `main` | directory/privacy/query suite; explicit merge instruction | planned |
 | `feature/ADM-admin-dashboard` | feature | `main` after CAT/ORD/CUS/UI/AUTH | WS-ADM-01 | ADM-001–ADM-003 | `main` | admin E2E/build/docs validator; explicit merge instruction | planned |
-| `feature/FND-application-foundation` | legacy feature | `main` | WS-FND-01 | FND-001–FND-006 | `main` | FND full gate; explicit merge | User accepts 6/6 tasks for downstream development (FND-DEC-007/008); original validator BLOCKED / NOT RUN; not release-verified; no commit/push authorization. |
-| `feature/UI-design-system-app-shell` | legacy feature | existing FND lineage | WS-UI-01 | UI-001–UI-004 | `main` after FND | UI full gate; explicit merge | existing; history preserved/reconciled on its branch |
 | `feature/AUTH-integration` | integration | `715df78` updated `main` after FND/UI prerequisites | WS-AUTH-INT | AUTH-005 | `main` | BE+FE ready; live security/integration pass | Locally merged into main on 2026-12-23 after user authorization and verification |
 | `work/AUTH-backend` | backend | frozen AUTH integration commit | WS-AUTH-BE | AUTH-001–AUTH-003 | `feature/AUTH-integration` | backend suite and contract match; explicit merge | Created from frozen `4e92f8f`. AUTH-001–003 closeouts passed and BE is ready for integration. Existing checkpoints `9b86081`, `7f3849f`, and `7e3ca00` preserved. Locally integrated into `feature/AUTH-integration`; AUTH-005 remains open. |
 | `work/AUTH-frontend` | frontend | `4e92f8f` frozen AUTH integration commit | WS-AUTH-FE | AUTH-004 | `feature/AUTH-integration` | component/a11y/build and fixture evidence; explicit merge | AUTH-004 and the password-policy reconciliation from `3c7acc8` are integrated locally; live AUTH-005 gate remains open |
-| `feature/CAT-integration` | integration | updated `main` after AUTH/UI/FND | WS-CAT-INT | CAT-006 | `main` | BE+FE ready; live CAT gate | planned |
-| `work/CAT-backend` | backend | frozen CAT integration commit | WS-CAT-BE | CAT-001–CAT-003 | `feature/CAT-integration` | backend catalog suite; explicit merge | planned |
+| `feature/CAT-integration` | integration | local main `d0f456c` and verified CAT lanes | WS-CAT-INT | CAT-006 | `main` | BE+FE ready; live CAT gate | locally merged into main on 2026-12-23 after verification |
+| `work/CAT-backend` | backend | separate earlier backend baseline under `origin/Back-end` CAT-DEC-002 | WS-CAT-BE | CAT-001–CAT-003 | `feature/CAT-integration` | backend catalog suite; explicit merge | existing remote branch; not derived from the new integration branch; history reconciliation pending |
+
 | `work/CAT-frontend` | frontend | same frozen CAT integration commit | WS-CAT-FE | CAT-004–CAT-005 | `feature/CAT-integration` | client/a11y/responsive/build; explicit merge | planned |
+
 | `feature/SET-integration` | integration | updated `main` after AUTH/UI/FND | WS-SET-INT | SET-003 | `main` | BE+FE ready; live privacy/consumer gate | planned |
 | `work/SET-backend` | backend | frozen SET integration commit | WS-SET-BE | SET-001 | `feature/SET-integration` | backend settings suite; explicit merge | planned |
 | `work/SET-frontend` | frontend | same frozen SET integration commit | WS-SET-FE | SET-002 | `feature/SET-integration` | form/a11y/build; explicit merge | planned |
@@ -127,3 +127,17 @@ entry supersedes earlier current-state references saying AUTH-003 is not started
 Verification-matrix §27 records requested full rerun (unit 140/140, integration 71/71, lint/build/
 diff pass) and observed host cleanup. Earlier §26 cleanup blocker is resolved; original mandatory
 documentation validation remains BLOCKED / NOT RUN. AUTH-003 still blocked, no commit or next task.
+
+
+## 2026-11-04 — CAT-001 bounded baseline exception
+
+CAT-DEC-002 overrides only CAT-001's development branch creation prerequisite: work/CAT-backend starts from 7e3ca00152afc3181a1ae2eaf3beff9f7888b6f1 in /home/tarek/projects/Press-Store-CAT-backend. The normally required feature/CAT-integration frozen baseline is not claimed or created. BE/FE common-baseline freeze, explicit merges and full integration remain required later. Original AUTH checkout changes/stashes are preserved; no AUTH changes are carried into this branch. No push/deploy authorization.
+
+## 2026-11-04 — Accepted CAT-002/CAT-003 task closeout
+
+CAT-DEC-007 supersedes earlier blocked task-tracking status for CAT-002/003 only. They are accepted done, BE 2/3 and feature 2/6. CAT-001 remains blocked; implementation commits/source publication and full docs/feature/owner integration gates remain open. No next task or remote operation authorized.
+
+
+## 2026-11-04 — Current checkpoint publication disposition
+
+CAT-DEC-008 authorizes separate CAT-002/CAT-003 checkpoint commits and non-force push. CAT-002 checkpoint is 43ebb117945afe60babd86c12a55cd4091ea1514. CAT-003 planned subject is chore(CAT-003): checkpoint verified admin catalog management; resulting hash/push confirmation are reported from Git after execution, not invented in this record. Earlier local/uncommitted/no-authorization entries remain historical and are superseded for this publication only. Task accounting remains CAT-002/003 accepted done (2/6, BE 2/3); CAT-001 blocked. Original docs validation BLOCKED / NOT RUN; feature remains in-progress, all three Passed boxes unchecked. No new code tests run for publication, no PR/merge/deploy/next task.

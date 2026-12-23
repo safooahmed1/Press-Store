@@ -18,14 +18,14 @@ FND and UI preserve their existing branches and history. AUTH and every later pl
 | WS-ORD-03 | ORD | Deliver admin actions/UI, expiry, and full ORD verification | ORD-006, ORD-007, ORD-008 | order admin/job paths and disjoint admin/job tests | checkout/customer UI; core schema except approved transition fixes | WS-ORD-01 merged; UI/FND job | WS-ORD-02 | `work/WS-ORD-03-admin-operations` | `feature/ORD-checkout-payments-orders` | planned |
 | WS-CUS-01 | CUS | Deliver read-only admin customer directory | CUS-001, CUS-002, CUS-003 | CUS paths in blueprint | AUTH/ORD source/tables | AUTH and READ-ORD-001 | None on canonical dependencies | `feature/CUS-customer-directory` | `main` | planned |
 | WS-ADM-01 | ADM | Deliver admin navigation/dashboard and final admin gate | ADM-001, ADM-002, ADM-003 | ADM paths in blueprint | owner feature pages/tables; shared UI internals | AUTH, UI, CAT, ORD, CUS | None on final composition | `feature/ADM-admin-dashboard` | `main` | planned |
-| WS-FND-01 | FND | Preserve and complete the existing platform workstream | FND-001–FND-006 | Existing FND contract paths | Business feature and shared UI paths | None | None on shared composition | `feature/FND-application-foundation` | `main` | User accepts 6/6 tasks for downstream development (FND-DEC-007/008); original validator BLOCKED / NOT RUN; not release-verified; no commit/push authorization. |
-| WS-UI-01 | UI | Preserve the existing design-system/app-shell workstream | UI-001–UI-004 | `src/shared/ui/**`, styles/assets | Server/business paths | FND contracts | Backend work with disjoint paths | `feature/UI-design-system-app-shell` | `main` | existing branch retained; history reconciled there |
 | WS-AUTH-BE | AUTH | Identity, sessions, customer/admin APIs | AUTH-001–AUTH-003 | AUTH server/platform paths, bootstrap script, backend tests | `src/**`, other feature server paths | FND DB/HTTP; A-005 | WS-AUTH-FE after contract freeze | `work/AUTH-backend` | `feature/AUTH-integration` | AUTH-001–003 closeouts passed (BE 3/3, `ready-for-integration`). Locally integrated into `feature/AUTH-integration`; AUTH-005 remains open. |
 | WS-AUTH-FE | AUTH | Customer/admin authentication and account experience | AUTH-004 | `src/features/auth/**`, client tests/fixtures | `server/**` | UI-002; frozen AUTH contract | WS-AUTH-BE | `work/AUTH-frontend` | `feature/AUTH-integration` | AUTH-004 with AUTH-DEC-003 password validation and fixtures integrated locally; live AUTH-005 gate remains open |
 | WS-AUTH-INT | AUTH | Prove live auth/security and lane compatibility | AUTH-005 | AUTH integration/E2E tests and evidence; approved composition only | Unfinished BE/FE feature implementation | AUTH-BE and AUTH-FE ready | None on AUTH integration paths | `feature/AUTH-integration` | `main` | integrated into local main; 2026-12-23 merge verification in delivery matrix |
-| WS-CAT-BE | CAT | Catalog domain and public/admin APIs | CAT-001–CAT-003 | `server/src/features/catalog/**`, backend catalog tests | `src/**`, HOME/CART/ORD source | FND, AUTH guard | WS-CAT-FE after contract freeze; SET lanes | `work/CAT-backend` | `feature/CAT-integration` | planned |
-| WS-CAT-FE | CAT | Shop/product and admin catalog capabilities | CAT-004–CAT-005 | `src/features/catalog/**`, client tests/fixtures | `server/**` | UI; frozen CAT contract | WS-CAT-BE; SET-FE | `work/CAT-frontend` | `feature/CAT-integration` | planned |
-| WS-CAT-INT | CAT | Freeze consumer reads and verify live catalog | CAT-006 | Catalog integration/contract/E2E evidence | Unfinished BE/FE implementation | CAT-BE and CAT-FE ready | None on CAT integration paths | `feature/CAT-integration` | `main` | planned |
+| WS-CAT-BE | CAT | Catalog domain and public/admin APIs | CAT-001–CAT-003 | `server/src/features/catalog/**`, backend catalog tests | `src/**`, HOME/CART/ORD source | FND, AUTH guard | WS-CAT-FE after contract freeze; SET lanes | `work/CAT-backend` | `feature/CAT-integration` | CAT-002/003 accepted for task tracking on `origin/Back-end`; CAT-001 blocked; backend history reconciliation pending |
+| WS-CAT-FE | CAT | Shop/product and admin catalog capabilities | CAT-004–CAT-005 | `src/features/catalog/**`, client tests/fixtures | `server/**` | UI; frozen CAT contract | WS-CAT-BE; SET-FE | `work/CAT-frontend` | `feature/CAT-integration` | CAT-004 public baseline frozen under CAT-DEC-014; CAT-005 admin contract not yet frozen |
+
+
+| WS-CAT-INT | CAT | Freeze consumer reads and verify live catalog | CAT-006 | Catalog integration/contract/E2E evidence | Unfinished BE/FE implementation | CAT-BE and CAT-FE ready | None on CAT integration paths | `feature/CAT-integration` | `main` | integrated into local main; merge verification passed |
 | WS-SET-BE | SET | Settings schema, API, and bounded projections | SET-001 | `server/src/features/settings/**`, backend settings tests | `src/**`, other feature source | FND, AUTH guard | CAT-BE; SET-FE after freeze | `work/SET-backend` | `feature/SET-integration` | planned |
 | WS-SET-FE | SET | Responsive admin settings capability | SET-002 | `src/features/settings/**`, client tests/fixtures | `server/**` | UI; frozen SET contract | CAT-FE; SET-BE | `work/SET-frontend` | `feature/SET-integration` | planned |
 | WS-SET-INT | SET | Verify live projections and privacy | SET-003 | Settings integration/contract evidence | Unfinished BE/FE implementation | SET-BE and SET-FE ready | None on SET integration paths | `feature/SET-integration` | `main` | planned |
@@ -100,3 +100,17 @@ entry supersedes earlier current-state references saying AUTH-003 is not started
 Verification-matrix §27 records requested full rerun (unit 140/140, integration 71/71, lint/build/
 diff pass) and observed host cleanup. Earlier §26 cleanup blocker is resolved; original mandatory
 documentation validation remains BLOCKED / NOT RUN. AUTH-003 still blocked, no commit or next task.
+
+
+## 2026-11-04 — WS-CAT-BE bounded development
+
+Only CAT-001 is authorized and implemented under CAT-DEC-002/003; completion remains blocked on original documentation validation. Owned source: server/src/features/catalog/**. Forbidden: src/**, AUTH/HOME/CART/ORD implementation, platform internals, real environment files. No BE/FE parallel implementation or integration baseline is asserted. No next task/remote operation authorized.
+
+## 2026-11-04 — Accepted CAT-002/CAT-003 task closeout
+
+CAT-DEC-007 supersedes earlier blocked task-tracking status for CAT-002/003 only. They are accepted done, BE 2/3 and feature 2/6. CAT-001 remains blocked; implementation commits/source publication and full docs/feature/owner integration gates remain open. No next task or remote operation authorized.
+
+
+## 2026-11-04 — Current checkpoint publication disposition
+
+CAT-DEC-008 authorizes separate CAT-002/CAT-003 checkpoint commits and non-force push. CAT-002 checkpoint is 43ebb117945afe60babd86c12a55cd4091ea1514. CAT-003 planned subject is chore(CAT-003): checkpoint verified admin catalog management; resulting hash/push confirmation are reported from Git after execution, not invented in this record. Earlier local/uncommitted/no-authorization entries remain historical and are superseded for this publication only. Task accounting remains CAT-002/003 accepted done (2/6, BE 2/3); CAT-001 blocked. Original docs validation BLOCKED / NOT RUN; feature remains in-progress, all three Passed boxes unchecked. No new code tests run for publication, no PR/merge/deploy/next task.

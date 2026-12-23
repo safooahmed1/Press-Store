@@ -1,5 +1,75 @@
 # Verification Matrix
 
+## 25. CAT-005 AUTH route discovery compatibility — 2026-12-21
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Direct component checks | Node 24.24.0 with `node --test --test-isolation=none src/features/catalog/admin/admin.component.test.js` and the same command for `src/features/catalog/shop/catalog.component.test.js` | CAT-005 21/21 and CAT-004 9/9 passed on `work/CAT-frontend`. |
+| AUTH-present candidate | Same admin command, lint and build after adding AUTH-004 files from `8c6741d` in an isolated snapshot | 21/21 admin checks passed, including discovering the login link through the actual manifest. Lint and build passed. |
+| Catalog runner and build | `npm run test -- catalog`, `npm run lint`, `npm run build` on the frontend branch | All exit 0. |
+| Documentation and diff | Original documentation validator, `git diff --check`, `git diff --cached --check` | Passed. No merge or live CAT integration is claimed. |
+
+## 24. CAT-005 admin access correction and CAT-004 regression — 2026-12-21
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| CAT-005 focused | Node 24.24.0 with `node --test --test-isolation=none src/features/catalog/admin/admin.component.test.js` | 20/20 passed. Covers all nine direct entries, session response validation and manual recovery, 401 and 403, late response suppression, browser history, Strict Mode, and existing CRUD and form behavior. |
+| CAT-004 regression | Node 24.24.0 with `node --test --test-isolation=none src/features/catalog/shop/catalog.component.test.js` | 9/9 passed. Covers supported filters, pagination, gallery, variants, quantity, and cart intent with contract fixtures. |
+| Catalog runner | `npm run test -- catalog` | Exit 0. Runner reported 24 entries including file wrappers. The direct runs above establish the component test counts. |
+| Accessibility | axe in component tests and Chrome keyboard/focus smoke | Automated markup checks passed with contrast excluded in JSDOM. Chrome verified keyboard focus and focus on the permission alert. |
+| Browser | Headless Chrome via DevTools Protocol against Vite with a temporary same-origin HTTP fixture, including image responses. | At 390×844, 768×1024, and 1440×900, Shop, Product Details, product and category edit, and brand creation had no horizontal overflow. Verified gallery image loading and selection at all three viewports. Verified direct 403 and 401, public Shop while signed out, and a save returning 401 after the form opened as admin. The denied direct route issued no private catalog read. |
+| Browser timeout diagnosis | Inspect the selected DevTools target URL, then rerun against the page target. | The original script selected a Chrome extension background page and waited for an app selector there. After selecting the page, the rerun exposed a React Strict Mode remount issue in admin edit. Access lifecycle handling was corrected and a focused regression was added. The final Chrome run exited 0. |
+| Build and repository checks | `npm run lint`, `npm run build`, original documentation validator, `git diff --check`, `git diff --cached --check` | Passed. No typecheck script is available. |
+| Limits | Fixture-backed frontend verification. | Live AUTH, MySQL, image storage, and consumer integration remain part of CAT-006. The login link was exercised in the component test with login-route availability enabled. |
+
+## 23. CAT-005 fixture-backed admin frontend — 2026-12-20
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused component/adapter tests | Node v24.15.0: `node --test src/features/catalog/admin/admin.component.test.js` | 13/13 passed: transport/multipart/versioned delete, currency/text/images, empty/auth/error states, category and brand forms, stale conflict/input preservation, pagination, ordered images, variant validation, creation and delete confirmation/focus. Fixtures do not prove backend behavior. |
+| Accessibility tooling | axe in focused component tests | No reported violations for admin list and product form fixture markup; color contrast disabled because JSDOM lacks canvas. Not a complete manual accessibility audit. |
+| Catalog test command | Node v24.15.0: `npm run test -- catalog` | Exit 0, 44 reported tests/files, including 13 admin and nine storefront fixture checks; name-filtered runner also reports files without matching tests. No live backend integration claimed. |
+| Lint and build | Node v24.15.0: `npm run lint`; `npm run build` | Both pass. No typecheck script exists. |
+| Browser fixture smoke | Chrome DevTools against temporary in-memory fixture API and Vite; product/category edit at 390×844, 768×1024, 1440×900; brand create/edit/delete at 390×844 | No horizontal overflow observed in measured views. Product edit save and delete-confirmation display, category edit view, and brand create/edit/confirmed delete were exercised against the temporary fixture, not a live API. Screenshots temporarily outside repository. |
+| Documentation and diff | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .`; `git diff --check`; `git diff --cached --check` | Pass. |
+| Intermediate failures | Initial lint and focused test runs; final reruns above | Initial lint rejected a non-component export; corrected. Two initial tests used exact label queries that included the visible required marker; corrected, and test query/mutation cache timers were bounded so the runner exits. One batch was interrupted by an environment restart; the interrupted checks were rerun successfully. Initial staged whitespace check found an extra EOF blank line; corrected. |
+| Limitations | Fixture and design review only | No real API/session, MySQL, storage, uploaded-image rendering, cross-feature integration, full contrast audit, feature acceptance, merge, or release is claimed. CAT-006 and the separate admin navigation owner retain those gates. Existing unrelated `package-lock.json` modification is preserved. |
+
+## 22. CAT-005 admin-contract preparation — 2026-12-20
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Core source comparison | `git diff --quiet a6603ca HEAD -- server/src/features/catalog/routes/multipart.js server/src/features/catalog/services/admin-catalog.js server/src/features/catalog/services/admin-input.js server/src/features/catalog/services/catalog-input.js` | Exit 0; multipart and admin service/input core match accepted CAT-003 checkpoint. |
+| Later admin source delta | `git diff --stat a6603ca HEAD -- server/src/features/catalog/routes/admin-routes.js server/src/features/catalog/repositories/admin-catalog.js` | Two files changed (6+/3- lines and 27-line repository delta): guard placement, curation revision/advance, image-preservation, and an internal product-count helper; source inspection confirmed no frozen request/response shape change. |
+| Documentation validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | PASS: generated project documentation is structurally valid. |
+| Whitespace | `git diff --check` | Exit 0. |
+| Lint | `npm run lint` under Node v22.23.2 | Exit 0; not a Node 24 CAT feature gate, no application tests/build claimed. |
+| Scope and limitations | `git status --short`; diff review | Only CAT contract/backlog/change-log/decision, assumption register, and CAT delivery documentation changed; pre-existing `package-lock.json` modification preserved unstaged. No server/client implementation, live API/MySQL/storage/browser check, feature acceptance, merge, push, or release claimed. |
+
+## 21. CAT-004 fixture-backed storefront — 2026-12-20
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused component tests | Node v24.15.0: `node --test src/features/catalog/shop/catalog.component.test.js` | 9/9 pass: HTTP adapter, filter requests and validation, pagination, empty/error recovery, gallery, matching variants, quantity, pending/failed/success cart intent, keyboard activation, and fixture markup. Fixture behavior does not prove backend filtering. |
+| Automated accessibility | axe in focused tests | No reported violations for Shop and detail fixture markup; color-contrast rule disabled because JSDOM has no canvas. Not a full manual accessibility audit. |
+| Catalog test command | Node v24.15.0: `npm run test -- catalog` | Exit 0, 31 reported tests/files including the nine CAT fixture checks; name-filtered runner also reports files without matching tests. Not evidence of live backend integration. |
+| Lint and build | Node v24.15.0: `npm run lint` and `npm run build` | Both pass. No typecheck script exists. |
+| Browser fixture smoke | Chrome DevTools with temporary same-origin fixture proxy and Vite, Shop and detail at 390×844, 768×1024, 1440×900 | No horizontal overflow observed in measured views. Mobile filter expands, images load, gallery switches, and `/shop?categoryId=2#top` redirects preserving query/hash. Responsive screenshots stored temporarily outside repository. Not a live API or actual storage check. |
+| Documentation and diff | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .`; `git diff --check` | Pass. |
+| Limitations | Existing Vite development proxy handles `/api` but not `/uploads`; browser smoke supplied images via temporary fixture proxy. | No live MySQL, real API, storage, CART handler, production browser, feature-level acceptance, merge or release is claimed. Live integration belongs to CAT-006. |
+
+## 20. CAT public-contract preparation — 2026-12-20
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Existing registry tests | `node --test src/app/feature-actions.test.js` | 5/5 pass under Node v22.23.2; this is below the project's supported Node 24 and is not a CAT completion gate. |
+| Specific ID behavior | `node --input-type=module -e 'import assert from "node:assert/strict"; import {createFeatureActionRegistry} from "./src/app/feature-actions.js"; const r=createFeatureActionRegistry(); assert.throws(()=>r.register("catalog.add-to-cart",()=>{}),/kebab-case/); r.register("catalog-add-to-cart",x=>x); assert.deepEqual(await r.dispatch("catalog-add-to-cart",{variantId:"7",quantity:2}),{variantId:"7",quantity:2}); console.log("PASS: old ID rejected; new ID dispatches payload")'` | Pass under Node v22.23.2; synthetic handler only, no CART or HTTP integration. |
+| Public-source comparison | `git diff --quiet origin/Back-end main -- server/src/features/catalog/routes/public-routes.js server/src/features/catalog/services/public-catalog.js server/src/features/catalog/services/public-input.js server/src/features/catalog/repositories/public-catalog.js` | Exit 0; these four source files match. The backend branch contains tests absent from `main`; no test-history equivalence is inferred. |
+| Documentation validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Passed in the current environment. Earlier missing-validator evidence remains historical. |
+| Whitespace | `git diff --check` | Exit 0. |
+| Lint | `npm run lint` | Exit 0 under Node v22.23.2; not a Node 24 CAT feature gate. |
+| Remaining | CAT-004 fixture checks; backend history reconciliation; later real API and cross-feature checks | Not run or not yet obtained; no feature, frontend, live API, browser, hosting, or release acceptance claimed. |
+
 ## 1. Task Verification
 
 | Task ID | Requirement IDs | Acceptance Criteria | Focused Checks | Broader Checks | Manual Evidence | Required for Done |
@@ -915,3 +985,166 @@ The merged tree combines main `6e5cbbf` and AUTH integration `f0b7d80`. Resolved
 | Repository gates | Lint, build, prescribed documentation validator and whitespace checks | Passed. |
 
 Hosting, deployment proxy acceptance and job schedule activation retain their separate operational gates.
+
+
+## CAT-001 — Isolated Catalog Domain Verification — 2026-11-04
+
+**Scope:** CAT-001 / WS-CAT-BE only. Branch work/CAT-backend from 7e3ca00152afc3181a1ae2eaf3beff9f7888b6f1 under user-approved CAT-DEC-002, not an integrated/frozen CAT baseline. CAT-DEC-003 approves exact rounding/precision; A-010 records bounded implementation choices. FND-002/FND-004 accepted for downstream development; their unrun hosting/release checks remain unrun. No AUTH-005 guard or frontend changes are carried into this branch.
+
+| Check | Exact command / evidence | Observed result |
+|---|---|---|
+| Focused domain/MySQL | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/catalog/services/catalog.test.js server/src/features/catalog/services/catalog-domain.integration.test.js > /tmp/press-cat001-focused.log 2>&1` | 14 passed, 4 suites, 0 failed/skipped; exit 0 |
+| Full unit | `npm run test > /tmp/press-cat001-full-unit.log 2>&1` | 148 passed, 28 suites, 0 failed/skipped; exit 0 |
+| Full integration | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration > /tmp/press-cat001-full-integration.log 2>&1` | 77 passed, 15 suites, 0 failed/skipped; exit 0 |
+| Lint | `npm run lint > /tmp/press-cat001-lint.log 2>&1` | Exit 0 |
+| Build | `npm run build > /tmp/press-cat001-build.log 2>&1` | Exit 0 |
+| Diff | `git diff --check` | Exit 0 |
+| Required original docs validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Exit 2, missing script; BLOCKED / NOT RUN. No replacement validator or invented pass. |
+| Typecheck | package.json inspection | No typecheck script; approved JavaScript/ESM remains unchanged. |
+| Host cleanup | `ps -eo pid,uid,args` and exact /tmp directory inventories after tests | Only unrelated system /usr/sbin/mysqld PID 1714 UID 124; no disposable mysqld or press-fnd002-mysql-* / press-cat001-images-* directory. No system/application DB touched. |
+
+All authoritative tests ran in /home/tarek/projects/Press-Store-CAT-backend. Focused/MySQL and full runners were outside sandbox for actual subprocess/socket execution. Initial focused result was 12/14: two assertions incorrectly expected numeric COUNT instead of FND BIGINT strings; corrected tests and successful rerun retained in this history. A sandbox default isolated-runner wrapper count is not claimed as coverage.
+
+**Meaningful coverage:** migration discovery; empty classification schema then upgrade with retained category/brand data; complete migration rerun; unique names; single main/bounded additional slots; FK references; unique pairs and true boolean availability; 0/100-percent/half-minor/maximum-safe-money cases; strict unknown-field/Unicode validation; real transaction rollback after a later child failure; real file compensation on invalid FK and later malformed image; inactive/soft-deleted availability rejection; referenced classification protection; optimistic concurrent classification edits; post-commit old-file deletion and explicit cleanup-pending behavior.
+
+**Second pass:** re-read CAT-001 and AC-CAT-001/003; reviewed all new source, SQL, tests and tracked documentation for ownership, parameterization, integer precision, rollback, storage limits, safe error boundaries and generated artifacts. No routes/manifests, numeric stock, dependency/environment reading, frontend or other-feature source writes added. New files stay under server/src/features/catalog/**. Existing node_modules is linked for local test execution only; link/build output is ignored and not staged. Original AUTH working checkout and both preserved stashes remain unchanged in scope/status.
+
+**Limits and recovery:** this task is not CAT public/admin API, UI, max-eight curation, full consumer availability transaction contract or security integration. SQL slot uniqueness enforces image upper bounds, while the service transaction enforces mandatory main-image existence. Existing FND file compensation is not a distributed transaction: ambiguous commit acknowledgement/process crashes require explicit file/DB reconciliation without blind retries. A committed classification delete can report server-internal cleanupPending; CAT-003 must handle reconciliation without exposing paths or mistaking it for rollback. Production engine/proxy/hosting/release checks are not claimed.
+
+**Disposition:** CAT-001 implemented and locally verified; formal status blocked solely by unavailable mandatory original documentation validator. CAT 0/6, all three feature acceptance Passed checkboxes remain unchecked. Planned completion subject feat(CAT-001): add catalog domain foundation; completion commit None. No next task, commit, push, merge, deployment or frontend implementation performed.
+
+
+## CAT-002 — Public Catalog API Verification — 2026-11-04
+
+**Authorization/baseline:** User-approved CAT-002-only early start (CAT-DEC-004) on work/CAT-backend at published CAT-001 checkpoint 2c6bb4fb5f18ab8cb278a7510b93a5f3641da829. CAT-001 remains formally blocked. FND DB/HTTP/storage interfaces are unchanged. CAT-DEC-005 transparently records the final-price interpretation and actual user-directed continuation, without attributing an explicit price-option choice to the user or to the PRD. A-011 records bounded presentation choices. No full CAT contract freeze/FE acknowledgement/consumer integration claimed.
+
+| Check | Exact command / procedure | Observed result |
+|---|---|---|
+| Focused HTTP/MySQL/unit | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/catalog/services/public-input.test.js server/src/features/catalog/routes/catalog-public.integration.test.js > /tmp/press-cat002-focused-final.log 2>&1` | Exit 0; 13 passed, 4 suites, 0 failed/skipped |
+| Full unit | `npm run test > /tmp/press-cat002-full-unit.log 2>&1` | Exit 0; 153 passed, 30 suites, 0 failed/skipped |
+| Full integration | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration > /tmp/press-cat002-full-integration.log 2>&1` | Exit 0; 85 passed, 17 suites, 0 failed/skipped |
+| Lint | `npm run lint > /tmp/press-cat002-lint.log 2>&1` | Exit 0 |
+| Build | `npm run build > /tmp/press-cat002-build.log 2>&1` | Exit 0 |
+| Diff | `git diff --check` | Exit 0 |
+| Required original docs validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Exit 2, original script absent; BLOCKED / NOT RUN. No substitute or acceptance waiver. |
+| Typecheck | package.json | No typecheck script; project remains JavaScript/ESM. |
+| Host cleanup | Read-only `ps -eo pid,ppid,uid,args` plus exact /tmp fixture-directory inventories | Only unrelated /usr/sbin/mysqld PID 1714 UID 124. No CAT test runner or press-fnd002-mysql-* / press-cat001-images-* directory remains. No system service or existing application DB touched. |
+
+**Coverage:** Actual loopback HTTP and new disposable MySQL schema/fixtures. Runtime discovery of all three mounts with lifecycle-owned DB; anonymous reads; safe DTOs and no cookies; default/bounded pagination and deterministic empty/out-of-range results; every supported filter and their conjunction; same-active-pair color/size logic; inactive variants/deleted products excluded appropriately; ordered full gallery; paginated categories/brands; canonical 422/404/500 errors and request IDs; unknown/repeated/nested/unsafe query rejection before DB work; quoted SQL payload treated as a literal; exact inclusive final-price filters matching integer price calculations at half-minor, 100% discount, zero final price and maximum safe base price; nonempty product page performs three domain queries (count/page/batched variants), verified by injected query counting. EXPLAIN shows the existing category-price index eligible; this is not a production-scale discounted-filter benchmark or a claim that computed-price filters use an index.
+
+**Initial test-harness failure and recovery:** The first focused run incorrectly passed a before-hook context to startTestApp, whose helper requires t.after; setup failed with TypeError and cancelled the six dependent tests while leaving the owned HTTP runner alive. Before retry, host PID/UID/command inspection verified the exact owned node test process (117137, UID 1000), no disposable MySQL process/root remained, and SIGTERM stopped only that process. Fixed the CAT-owned suite by explicitly capturing its HTTP cleanup and running it in suite teardown before DB/fixture cleanup. The successful final focused run uses a separate fresh logfile; the original intermediate log contains termination output and is not authoritative successful evidence. No helper/source outside CAT was modified, no force kill/sudo used.
+
+**Second pass/scope:** Re-read CAT-002 requirements and linked AC-CAT-002 API/AC-CAT-003 security boundaries; reviewed complete new production source and tests plus documentation. New source is only server/src/features/catalog/{manifest.js,repositories/public-catalog.js,routes/public-routes.js,services/public-catalog.js,services/public-input.js} plus CAT-owned tests. Parameterization, precise IDs/money, safe projections/errors, page/query bounds and storage URL validation were inspected. No admin mutation, auth/session modification, new migration/dependency, shared config change, server/.env read, frontend write, source from another feature, or application database operation. Original AUTH checkout/stashes remain outside this change. Ignored build output/node_modules link are not source changes.
+
+**Remaining gates:** Mandatory original docs validator missing; CAT-001 and CAT-002 formal completion blocked, CAT still 0/6. CAT-DEC-005 interpretation is visible for owner review before freeze; no explicit option approval is invented. Actual FE/browser/consumer/admin integration, production isolation/concurrent snapshot proof, discounted-filter load performance and hosting/release checks remain unrun. No feature AC checkbox is marked passed. Planned subject feat(CAT-002): add public catalog read APIs; completion commit None. No commit/push/merge/deploy, CAT-003 or frontend task started.
+
+
+## CAT-003 — Protected Admin Catalog Verification — 2026-11-04
+
+**Authorization:** CAT-003 only, including the explicit preflight-approved early start, unchanged AUTH guard transfer, bounded FND storage configuration/context, one parser dependency and additive coordination migration. Canonical CAT-DEC-006/FND-DEC-011, CAT contracts §16 and A-012 record the final boundaries. Branch work/CAT-backend still at published CAT-001 checkpoint 2c6bb4fb5f18ab8cb278a7510b93a5f3641da829; pre-existing uncommitted CAT-002 work is preserved. No completion/validator waiver, frontend or next task authorization.
+
+| Check | Exact command / procedure | Observed result |
+|---|---|---|
+| Focused CAT/admin/AUTH/FND | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/catalog/services/admin-catalog.test.js server/src/features/catalog/routes/catalog-admin.integration.test.js server/src/platform/auth/auth-guards.test.js server/src/config/catalog-storage-config.test.js > /tmp/press-cat003-focused-final.log 2>&1` | Exit 0; 18 passed, 4 suites, 0 failed/skipped |
+| Full unit | `npm run test > /tmp/press-cat003-full-unit.log 2>&1` | Exit 0; 161 passed, 33 suites, 0 failed/skipped |
+| Full integration | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration > /tmp/press-cat003-full-integration.log 2>&1` | Exit 0; 95 passed, 18 suites, 0 failed/skipped |
+| Lint | `npm run lint > /tmp/press-cat003-lint.log 2>&1` | Exit 0 |
+| Build | `npm run build > /tmp/press-cat003-build.log 2>&1` | Exit 0 |
+| Diff | `git diff --check` | Exit 0 |
+| Runtime dependency audit | `npm audit --omit=dev --json > /tmp/press-cat003-runtime-audit.json` | Exit 0; 0 total reported runtime vulnerabilities. This is registry evidence, not a guarantee of complete security. |
+| Required original docs validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Exit 2, original script missing; BLOCKED / NOT RUN. No substitute or invented pass. |
+| Typecheck | package.json inspection | No typecheck script; remains approved JavaScript/ESM. |
+| Host cleanup | Read-only process and exact /tmp directory inventories after suites | Only unrelated system /usr/sbin/mysqld PID 1718 UID 124. No press-fnd002-mysql-*, press-cat003-images-* or press-cat001-images-* fixture directory; no disposable mysqld remains. System service untouched. |
+| Preservation / dependency scope | Original AUTH package diff and stash list; compare old/new lockfile package maps | AUTH package/lock unchanged, both original stashes preserved. All existing lockfile package entries unchanged; only busboy and streamsearch added. CAT has its own node_modules install. |
+| AUTH transfer | SHA-256 source/copy comparisons | guards.js both 3348541025e194543f5566051d59bef3dcfa40e9b6a877143206b6a36b1b4ee6; auth-guards.test.js both 87de4015bbea568ac8c975f3ede0d616a391d5e725b75c7e7f9a216106518869. Original AUTH source untouched. |
+
+**Observed coverage:** Actual startServer/runtime composition with explicitly injected temporary storage root and the same lifecycle DB. New disposable MySQL only: upgrade from prior migrations to cat_004 and full rerun. Anonymous/expired 401; customer-only 403; valid admin precedence with both cookies; duplicate admin cookies fail closed; production Origin uses configured HTTPS origin despite different request/forwarded host, rejects cross-site fetch metadata. No admin response issues/clears cookies; cache no-store. Safe DTOs include required list brand/category names, current prices and active variants; no hashes/tokens/internal paths in JSON/logs.
+
+CRUD evidence covers category/brand creation/read/rename/delete, category image replacement and deletion of obsolete files after commit, unique-name constraint handling, stale versions and referenced classifications. Product evidence covers complete create/read/list/update/delete, four images including exactly 5 MiB input accepted through real FND decode/normalization; fifth image, oversize input, malformed multipart, fake bytes, wrong media, unknown actor fields, duplicate pairs and invalid FKs rejected with safe statuses. Failed product image/FK update rolls back image records and retains original files while compensating new files. Existing image IDs can be retained/reordered only for the same product; arbitrary unknown image IDs fail. Removed/readded pairs preserve variantId; concurrent edits using one version yield one 200 and one 409. Soft deletion preserves product/variant/image history and files while public/admin active reads hide the resource and class FKs remain protected.
+
+Curation evidence creates seven flagged products, concurrently attempts two more, observes one success and one CURATION_LIMIT_EXCEEDED with exactly eight active rows for each flag, one new product/file total and no partial loser state. The same limit rejects a ninth flag on update; existing flagged product may keep flags at eight through CMD-CAT-001 setFlags. Unit tests additionally verify new-file compensation on rejected commit, no old-file deletion before commit, unused upload rejection and post-commit cleanup failure returning a boolean while retaining committed new files even if diagnostics fail. Full runtime origin/expiry test uses synthetic fixture sessions only.
+
+**Problems resolved:** Initial focused run was 17/18: expiry fixture attempted setting expires_at before created_at and correctly hit the session CHECK. Corrected only fixture created_at/last_seen_at/expiry ordering; no auth policy/schema change. Source review of busboy's limit events identified inclusive boundaries: partsLimit fires when its configured count is reached and fileSize limit fires at equality. Parser thresholds now permit the approved four files and inclusive 5 MiB while rejecting extra parts/files/bytes. The final authoritative focused run includes these boundary cases; prior logs preserve the initial failure history. No rule disabled.
+
+**Second pass:** Re-read CAT-003/AC-CAT-001/003 and ownership boundaries. Reviewed all new source/tests, package/lock delta, additive SQL, changed runtime/config tests and canonical docs for parameterization, actor derivation, exact money, version/curation lock order, history preservation, image ownership/compensation, bounds, safe errors, debug artifacts and scope drift. No existing SQL migration modified, only the discovery regression expectation extended for cat_004. No code outside approved CAT paths, two transferred AUTH files, bounded FND runtime/config/test paths and parser manifests; no frontend implementation. All tests used new fixture databases and temporary upload directories, never server/.env or an existing application DB. This is implementation self-verification, not a claimed independent review.
+
+**Limits / remaining acceptance:** Original docs validator remains missing; CAT-001/002/003 are formally blocked and CAT 0/6. Actual FE/browser/consumer integration/normal frozen baseline, hosting request/decode-memory budgets, production proxy/isolation/load verification and full CAT-006/AUTH security acceptance remain open. Only the AUTH guard is transferred; root AUTH-005 abuse controls remain separate. Admin detail retains historical inactive variants and its long-lived history-size/load behavior is not a production benchmark. Filesystem/MySQL are not a distributed crash-atomic transaction: cleanupPending requires explicit inventory/reconciliation after old-file deletion failure, and lost commit acknowledgement/crash recovery has no blind retry or automatic cleanup job. Existing full graph install still reported six moderate advisories; only the runtime-only audit is zero and no automatic fix/upgrade was applied.
+
+**Disposition / review handoff:** Local code verified, formal CAT-003 completion blocked by original docs validation. Planned subject feat(CAT-003): add protected admin catalog management; completion commit None. Review server/src/features/catalog admin repository/service/routes/parser/migration/manifest and approved FND/AUTH seams against CAT contracts §16 and this evidence. CAT-002 and CAT-003 remain uncommitted together; distinguish CAT-002 public files/evidence from this task when reviewing/publishing. No commit/push/PR/merge/deploy or next task performed.
+
+
+## CAT-002/CAT-003 — User-Accepted Task Closeout — 2026-11-04
+
+CAT-DEC-007 records explicit user acceptance for task tracking, after implementation/testing and the unresolved original validator were explained. Only CAT-002 and CAT-003 are done by acceptance. CAT-001 remains blocked; CAT count 2/6, BE 2/3. Historical blocked statements/tests/failures remain preserved, superseded only for current statuses. Feature stays in-progress, no merge-ready/release/security acceptance claim.
+
+Source evidence remains the CAT-002/CAT-003 appendices: latest unit 161/161, integration 95/95, lint/build/diff passed. No new tests/lint/build were run for documentation-only closeout. Both implementations are local/uncommitted; completion commit None. User acceptance overrides task-accounting gates only, not requirements or mandatory feature acceptance. Original docs validator remains BLOCKED / NOT RUN; its original command still cannot execute because the prescribed script is missing. Manual consistency/diff checks are not a substitute validator. Existing three feature Passed boxes remain unchecked; all FE/INT/owner/proxy/hosting/recovery/source-publication gates stay visible.
+
+Bounded closeout checks: task rows CAT-002/003 done by acceptance; CAT-001 blocked; overall 2/6. Source/test/package hashes checked unchanged across this documentation edit. Git diff whitespace check pass. No source/DB/env/frontend change, new task, commit/push/merge/deploy or independent review performed.
+
+
+## 2026-11-04 — Current checkpoint publication disposition
+
+CAT-DEC-008 authorizes separate CAT-002/CAT-003 checkpoint commits and non-force push. CAT-002 checkpoint is 43ebb117945afe60babd86c12a55cd4091ea1514. CAT-003 planned subject is chore(CAT-003): checkpoint verified admin catalog management; resulting hash/push confirmation are reported from Git after execution, not invented in this record. Earlier local/uncommitted/no-authorization entries remain historical and are superseded for this publication only. Task accounting remains CAT-002/003 accepted done (2/6, BE 2/3); CAT-001 blocked. Original docs validation BLOCKED / NOT RUN; feature remains in-progress, all three Passed boxes unchecked. No new code tests run for publication, no PR/merge/deploy/next task.
+
+## 2026-12-21 — CAT-001 verification closeout
+
+Verified `work/CAT-backend` at `a6603ca` with Node 24.24.0 and a temporary MySQL Community Server 8.4.13 executable. The test harness created private datadirs and used loopback connections. The original implementation checkpoint is `2c6bb4f`. The closeout changes documentation only.
+
+| Check | Command | Observed result |
+|---|---|---|
+| Original documentation validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | PASS. The historical unavailable-validator record is preserved. |
+| Focused domain and MySQL | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/catalog/services/catalog.test.js server/src/features/catalog/services/catalog-domain.integration.test.js` | 14/14 passed across 4 suites. Includes migration discovery, schema upgrade and rerun, images, exact money, variant availability, transaction rollback, file compensation and guarded classification deletion. |
+| Full unit | `npm run test` | 161/161 passed across 33 suites. The initial sandbox run denied a Foundation test's nested npm spawn with EPERM. The rerun outside the sandbox passed without changes to the runner or tests. |
+| Full integration | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` | 95/95 passed across 18 suites, including the public and admin catalog API checks. |
+| Lint/build and diff | `npm run lint`, `npm run build`, `git diff --check`, `git diff --cached --check` | Passed. |
+| Test cleanup | Check for MySQL test processes, disposable datadirs and temporary catalog storage after the suites exit. | No test MySQL processes, disposable datadirs or catalog storage directories remained. |
+
+All listed suites had zero skips, failures and cancellations in the passing runs. This evidence covers the backend branch. Integration history reconciliation, browser-to-API auth and storage checks, consumer scenarios and hosting verification remain open.
+
+## 2026-12-21 — CAT migration compatibility follow-up
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Backend integration | Node 24.24.0, `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` on `work/CAT-backend` | 95/95 passed on the four-migration baseline with MySQL 8.4.13. |
+| CAT integration snapshot | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/catalog/services/catalog-domain.integration.test.js server/src/features/catalog/routes/catalog-public.integration.test.js server/src/features/catalog/routes/catalog-admin.integration.test.js` with the six preserved files on the newer CAT baseline | 24/24 passed, with zero skips or cancellations. Verified the unchanged fifth migration initializes the revision, rejects zero and preserves a changed revision across reruns. |
+| Lint, build, documentation and whitespace | `npm run lint`, `npm run build`, original docs validator, `git diff --check` and staged equivalent on `work/CAT-backend` | Passed. Only backend tests and the associated delivery records changed. |
+
+## 2026-12-23 — CAT integration lane composition
+
+Merged local main `d0f456c`, backend `d5f3934` and frontend `8a7b6a6` on `feature/CAT-integration`. Resolved CAT server conflicts using main's curation revision, checkout reads and image transaction handling. All five CAT migrations including `cat_005` remain. Node 24 lint and build passed. Full suite `npm run test` passed 290/290, and `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` passed 115/115 on disposable MySQL 8.4.13. The initial integration run had two failures due to missing build assets; the recorded passing rerun followed the build. CAT-006 live consumer and browser acceptance remains in progress.
+
+## 2026-12-23 — CAT-006 cross-feature review started
+
+On merged integration commit `04deb9c`, published CART, ORD checkout, HOME and CAT admin regression suites were run in an isolated export of the merged source with disposable MySQL 8.4.13. All 40 tests passed with zero skips or failures. The owner documentation on the integration branch does not yet specify the complete implemented `readVariants` and `readVariantsForCheckout` consumer interfaces. Published `80ab5f6` documents the CART-001 snapshot read. The checkout locking read is used by the CART checkout service and has separate consistency behavior. Freezing the shared CAT contract and recording consumer acknowledgement remain open. Live browser-to-API acceptance remains open.
+
+
+## 2026-12-23 — CAT-006 closeout
+
+| Check | Procedure | Observed result |
+|---|---|---|
+| Full combined suite | `npm run test`; `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` on MySQL 8.4.13 | 290 unit and 115 integration checks passed with no skips or failures. |
+| Consumer and security | Published CART core, ORD order creation, HOME and CAT admin suites on an isolated export of the combined source with disposable MySQL | 40 tests passed with no skips or failures, including availability and price revalidation, session scope, image handling and curation coordination. |
+| Real browser | Headless Chrome against the built app and live API on loopback HTTPS with a synthetic disposable MySQL catalog | Product list and detail, exclusion of an unavailable color, 375/768/1440 px layouts, anonymous admin denial, admin login and access, and expired-session private data removal passed. |
+| Client behavior and accessibility | Catalog component and axe checks in the full unit suite | Filter, paging, product selection, cart-action states and admin form/access states passed against contract fixtures. |
+| Repository gates | `npm run lint`, `npm run build`, original documentation validator and diff whitespace review | Passed. |
+
+CAT-DEC-017 records the delegated CAT/CART/ORD owner acknowledgement. The initial lane-composition
+integration run encountered two missing-build-asset errors and passed after a build, as recorded
+above. Hosted proxy, backup and deployment acceptance remain separate.
+
+
+## 2026-12-23 — CAT local main merge verification
+
+Merged local main `d0f456c` with CAT integration `d57a3c7`. Main's lockfile was retained
+because the incoming branch removed platform libc metadata. Dependency manifests, all
+migration SQL and existing production server code remain byte-identical to the main parent.
+
+| Check | Procedure | Observed result |
+|---|---|---|
+| Unit and integration | `npm run test`; `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` on MySQL 8.4.13 | 290 unit and 115 integration passed, zero failures or skips. |
+| Production smoke | `npm run test:production` | 4 passed, zero failures or skips; Foundation uses a fake database. |
+| Live browser | Headless Chrome, built merged app over loopback HTTPS and disposable MySQL | Public list/detail, available variant filtering, three viewport widths, admin access and expired-session private-data removal passed. |
+| Repository | `npm run lint`, `npm run build`, original docs validator and whitespace checks | Passed. |
+
+Filter and form interactions remain covered by the fixture-backed component suite. Hosting,
+deployment and backup acceptance remain separate.

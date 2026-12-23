@@ -1,5 +1,10 @@
 # Build Log
 
+### 2026-12-21 — CAT-005 admin access correction
+
+- On `work/CAT-frontend`, all nine catalog admin routes verify the admin session before showing private content. CAT-005 admin tests passed 20/20 and the CAT-004 storefront regression passed 9/9 on Node 24.24.0. Catalog command, Chrome fixture smoke at three viewports, lint, and build passed. See verification-matrix §24 for the Chrome timeout diagnosis and rerun.
+- CAT FE remains `ready-for-integration`. CAT-001 and the real API/session integration gate remain open. Planned local correction subject `fix(CAT-005): guard admin catalog screens and handle expired sessions`.
+
 ### 2026-10-28 — UI-003 responsive navigation remediation
 
 - The customer mobile menu now closes at the `md` breakpoint and moves focus from a closing menu to `#main-content`. Direct component checks pass 6/6; UI suite 40/40; foundation 97/97; lint/build pass. Browser evidence at 390×844, 768×1024, 1440×900, and CSS 200% zoom has no observed horizontal overflow.
@@ -13,6 +18,9 @@
 | UI | feature | in-progress | `feature/UI-design-system-app-shell` | 4/4 | 2026-10-28: UI-004 admin layout; UI/foundation/lint/build/audit/docs gates pass | FND must be present in main and shared visual acceptance matrix closed before merge |
 | AUTH | feature | in-progress | `feature/AUTH-integration` | 4/5 | AUTH-001–004 present on the local integration branch | AUTH-005 and full security/browser acceptance remain open |
 | CAT | feature | planned | `feature/CAT-catalog-discovery` | 0/6 | Planning only; no implementation evidence | Dependencies not implemented |
+
+| AUTH | feature | planned | `feature/AUTH-identity-accounts` | 0/5 | Planning only; no implementation evidence | A-005 before AUTH-001 |
+| CAT | feature | in-progress | `feature/CAT-integration` | 4/6 | CAT-002/003 accepted on `origin/Back-end`; CAT-004/005 fixture-backed FE tasks and CAT-005 access correction on `work/CAT-frontend`, verification-matrix §§21/23/24 | CAT-001 blocked; backend history reconciliation and full integration remain open |
 | SET | feature | planned | `feature/SET-store-settings` | 0/3 | Planning only; no implementation evidence | A-004 optional social scope |
 | HOME | feature | planned | `feature/HOME-homepage-merchandising` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
 | CART | feature | planned | `feature/CART-persistent-cart` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
@@ -27,6 +35,29 @@
 - On frozen AUTH contract commit `4e92f8f`, created `work/AUTH-frontend` and implemented only `src/features/auth/**` plus AUTH-owned tests and documentation. The production adapter remains aimed at `/api/v1`; fixtures are test-only.
 - Node 24 checks: `npm run test -- auth` passed; focused AUTH API and component/axe checks passed; `npm run lint` and `npm run build` passed. Browser DOM QA found no horizontal overflow at 375, 768, or 1440px; mobile rendering provides the constrained zoom-equivalent layout check.
 - `WS-AUTH-FE` is ready for integration. No server implementation, push, PR, merge, deployment, or AUTH-005 live security claim occurred.
+
+### 2026-12-20 — CAT-005 fixture-backed admin frontend
+
+- Built CAT admin lists/forms and production HTTP adapter against API-CAT-002; CAT-only route registration was separately approved under CAT-DEC-016. FE lane is `ready-for-integration`, not feature-complete.
+- Verification and limitations are recorded in verification-matrix §23. Planned task commit: `feat(CAT-005): build admin catalog experience`. CAT-006 retains live API, security, MySQL/storage, cross-feature and history-reconciliation gates.
+
+### 2026-12-20 — CAT-005 admin contract preparation
+
+- User directed completion of the CAT-005 admin contract preparation so implementation can start. Added the frozen `API-CAT-002` admin baseline (transport, auth, DTOs, multipart protocol, pagination, validation, mutation responses, errors) in CAT contracts §3 under CAT-DEC-015 and implementation-bound A-022.
+- Baseline matches the admin code on `work/CAT-frontend` `f84a151`; core admin files match accepted CAT-003 checkpoint `a6603ca` and later amendments do not change frozen API shapes. No server behavior, CAT-005 frontend code, dependencies, or shared paths changed.
+- Observations in verification-matrix §22: prescribed documentation validator, source comparison, lint under Node v22 (not the Node 24 CAT feature gate), and whitespace passed. No live API, MySQL, storage, browser, feature acceptance, merge, push, or release is claimed. Planned documentation commit: `docs(DOCS-CAT-002): freeze catalog admin frontend contract`.
+
+### 2026-12-20 — CAT-004 fixture-backed frontend
+
+- Shop and detail implemented on `work/CAT-frontend` from `ed638b4`, with real HTTP production adapter and fixture-only tests. Planned commit: `feat(CAT-004): build storefront catalog experience`. Browser smoke used a temporary fixture proxy; no live API, CART consumer, storage, or feature-level acceptance claimed.
+- Node 24 focused tests, catalog-filtered test command, lint, build, docs validation, and browser measurements are recorded in verification-matrix §21. Vite's existing proxy does not forward `/uploads`; real local image-serving composition remains to be coordinated outside this task.
+
+### 2026-12-20 — CAT public contract preparation
+
+- User approved a bounded CAT integration preparation from `main` `6e5cbbf`, the kebab-case `catalog-add-to-cart` action ID, and final discounted unit price for public filtering. The existing CAT backend branch has a different baseline; no merge or shared frozen-parent claim is made.
+- API-CAT-001 and UI-CAT-001 details and the CART consumer reference are documented under CAT-DEC-014. CAT backend history remains on `origin/Back-end`; this task does not rewrite its historical evidence.
+- User approved proceeding in response to the BE/FE acknowledgement or authority request; separate named owner signoffs were not observed. The initial CAT-004 public frontend baseline is frozen; CAT-004 may use fixtures. Live API cross-feature checks remain a separate integration gate. No frontend implementation, backend change, feature acceptance, merge, push or release is claimed. Planned documentation commit: `docs(DOCS-CAT-001): freeze catalog frontend contracts`.
+- Preflight evidence and limitations are recorded in verification-matrix §20. The original documentation validator is present in this environment and passed; this does not rewrite earlier environments' BLOCKED / NOT RUN history.
 
 ### 2026-10-28 — UI-002 primitives implementation in progress
 
@@ -464,3 +495,83 @@ The FND runner matches the pinned main runtime. The protected ADM landing is bou
 | AUTH | feature | complete | `main` | 5/5 | 242 unit, 91 integration, 4 production wiring and 63 published consumer checks passed. Chrome and MySQL cleanup also passed. | Local merge of `f0b7d80` into `6e5cbbf`. See the merge verification matrix entry. |
 
 Planned merge subject `merge(AUTH): integrate verified authentication`.
+
+
+## 2026-11-04 — CAT-001 isolated backend domain implementation
+
+- Branch work/CAT-backend, base 7e3ca00152afc3181a1ae2eaf3beff9f7888b6f1; separate checkout /home/tarek/projects/Press-Store-CAT-backend. CAT-DEC-002/003 approved by user; A-010 is an implementation assumption.
+- Added catalog schema, exact discount/price computation, validation, classification services, transactional product/image/variant creation and availability primitive. No endpoint or frontend changes; no existing database/env used, no dependencies added.
+- Focused 14/14, full unit 148/148, full disposable-MySQL integration 77/77, zero skipped/failed. Lint/build/diff pass. Cleanup host inventory shows only unrelated system mysqld PID 1714 UID 124; no press-fnd002-mysql-* or press-cat001-images-* roots remain. System service untouched.
+- Initial focused run 12/14 failed two COUNT type expectations; corrected to DB-FND-001 BIGINT string contract, then all checks passed. Sandbox default isolated runner emitted a one-file wrapper result; the authoritative focused run used --test-isolation=none outside sandbox to observe all 14 actual cases.
+- Formal CAT-001 completion blocked: original mandatory docs validator absent, exit 2, BLOCKED / NOT RUN. No substitute/waiver. Planned subject feat(CAT-001): add catalog domain foundation; no commit created. CAT 0/6. CAT-002 not started. AUTH local changes and both original stashes remain preserved. No commit/push/merge/deploy.
+- Exact commands/results and remaining boundaries: verification-matrix CAT-001 appendix.
+
+
+## CAT-001 checkpoint publication authorization — 2026-11-04
+
+The user explicitly requested a commit and push to preserve CAT-001 as a checkpoint. Planned subject: `chore(CAT-001): checkpoint verified catalog domain foundation`, branch `work/CAT-backend`, destination `origin/work/CAT-backend`. Include only CAT-001 source/tests/migrations and its documentation. This is a preservation checkpoint, not a completion commit; original documentation validation remains BLOCKED / NOT RUN and CAT-001 stays blocked. Prior statements that publication was unauthorized are historical and superseded only for this checkpoint. No AUTH changes, CAT-002 start, PR, merge or deployment is authorized. Report the resulting hash and observed push result after execution rather than inventing evidence or making a follow-up hash-only commit.
+
+
+## 2026-11-04 — CAT-002 public read APIs, verification passed / formal completion blocked
+
+CAT-DEC-004 authorizes this task only against published checkpoint 2c6bb4f. Implemented public products/list/detail/categories/brands, five filters, bounded pagination, exact final-price predicate, safe DTO/error behavior and three-query batched page loading. CAT-DEC-005 records the price interpretation transparently; A-011 records presentation bounds. The initial before-hook cleanup harness error was corrected in CAT-owned tests and its verified orphan runner terminated with SIGTERM only; system MySQL stayed untouched.
+
+Authoritative focused result 13/13, full unit 153/153, full disposable-MySQL integration 85/85, all zero failed/skipped; lint/build/diff passed. Exact commands/logs and cleanup evidence are in verification-matrix CAT-002 appendix. No disposable test processes/directories remain; only unrelated system mysqld PID 1714 UID 124. No existing database or server/.env accessed. No production-scale filtering/snapshot/FE acceptance claimed.
+
+CAT-002 remains blocked solely for mandatory original docs validation (script missing, BLOCKED / NOT RUN); 0/6 formal CAT tasks. Code/documentation are local and uncommitted on work/CAT-backend; planned subject feat(CAT-002): add public catalog read APIs, commit None. No new commit/push/merge/deploy or CAT-003 work. Original AUTH changes/stashes preserved separately.
+
+
+## 2026-11-04 — CAT-003 protected catalog management implemented / formal completion blocked
+
+CAT-DEC-006 / FND-DEC-011 approve bounded early development, unchanged guard transfer, validated storage context, busboy 1.6.0 and additive cat_004 coordination migration. Implemented admin product/category/brand GET/POST/PUT/DELETE, image replacement/compensation, version conflicts, history-safe deletion/variant identity preservation and serialized max-eight flags/CMD-CAT-001. CAT-002 local changes remain preserved; branch remains work/CAT-backend at 2c6bb4f.
+
+Observed final results: focused 18/18, full unit 161/161, full disposable-MySQL integration 95/95, all zero failed/skipped; lint/build/diff pass. Runtime npm audit reports zero; all existing locked package entries unchanged, only busboy/streamsearch added, no audit fix or unrelated upgrade. Exact commands/logs, initial expiry-fixture correction and multipart inclusive-boundary fixes are in verification-matrix CAT-003 appendix. No disposable processes or fixture directories remain; only unrelated system MySQL PID 1718 UID 124. Original AUTH source/package files and both stashes preserved.
+
+Formal CAT-003 status blocked solely by the original missing documentation validator (BLOCKED / NOT RUN, exit 2), CAT still 0/6; no feature acceptance checkbox changed. Full FE/INT/hosting/recovery/security gates remain open. No server/.env/existing application DB/frontend access; no commit/push/merge/deploy or next task. Planned subject feat(CAT-003): add protected admin catalog management; completion commit None. Independent-review handoff is recorded without claiming an independent review occurred.
+
+
+## 2026-11-04 — User-accepted CAT-002/CAT-003 closeout
+
+User explicitly requested closeout after the implementation/test report. CAT-DEC-007 records a task-accounting exception: both tasks done by acceptance despite original missing documentation validation and no completion commit. CAT-001 remains blocked, feature count 2/6, BE 2/3; feature in-progress. Latest actual code evidence stays 161/161 unit, 95/95 isolated integration, lint/build/diff pass. This closeout changes documentation only and runs no new code tests. Source/lock/tests untouched, all historical evidence preserved; original docs validation BLOCKED / NOT RUN. No commit/push/merge/deploy or next task authorized.
+
+
+## 2026-11-04 — User-authorized CAT-002/CAT-003 checkpoint publication
+
+The user explicitly requested commit/push for both accepted tasks. Preserve each in a separate commit on work/CAT-backend, then non-force push origin/work/CAT-backend. Planned subjects: `chore(CAT-002): checkpoint verified public catalog APIs` and `chore(CAT-003): checkpoint verified admin catalog management`. These are preservation/publication checkpoints for user-accepted task records, not proof of missing mandatory validation or full feature acceptance. CAT-001 remains blocked; original docs validator BLOCKED / NOT RUN, all feature acceptance checkboxes unchanged. No PR/merge/deploy or next task authorized.
+
+CAT-002 source-only baseline was previously verified with 153 unit / 85 isolated integration checks; latest combined CAT-003 worktree verification was 161 unit / 95 isolated integration, lint/build/diff passed, no skips/failures. These observed earlier checks are preserved, not claimed rerun during publication. This first checkpoint stages public read source with its matching public-only manifest; the protected admin manifest/config/guard/parser/migration/dependency additions follow in the second checkpoint. No frontend or original AUTH checkout changes.
+
+
+## 2026-11-04 — Current checkpoint publication disposition
+
+CAT-DEC-008 authorizes separate CAT-002/CAT-003 checkpoint commits and non-force push. CAT-002 checkpoint is 43ebb117945afe60babd86c12a55cd4091ea1514. CAT-003 planned subject is chore(CAT-003): checkpoint verified admin catalog management; resulting hash/push confirmation are reported from Git after execution, not invented in this record. Earlier local/uncommitted/no-authorization entries remain historical and are superseded for this publication only. Task accounting remains CAT-002/003 accepted done (2/6, BE 2/3); CAT-001 blocked. Original docs validation BLOCKED / NOT RUN; feature remains in-progress, all three Passed boxes unchecked. No new code tests run for publication, no PR/merge/deploy/next task.
+
+## 2026-12-21 — CAT-001 closeout on work/CAT-backend
+
+The original documentation validator, focused domain tests (14/14), full unit tests (161/161), full disposable MySQL integration tests (95/95), lint and build passed. CAT-001 closes against existing checkpoint `2c6bb4f`. CAT-BE is 3/3 and its current backend checks pass. Branch reconciliation and the upstream and live CAT integration gates remain open. Planned local closeout subject `docs(CAT-001): record verified catalog domain closeout`.
+
+## 2026-12-21 — CAT backend migration compatibility follow-up
+
+Backend integration passed 95/95 on `work/CAT-backend`. Isolated CAT integration snapshot with all six restored test files and the unchanged fifth migration passed 24/24 focused MySQL checks. Lint, build and original docs validator passed. Planned local subject `test(CAT-001): preserve catalog migration upgrade coverage`. No branch merge and no CAT-006 execution.
+
+### 2026-12-21 — CAT-005 AUTH manifest compatibility
+
+Verified `work/CAT-frontend` after restricting route discovery to `auth/manifest.js`. The focused admin suite passed 21/21, storefront passed 9/9, and catalog runner, lint and build passed. The isolated AUTH-present candidate also passed 21/21 admin checks and built without bundling the AUTH manifest test. Planned local subject `fix(CAT-005): discover only the AUTH route manifest`. Feature integration remains open.
+
+
+## 2026-12-23 — CAT-006 integration closeout
+
+| ID | Kind | Status | Branch | Completed | Evidence | Next gate |
+|---|---|---|---|---:|---|---|
+| CAT | feature | merge-ready | `feature/CAT-integration` | 6/6 | 290 unit, 115 integration, 40 consumer tests and live Chrome passed. See CAT-006 closeout in verification matrix. | Explicit local main merge authorization and post-merge verification. |
+
+Planned local completion subject `test(CAT-006): verify catalog integrity contracts`.
+
+
+## 2026-12-23 — CAT local main merge
+
+| ID | Kind | Status | Branch | Completed | Evidence | Next gate |
+|---|---|---|---|---:|---|---|
+| CAT | feature | complete | `main` | 6/6 | Local merge passed 290 unit, 115 integration, 4 production-wiring and live Chrome checks. | Hosting and deployment gates remain separate. |
+
+Planned local merge subject `merge(CAT): integrate verified catalog`.

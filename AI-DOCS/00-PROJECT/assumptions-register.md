@@ -15,3 +15,21 @@
 ## 2026-10-23 — A-002 confirmation history
 
 A-002 previously remained pending: explicit SQL migrations and a small parameterized MySQL query layer were proposed, with the concrete driver to be chosen during FND-002 and any required ORM/query builder awaiting confirmation. User approval of FND-DEC-002 D2 confirms the choice above; it does not claim dependency installation, database connectivity, hosting compatibility, or task completion.
+
+## 2026-12-20 — CAT public read frontend baseline
+
+Active noncritical implementation assumption recorded on `origin/Back-end` for CAT-002: product, category and brand reads default to page 1 and page size 24, with maximum page size 48 and maximum page 100000. Results use ascending resource ID order. Product details reject query parameters. Categories and brands use paginated `data.items` and `meta`; category items include an image URL. Color and size filters match the same active variant. Products with no active variants remain browseable without variant filters. These are implementation bounds, not quoted PRD requirements; see CAT contracts §3 and CAT-DEC-014 for the CAT-004 frontend baseline.
+
+## A-010 — CAT bounded text and variant payloads
+
+Active noncritical implementation assumption, 2026-11-04, CAT-001. Names use at most 255 well-formed Unicode code points, product descriptions 10000, color/size labels 100, and a product payload at most 1000 variants. Text is trimmed, nonempty and rejects control characters; no case folding or Unicode normalization is performed. Classification names and variant labels use exact case-sensitive binary equality in MySQL. A product may have zero variants and therefore no purchasable options. These are bounded implementation choices, not stated PRD limits or a user-confirmed decision. Owners may revise these limits consistently before API freeze. Money behavior is separately approved in CAT-DEC-003, not assumed here.
+
+
+## A-011 — CAT public read pagination and presentation bounds
+
+Active noncritical implementation assumption, 2026-11-04, CAT-002. Products/categories/brands share default page 1 and pageSize 24, maximum pageSize 48 (existing CAT bound), and maximum page 100000 (implementation bound). Fixed ascending resource ID order provides deterministic paging; no client sorting control. Product details reject query parameters. Categories/brands use paginated `{data:{items},meta}` with explicit categoryId/brandId fields; category items include imageUrl. Color and size filters conjunctively match the same active variant using existing exact case-sensitive labels, and returned options include all active variants of each matched product. Products without active options remain browseable without variant filters and expose an empty option array. These clarify bounded read presentation; they are not newly attributed PRD requirements. Final-price interpretation is recorded separately in CAT-DEC-005, not hidden as an assumption here.
+
+
+## A-012 — CAT admin transport details
+
+Active noncritical transport assumption, 2026-11-04, CAT-003. POST creates (201), GET reads (200), PUT replaces the editable representation (200), DELETE accepts a JSON version object (200). IDs and version are positive BIGINT strings; updatedAt is UTC ISO text, and version is authoritative for conflicts. Admin list pagination follows A-011. Product PUT may omit images to preserve the gallery; otherwise images is an ordered complete list of {imageId} and/or {uploadIndex}, first entry main, total 1–4, each new uploaded file referenced exactly once. Multipart has one JSON data field and up to four images file fields; category mutations allow at most one image, brand mutations none. Payload/field and request bounds are implementation safeguards derived from existing FND 64 KiB JSON / 5 MiB image limits. No client storage path, actor/role override or numeric stock accepted. These transport details are owner implementation choices, not invented PRD quotations or a completed FE contract freeze. Critical max-eight/business/auth rules remain in approved CAT/FND/AUTH contracts.
