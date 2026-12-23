@@ -14,7 +14,7 @@ The feature is not complete until every required criterion passes and has eviden
 - **Then:** image limits, money, unique pairs, references, and boolean availability are enforced and public options are purchasable only
 - **Negative/edge behavior:** no stock count or unavailable purchase option is exposed
 - **Evidence:** schema/service/API tests
-- [ ] Passed
+- [x] Passed
 
 ### AC-CAT-002 — Shop and detail support required discovery only
 
@@ -24,7 +24,7 @@ The feature is not complete until every required criterion passes and has eviden
 - **Then:** correct paginated results, prices, gallery, selectors, quantity, and Add to Cart render responsively
 - **Negative/edge behavior:** no Buy Now, global search, availability filter, sort, recommendation, or wishlist appears
 - **Evidence:** API filter matrix and UI tests/manual responsive evidence
-- [ ] Passed
+- [x] Passed
 
 ### AC-CAT-003 — Admin CRUD is safe and complete
 
@@ -34,7 +34,7 @@ The feature is not complete until every required criterion passes and has eviden
 - **Then:** standard REST behavior, authorization, storage compensation, reference conflicts, and history preservation work
 - **Negative/edge behavior:** customer/anonymous mutations fail and concurrent invalid updates do not partially persist
 - **Evidence:** admin API/UI integration suite
-- [ ] Passed
+- [x] Passed
 
 ## 3. Cross-Feature Scenarios
 
@@ -79,3 +79,5 @@ Backend admin HTTP/MySQL/upload/version/security scenarios are observed in the C
 ## 2026-11-04 — Current accepted task status
 
 CAT-DEC-007 records user acceptance of CAT-002/CAT-003 for task tracking (2/6 total, BE 2/3); CAT-001 remains blocked. This supersedes earlier current status statements only, not evidence or requirements. No feature acceptance checkbox is checked; original docs validation BLOCKED / NOT RUN, full feature status in-progress, not merge-ready or release-verified. Both accepted implementations remain uncommitted.
+
+The 2026-12-23 CAT-006 closeout in the delivery verification matrix records the combined local evidence and its scope.

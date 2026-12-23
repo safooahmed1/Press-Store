@@ -172,3 +172,7 @@ Money, order snapshots, payment/fulfillment states, idempotency, expiry, or owne
 ## 13. Assumptions and TODOs
 
 A-001 remains pending and must be confirmed or explicitly accepted at ORD-008 preflight.
+
+## 2026-12-23 — READ-CAT-001 consumer acknowledgement
+
+The user delegated ORD owner acknowledgement of the CAT-006 snapshot and checkout locking reads. See CAT technical contracts §4 for the owner definition. ORD preserves its own transaction and validation responsibilities.

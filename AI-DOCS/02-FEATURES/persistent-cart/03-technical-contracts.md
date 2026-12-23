@@ -113,3 +113,7 @@ Variant identity, persistence, version, current-price, or order handoff changes 
 ## 13. Assumptions and TODOs
 
 None.
+
+## 2026-12-23 — READ-CAT-001 consumer acknowledgement
+
+The user delegated CART owner acknowledgement of the CAT-006 snapshot and checkout locking reads. See CAT technical contracts §4 for the owner definition. CART preserves its own transaction and validation responsibilities.

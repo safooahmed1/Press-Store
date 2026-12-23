@@ -557,3 +557,12 @@ Backend integration passed 95/95 on `work/CAT-backend`. Isolated CAT integration
 ### 2026-12-21 — CAT-005 AUTH manifest compatibility
 
 Verified `work/CAT-frontend` after restricting route discovery to `auth/manifest.js`. The focused admin suite passed 21/21, storefront passed 9/9, and catalog runner, lint and build passed. The isolated AUTH-present candidate also passed 21/21 admin checks and built without bundling the AUTH manifest test. Planned local subject `fix(CAT-005): discover only the AUTH route manifest`. Feature integration remains open.
+
+
+## 2026-12-23 — CAT-006 integration closeout
+
+| ID | Kind | Status | Branch | Completed | Evidence | Next gate |
+|---|---|---|---|---:|---|---|
+| CAT | feature | merge-ready | `feature/CAT-integration` | 6/6 | 290 unit, 115 integration, 40 consumer tests and live Chrome passed. See CAT-006 closeout in verification matrix. | Explicit local main merge authorization and post-merge verification. |
+
+Planned local completion subject `test(CAT-006): verify catalog integrity contracts`.

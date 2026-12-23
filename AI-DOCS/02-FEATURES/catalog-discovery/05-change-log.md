@@ -71,3 +71,12 @@ All nine admin catalog routes verify the admin session before mounting private v
 ## 2026-12-21 — CAT-005 AUTH manifest compatibility
 
 Limit admin login route discovery to the production AUTH manifest and verify the default login action with AUTH present and absent. CAT-004 storefront regression passed. Planned local subject `fix(CAT-005): discover only the AUTH route manifest`. See verification-matrix §25.
+
+
+## 2026-12-23 — CAT-006 integration closeout
+
+Recorded delegated CAT/CART/ORD acknowledgement of the existing two READ-CAT-001 reads.
+The combined tree passed 290 unit and 115 disposable-MySQL integration checks, 40 published
+consumer checks and live Chrome checks against the real API. Lint, build and the original
+documentation validator passed. Product filter and admin form interactions retain component
+and fixture evidence. Planned local task commit `test(CAT-006): verify catalog integrity contracts`.

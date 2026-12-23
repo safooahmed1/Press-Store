@@ -25,7 +25,7 @@ FND and UI preserve their existing branches and history. AUTH and every later pl
 | WS-CAT-FE | CAT | Shop/product and admin catalog capabilities | CAT-004–CAT-005 | `src/features/catalog/**`, client tests/fixtures | `server/**` | UI; frozen CAT contract | WS-CAT-BE; SET-FE | `work/CAT-frontend` | `feature/CAT-integration` | CAT-004 public baseline frozen under CAT-DEC-014; CAT-005 admin contract not yet frozen |
 
 
-| WS-CAT-INT | CAT | Freeze consumer reads and verify live catalog | CAT-006 | Catalog integration/contract/E2E evidence | Unfinished BE/FE implementation | CAT-BE and CAT-FE ready | None on CAT integration paths | `feature/CAT-integration` | `main` | planned |
+| WS-CAT-INT | CAT | Freeze consumer reads and verify live catalog | CAT-006 | Catalog integration/contract/E2E evidence | Unfinished BE/FE implementation | CAT-BE and CAT-FE ready | None on CAT integration paths | `feature/CAT-integration` | `main` | merge-ready; CAT-006 local gate passed |
 | WS-SET-BE | SET | Settings schema, API, and bounded projections | SET-001 | `server/src/features/settings/**`, backend settings tests | `src/**`, other feature source | FND, AUTH guard | CAT-BE; SET-FE after freeze | `work/SET-backend` | `feature/SET-integration` | planned |
 | WS-SET-FE | SET | Responsive admin settings capability | SET-002 | `src/features/settings/**`, client tests/fixtures | `server/**` | UI; frozen SET contract | CAT-FE; SET-BE | `work/SET-frontend` | `feature/SET-integration` | planned |
 | WS-SET-INT | SET | Verify live projections and privacy | SET-003 | Settings integration/contract evidence | Unfinished BE/FE implementation | SET-BE and SET-FE ready | None on SET integration paths | `feature/SET-integration` | `main` | planned |

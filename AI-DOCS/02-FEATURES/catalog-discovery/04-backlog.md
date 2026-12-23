@@ -15,7 +15,7 @@
 | 3 | CAT-003 | CAT/admin-api | WS-CAT-BE | Implement admin catalog CRUD, uploads, variants, flags, and safe deletion | REQ-CAT-004, REQ-CAT-016, REQ-CAT-017, REQ-CAT-018, REQ-CAT-019 | CAT-001, AUTH-AUTH-002, STO-FND-001 | CAT admin routes/services | admin/upload/conflict tests | `done` | `work/CAT-backend` | Checkpoint `a6603ca`; accepted by user under `origin/Back-end` CAT-DEC-007/008 | Backend record reports 161 unit and 95 integration checks plus lint/build/diff; task tracking accepted despite unresolved validator and formal dependency gates. No fresh backend test claimed. |
 | 4 | CAT-004 | CAT/storefront | WS-CAT-FE | Build Shop/Product Details with required filters, variants, gallery, and exclusions | REQ-CAT-007, REQ-CAT-008, REQ-CAT-009, REQ-CAT-010, REQ-CAT-011, REQ-CAT-012, REQ-CAT-013, REQ-CAT-014, REQ-SCOPE-006, REQ-SCOPE-008, REQ-SCOPE-009, REQ-SCOPE-016 | CAT-002, UI-002 | `src/features/catalog/shop/**`, `product/**` | component/responsive tests | `done` | `work/CAT-frontend` | `feat(CAT-004): build storefront catalog experience` | Fixture-backed component, accessibility and responsive checks; production HTTP adapter. Original evidence in verification-matrix §21 and regression rerun in §24. |
 | 5 | CAT-005 | CAT/admin-ui | WS-CAT-FE | Build responsive product/category/brand lists and forms | REQ-CAT-004, REQ-CAT-016, REQ-CAT-017, REQ-CAT-018 | CAT-003, UI-004 | `src/features/catalog/admin/**`; CAT route registration only in `src/features/catalog/manifest.js` under CAT-DEC-016 | UI/admin form tests | `done` | `work/CAT-frontend` | `feat(CAT-005): build admin catalog experience` | Original fixture-backed delivery in verification-matrix §23. Authorization correction and storefront regression passed in §24; correction subject `fix(CAT-005): guard admin catalog screens and handle expired sessions`. AUTH manifest compatibility correction planned as `fix(CAT-005): discover only the AUTH route manifest`; see verification-matrix §25. Live integration remains CAT-006. |
-| 6 | CAT-006 | CAT/integrity | WS-CAT-INT | Freeze availability contract and complete catalog cross-feature/security suite | REQ-CAT-020, REQ-FND-020, REQ-SCOPE-020 | CAT-002–CAT-005 | CAT tests/contracts | full catalog integration/build | `not-started` | `feature/CAT-integration` | — | — |
+| 6 | CAT-006 | CAT/integrity | WS-CAT-INT | Freeze availability contract and complete catalog cross-feature/security suite | REQ-CAT-020, REQ-FND-020, REQ-SCOPE-020 | CAT-002–CAT-005 | CAT tests/contracts | full catalog integration/build | `done` | `feature/CAT-integration` | `test(CAT-006): verify catalog integrity contracts` | Full combined suite, real API/browser and isolated consumer checks passed. See the 2026-12-23 verification matrix. |
 
 ## DEC-008 Effective Delivery Overlay
 
@@ -30,16 +30,13 @@ The ordered-task rows above and this lane summary are the canonical DEC-008 assi
 
 | Task ID | Blocker | Owner/Decision Needed | Next Action |
 |---|---|---|---|
-| CAT-006 | Existing CAT backend branch has a different development base; full history, live API and consumer integration remain open. | CAT integration owner | Reconcile the histories and run the live integration gate after the lanes are ready. |
+| None. | Local integration gate passed. | None. | Main merge requires explicit authorization and post-merge checks. |
 
 ## Completion Summary
 
-- **Completed across owner branches:** CAT-001–003 on BE and CAT-004/005 on FE. Integration verification is in progress.
-- **Feature status:** `in-progress`.
-
-- **Completed:** 4/6: CAT-002/003 by user acceptance on `origin/Back-end`, CAT-004/005 locally against fixtures; CAT-001 remains blocked.
-- **Next ready task:** None in the requested CAT FE lane. CAT-006 is the separate live integration task and awaits its prerequisites and user authorization.
-- **Feature status:** `in-progress`; no feature acceptance or integration gate is complete.
+- **Completed:** 6/6, with BE and FE lanes integrated and CAT-006 verified.
+- **Next ready task:** None in CAT integration.
+- **Feature status:** `merge-ready`.
 
 ### 2026-12-20 — CAT frontend baseline preparation
 

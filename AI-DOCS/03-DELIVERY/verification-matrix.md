@@ -1108,3 +1108,26 @@ All listed suites had zero skips, failures and cancellations in the passing runs
 | Backend integration | Node 24.24.0, `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` on `work/CAT-backend` | 95/95 passed on the four-migration baseline with MySQL 8.4.13. |
 | CAT integration snapshot | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/catalog/services/catalog-domain.integration.test.js server/src/features/catalog/routes/catalog-public.integration.test.js server/src/features/catalog/routes/catalog-admin.integration.test.js` with the six preserved files on the newer CAT baseline | 24/24 passed, with zero skips or cancellations. Verified the unchanged fifth migration initializes the revision, rejects zero and preserves a changed revision across reruns. |
 | Lint, build, documentation and whitespace | `npm run lint`, `npm run build`, original docs validator, `git diff --check` and staged equivalent on `work/CAT-backend` | Passed. Only backend tests and the associated delivery records changed. |
+
+## 2026-12-23 — CAT integration lane composition
+
+Merged local main `d0f456c`, backend `d5f3934` and frontend `8a7b6a6` on `feature/CAT-integration`. Resolved CAT server conflicts using main's curation revision, checkout reads and image transaction handling. All five CAT migrations including `cat_005` remain. Node 24 lint and build passed. Full suite `npm run test` passed 290/290, and `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` passed 115/115 on disposable MySQL 8.4.13. The initial integration run had two failures due to missing build assets; the recorded passing rerun followed the build. CAT-006 live consumer and browser acceptance remains in progress.
+
+## 2026-12-23 — CAT-006 cross-feature review started
+
+On merged integration commit `04deb9c`, published CART, ORD checkout, HOME and CAT admin regression suites were run in an isolated export of the merged source with disposable MySQL 8.4.13. All 40 tests passed with zero skips or failures. The owner documentation on the integration branch does not yet specify the complete implemented `readVariants` and `readVariantsForCheckout` consumer interfaces. Published `80ab5f6` documents the CART-001 snapshot read. The checkout locking read is used by the CART checkout service and has separate consistency behavior. Freezing the shared CAT contract and recording consumer acknowledgement remain open. Live browser-to-API acceptance remains open.
+
+
+## 2026-12-23 — CAT-006 closeout
+
+| Check | Procedure | Observed result |
+|---|---|---|
+| Full combined suite | `npm run test`; `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` on MySQL 8.4.13 | 290 unit and 115 integration checks passed with no skips or failures. |
+| Consumer and security | Published CART core, ORD order creation, HOME and CAT admin suites on an isolated export of the combined source with disposable MySQL | 40 tests passed with no skips or failures, including availability and price revalidation, session scope, image handling and curation coordination. |
+| Real browser | Headless Chrome against the built app and live API on loopback HTTPS with a synthetic disposable MySQL catalog | Product list and detail, exclusion of an unavailable color, 375/768/1440 px layouts, anonymous admin denial, admin login and access, and expired-session private data removal passed. |
+| Client behavior and accessibility | Catalog component and axe checks in the full unit suite | Filter, paging, product selection, cart-action states and admin form/access states passed against contract fixtures. |
+| Repository gates | `npm run lint`, `npm run build`, original documentation validator and diff whitespace review | Passed. |
+
+CAT-DEC-017 records the delegated CAT/CART/ORD owner acknowledgement. The initial lane-composition
+integration run encountered two missing-build-asset errors and passed after a build, as recorded
+above. Hosted proxy, backup and deployment acceptance remain separate.

@@ -100,3 +100,11 @@
 - **Status:** `approved` by the user on 2026-12-20.
 - **Decision:** In addition to `src/features/catalog/admin/**`, CAT-005 may edit `src/features/catalog/manifest.js` solely to register CAT-owned admin routes. This makes the authorized pages reachable through the existing feature route discovery seam.
 - **Boundary:** No edits to router composition, shared UI or admin shell internals, authentication, backend, or other feature source. Admin-wide navigation composition remains ADM-owned. The CAT-005 API contract and CAT-006 live integration gate are unchanged.
+
+## CAT-DEC-017 — READ-CAT-001 consumer acknowledgement
+
+- **Status:** Approved by delegated owner authority.
+- **Decision:** The user authorized acknowledgement on behalf of CAT, CART and ORD for the
+  existing snapshot read and checkout locking read documented in CAT contracts §4.
+  CART consumes the checkout read within its transaction and ORD uses the CART handoff.
+- **Evidence:** The 2026-12-23 CAT-006 cross-feature regression in the delivery verification matrix.

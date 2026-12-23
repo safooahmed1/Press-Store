@@ -224,6 +224,27 @@ Concurrency/transaction rule: product plus images/variants commits atomically; f
 
 READ-CAT-003 returns one bounded count from the canonical Product store, with its active/admin interpretation named in the response contract and no product rows.
 
+
+### READ-CAT-001 — approved consumer reads, 2026-12-23
+
+The user delegated CAT, CART and ORD owner acknowledgement for these existing server-only
+interfaces. Both accept 0–100 distinct canonical positive unsigned BIGINT string variant IDs
+and an active DB-FND-001 transaction handle. Invalid IDs, duplicates or excessive batches
+raise `CatalogError('VALIDATION_FAILED')`. An empty batch returns `[]` without SQL.
+Unknown IDs are omitted. Retained unavailable variants and variants of soft-deleted products
+are returned with `isAvailable: false`. Both return canonical string IDs, color, size, exact
+`finalPriceMinor` and boolean availability in variant ID order.
+
+`readVariants(variantIds, tx)` uses a parameterized join in the caller's transaction
+snapshot without CAT row locks. CART uses it for ordinary cart reads and mutations.
+
+`readVariantsForCheckout(variantIds, tx)` additionally requires a transaction-only handle
+and returns productName, priceMinor and discountPercent. It obtains parent IDs, then locks
+products and variants using current shared reads in deterministic ID order. CART's
+`readForCheckout` derives the order snapshot in the same transaction. ORD consumes that
+CART handoff. Missing or unavailable variants are rejected by CART. Neither read reserves
+stock, starts a nested transaction, or writes CAT data.
+
 ## 5. Events and Background Jobs
 
 None.

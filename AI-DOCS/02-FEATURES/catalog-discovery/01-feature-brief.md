@@ -6,9 +6,7 @@
 - **Kind:** `business`
 - **Parent Feature:** `None`
 - **Owner:** `WS-CAT-BE`, `WS-CAT-FE`, `WS-CAT-INT`
-- **Status:** `in-progress` (CAT-002/003 task tracking accepted on `origin/Back-end`; integration remains open)
-
-- **Status:** `in-progress`
+- **Status:** `merge-ready`
 
 ## 2. Summary
 
