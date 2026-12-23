@@ -14,7 +14,7 @@ The feature is not complete until every required criterion passes and has eviden
 - **Then:** a secure customer session is created, Account returns only name/phone, and logout invalidates it
 - **Negative/edge behavior:** duplicate/invalid/incorrect input returns safe field or generic errors and stores no address/city
 - **Evidence:** API integration plus UI interaction tests
-- [ ] Passed
+- [x] Passed
 
 ### AC-AUTH-002 — Admin is separate and singular
 
@@ -24,7 +24,7 @@ The feature is not complete until every required criterion passes and has eviden
 - **Then:** exactly one admin exists, no registration endpoint exists, and customer credentials cannot enter admin routes
 - **Negative/edge behavior:** second-admin bootstrap is refused/idempotent without exposing secrets
 - **Evidence:** bootstrap and admin route integration tests
-- [ ] Passed
+- [x] Passed
 
 ### AC-AUTH-003 — Sessions and isolation are secure
 
@@ -34,7 +34,7 @@ The feature is not complete until every required criterion passes and has eviden
 - **Then:** database-backed cookies have required attributes and every unauthorized attempt is rejected safely
 - **Negative/edge behavior:** brute-force/rate-limit and CSRF cases fail closed without user enumeration
 - **Evidence:** security integration suite and cookie inspection
-- [ ] Passed
+- [x] Passed
 
 ## 3. Cross-Feature Scenarios
 
@@ -60,3 +60,5 @@ Forms expose labels, field errors, focus placement, pending state, keyboard subm
 | Integration | `npm run test:integration -- auth` | yes | registration, login, isolation, bootstrap, cookies pass |
 | Security manual | Inspect cookie attributes and absence of admin registration/client credentials | yes | Policy satisfied |
 | Lint/build | `npm run lint && npm run build` | yes | Exit 0 |
+
+The 2026-12-23 AUTH-005 closeout in the delivery verification matrix records the local acceptance evidence for all three criteria and the isolated consumer regression.

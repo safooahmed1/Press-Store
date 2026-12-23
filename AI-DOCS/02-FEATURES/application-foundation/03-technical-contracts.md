@@ -22,7 +22,7 @@
 | HTTP-FND-001 | error/transport | Success/error envelope and request ID | all features | §10 |
 | DB-FND-001 | service | Pool, transaction, migration interfaces | server features | §4 |
 | STO-FND-001 | service | Validated local image put/delete/public URL | CAT, HOME | §8 |
-| JOB-FND-001 | service | Feature job registration and run evidence | ORD | §5 |
+| JOB-FND-001 | service | Feature job registration and run evidence | ORD, AUTH | §5 |
 | CFG-FND-001 | configuration | Validated server configuration | platform/features | §9 |
 | APP-FND-001 | client integration | Feature action registration and dispatch | CAT, CART, app composition | §6 |
 
@@ -111,7 +111,13 @@ FND-DEC-002 approves the following behavior for future FND-002 implementation; i
 
 | Contract ID | Event/Job | Producer | Consumers | Payload | Retry/Ordering/Deduplication |
 |---|---|---|---|---|---|
-| JOB-FND-001 | feature job runner | FND | ORD | job name, started/finished time, counts, error summary | one named job lock; feature logic must be rerunnable |
+| JOB-FND-001 | feature job runner | FND | ORD, AUTH | job name, started/finished time, counts, error summary | one named job lock; feature logic must be rerunnable |
+
+The AUTH integration branch composes the existing FND job registry, runner and
+one-shot CLI from main `6e5cbbf`. It discovers `job` from feature-local
+`jobs/manifest.js` files and passes a fixed UTC cutoff and a prepared-query
+handle on the named-lock-owning MySQL connection. Job execution remains outside
+HTTP startup. See the upstream FND-DEC-013 and SEC-03 history at `80ab5f6`.
 
 ## 6. Shared UI Contracts
 
@@ -244,10 +250,19 @@ Changes to envelopes, config names, database/storage/job interfaces, or manifest
 
 ### FND-001 runtime seam implementation — amended 2026-10-30
 
-> **ASSUMPTION A-008:** manifests are named `manifest.js` immediately inside each feature directory and expose a named `feature` export. This fills the previously unspecified file/export convention; no business feature currently consumes it. FND-003 remains the documented contract freeze point.
+> **ASSUMPTION A-008:** manifests are named `manifest.js` immediately inside each feature directory and expose a named `feature` export. This fills the previously unspecified file/export convention; AUTH now consumes the server seam under FND-DEC-009. FND-003 remains the documented contract freeze point.
 
 - Client discovery: `src/features/*/manifest.js`, using Vite glob discovery. The export is `{ id, routes: [{ path, load }] }`; `load` resolves a module whose default export is a React page. IDs are unique lowercase kebab-case. `App` owns `BrowserRouter`; FND-owned `src/routes/RouterApp.js` turns the validated manifests into lazy `Routes`/`Route` entries. Paths are absolute and support lowercase static segments plus named lowercase dynamic parameters (for example, `/products/:productid`). `/api`, wildcards, optional parameters, trailing slashes, duplicate literal paths, and duplicate dynamic signatures are rejected. Static and dynamic siblings are allowed and React Router ranks static paths first. Empty/unmatched routes render nothing until a feature owns that experience. Suspense and an app error boundary provide minimal loading/failure infrastructure. Feature navigation remains feature-owned; this contract does not require `Link`/`NavLink` conversion.
-- Server discovery: `server/src/features/*/manifest.js`. The export is `{ id, path, router }`; IDs are unique lowercase kebab-case, `path` is a unique single-segment lowercase kebab-case mount below `/api/v1`, and `router` is an Express router/middleware function. `/health` is reserved. Missing feature trees and directories without manifests are allowed; invalid/duplicate manifests and import failures prevent startup.
+- Server discovery: `server/src/features/*/manifest.js` with named `feature` export. FND-DEC-009 (approved 2026-11-02) permits one descriptor or an array. Each descriptor is `{ id, path, router }` or `{ id, path, createRouter(context) }`, never both router forms. IDs are unique lowercase kebab-case; paths are unique single-segment lowercase kebab-case mounts below `/api/v1`; `/health` is reserved. `loadFeatureManifests(root, context)` validates the entire descriptor registry before calling factories sequentially with a shared shallow-frozen context, then validates resolved router functions before composition. `startServer` injects its existing lifecycle-owned `database`, runtime `config` and validated production `appOrigin`; features must not create a second pool. Existing static manifests remain supported. Missing feature trees/directories without manifests are allowed; invalid/duplicate descriptors, imports or factory results prevent startup and listening, with the existing pool cleanup. Client routing and API envelopes are unchanged.
 - Config currently validates only `NODE_ENV` and `PORT` in `server/src/config/`. Development/test default to port 3000; production requires an explicit valid port. Environment files are not loaded. Database/session/origin/upload validation remains with the appropriate later tasks; this is not the complete CFG-FND-001 release gate.
 - Health currently reports runtime readiness, with an injectable fail-closed dependency check. No MySQL readiness exists before FND-002. A minimal request ID and sanitized runtime errors preserve the existing envelope; FND-003 still owns full HTTP/validation/transport infrastructure.
 - Production composition checks for `dist/index.html` before listening, serves built assets and HTML document routes, and reserves `/api` before fallback. Missing assets, hidden paths, unsupported methods, and non-HTML requests do not receive SPA HTML. FND-006 still owns release packaging and the Hostinger runbook.
+
+## 14. AUTH-003 bounded configuration/tooling amendment
+
+FND-DEC-010 approves server/src/config/admin-bootstrap-config.js and its colocated test. The
+reader validates required string inputs BOOTSTRAP_ADMIN_PHONE / BOOTSTRAP_ADMIN_PASSWORD without
+including values in errors; AUTH services retain normalization/password-policy ownership. Only
+the explicit AUTH bootstrap CLI consumes this reader. No environment file is loaded, no ordinary
+startup configuration is changed, and DB-FND-001 remains unchanged. ESLint's existing Node files
+add only scripts/bootstrap-admin*.js. See AUTH contracts §16 and AUTH-DEC-008 for provisioning policy.
