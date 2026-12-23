@@ -39,8 +39,8 @@ FND and UI are grandfathered existing feature branches. For AUTH and later featu
 
 | `work/CAT-frontend` | frontend | same frozen CAT integration commit | WS-CAT-FE | CAT-004–CAT-005 | `feature/CAT-integration` | client/a11y/responsive/build; explicit merge | planned |
 
-| `feature/SET-integration` | integration | updated `main` after AUTH/UI/FND | WS-SET-INT | SET-003 | `main` | BE+FE ready; live privacy/consumer gate | planned |
-| `work/SET-backend` | backend | frozen SET integration commit | WS-SET-BE | SET-001 | `feature/SET-integration` | backend settings suite; explicit merge | planned |
+| `feature/SET-integration` | integration | `main` at `1e1f9d3` | WS-SET-INT | SET-003 | `main` | BE+FE ready; live privacy/consumer gate | active; API-SET-001 approved for SET-002 under SET-DEC-006 |
+| `work/SET-backend` | backend | published checkpoint `0ac8db7` | WS-SET-BE | SET-001 | `feature/SET-integration` | backend suite and contract match | accepted; implementation matches main; owner evidence reconciled |
 | `work/SET-frontend` | frontend | same frozen SET integration commit | WS-SET-FE | SET-002 | `feature/SET-integration` | form/a11y/build; explicit merge | planned |
 | `feature/HOME-integration` | integration | updated `main` after CAT/AUTH/UI | WS-HOME-INT | HOME-004 | `main` | BE+FE ready; live HOME gate | planned |
 | `work/HOME-backend` | backend | frozen HOME integration commit | WS-HOME-BE | HOME-001 | `feature/HOME-integration` | backend HOME suite; explicit merge | planned |

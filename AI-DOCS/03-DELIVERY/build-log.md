@@ -575,3 +575,12 @@ Planned local completion subject `test(CAT-006): verify catalog integrity contra
 | CAT | feature | complete | `main` | 6/6 | Local merge passed 290 unit, 115 integration, 4 production-wiring and live Chrome checks. | Hosting and deployment gates remain separate. |
 
 Planned local merge subject `merge(CAT): integrate verified catalog`.
+
+## 2026-12-23 — SET integration preparation
+
+| ID | Kind | Status | Branch | Completed | Evidence | Next gate |
+|---|---|---|---|---:|---|---|
+| SET | feature | in-progress | `feature/SET-integration` | 1/3 | SET-001 accepted and reconciled; API-SET-001 approved under SET-DEC-006. Focused SET 15, full unit 296, serial integration 124 and production smoke 4 passed. | SET-002 FE requires a separate user instruction; SET-003 remains open. |
+
+Planned local preparation subject `test(SET-001): reconcile approved frontend handoff`.
+See the verification matrix for the initial parallel fixture failures and rerun.
