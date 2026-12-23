@@ -157,3 +157,8 @@ Composed the existing FND job runner and the limited ADM-owned protected landing
 ## 2026-12-23 — AUTH merged into local main
 
 Merged verified AUTH integration `f0b7d80` into main `6e5cbbf` after user authorization. Kept main's nested manifest mounts, storage context, and customer projections while integrating the AUTH client and regression evidence. The merged tree passed the full local gate. AUTH 5/5 is complete on local main. See the merge verification in the delivery matrix.
+
+
+## 2026-11-04 — CAT-003 guard consumer handoff
+
+CAT-DEC-006 approves transfer of the existing unmodified fixed-scope AUTH guard/test into work/CAT-backend, with SHA-256 equality observed against original AUTH files. CAT consumes existing cookie/session factories and Origin boundary. No original AUTH checkout edit, auth policy change, task acceptance change or full AUTH-005 merge/security completion claim.
