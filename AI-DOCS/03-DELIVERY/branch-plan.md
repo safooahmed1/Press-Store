@@ -18,7 +18,7 @@ FND and UI are grandfathered existing feature branches. For AUTH and later featu
 
 | Branch | Type | Parent/Created From | Owner Workstream | Task IDs | Merge Target | Merge Prerequisites | Status |
 |---|---|---|---|---|---|---|---|
-| `feature/FND-application-foundation` | feature | `main` | WS-FND-01 | FND-001–FND-006 | `main` | FND full suite/build/docs validator; explicit merge instruction | active; FND-001/FND-003/FND-004 done; FND-002 blocked (hosting unavailable); FND-005 blocked (FND-DEC-004); FND-006 local preparation blocked (FND-DEC-005) |
+| `feature/FND-application-foundation` | feature | `main` | WS-FND-01 | FND-001–FND-006 | `main` | FND full suite/build/docs validator; explicit merge instruction | User accepts 6/6 tasks for downstream development (FND-DEC-007/008); original validator BLOCKED / NOT RUN; not release-verified; no commit/push authorization. |
 | `feature/UI-design-system-app-shell` | feature | `aa61d3f` FND checkpoint under UI-DEC-002 | WS-UI-01 | UI-001–UI-004 | `main` | UI visual/a11y/responsive suite; FND present in main; explicit merge instruction | active; UI-003 responsive remediation verified; UI-004 correction awaits separate authorization; no push/merge authorized |
 | `feature/AUTH-identity-accounts` | feature | `main` after FND | WS-AUTH-01 | AUTH-001–AUTH-005 | `main` | AUTH security suite; explicit merge instruction | planned |
 | `feature/CAT-catalog-discovery` | feature | `main` after FND/AUTH/UI | WS-CAT-01 | CAT-001–CAT-006 | `main` | catalog suite/contracts; explicit merge instruction | planned |
@@ -31,11 +31,11 @@ FND and UI are grandfathered existing feature branches. For AUTH and later featu
 | `work/WS-ORD-03-admin-operations` | workstream | ORD integration after WS-ORD-01 | WS-ORD-03 | ORD-006–ORD-008 | `feature/ORD-checkout-payments-orders` | admin/expiry suite; A-001 resolved; explicit merge instruction | planned |
 | `feature/CUS-customer-directory` | feature | `main` after ORD/AUTH | WS-CUS-01 | CUS-001–CUS-003 | `main` | directory/privacy/query suite; explicit merge instruction | planned |
 | `feature/ADM-admin-dashboard` | feature | `main` after CAT/ORD/CUS/UI/AUTH | WS-ADM-01 | ADM-001–ADM-003 | `main` | admin E2E/build/docs validator; explicit merge instruction | planned |
-| `feature/FND-application-foundation` | legacy feature | `main` | WS-FND-01 | FND-001–FND-006 | `main` | FND full gate; explicit merge | active; history preserved |
+| `feature/FND-application-foundation` | legacy feature | `main` | WS-FND-01 | FND-001–FND-006 | `main` | FND full gate; explicit merge | User accepts 6/6 tasks for downstream development (FND-DEC-007/008); original validator BLOCKED / NOT RUN; not release-verified; no commit/push authorization. |
 | `feature/UI-design-system-app-shell` | legacy feature | existing FND lineage | WS-UI-01 | UI-001–UI-004 | `main` after FND | UI full gate; explicit merge | existing; history preserved/reconciled on its branch |
-| `feature/AUTH-integration` | integration | updated `main` after FND/UI prerequisites | WS-AUTH-INT | AUTH-005 | `main` | BE+FE ready; live security/integration pass | planned |
-| `work/AUTH-backend` | backend | frozen AUTH integration commit | WS-AUTH-BE | AUTH-001–AUTH-003 | `feature/AUTH-integration` | backend suite and contract match; explicit merge | planned |
-| `work/AUTH-frontend` | frontend | same frozen AUTH integration commit | WS-AUTH-FE | AUTH-004 | `feature/AUTH-integration` | component/a11y/build and fixture evidence; explicit merge | planned |
+| `feature/AUTH-integration` | integration | `715df78` updated `main` after FND/UI prerequisites | WS-AUTH-INT | AUTH-005 | `main` | BE+FE ready; live security/integration pass | Locally merged into main on 2026-12-23 after user authorization and verification |
+| `work/AUTH-backend` | backend | frozen AUTH integration commit | WS-AUTH-BE | AUTH-001–AUTH-003 | `feature/AUTH-integration` | backend suite and contract match; explicit merge | Created from frozen `4e92f8f`. AUTH-001–003 closeouts passed and BE is ready for integration. Existing checkpoints `9b86081`, `7f3849f`, and `7e3ca00` preserved. Locally integrated into `feature/AUTH-integration`; AUTH-005 remains open. |
+| `work/AUTH-frontend` | frontend | `4e92f8f` frozen AUTH integration commit | WS-AUTH-FE | AUTH-004 | `feature/AUTH-integration` | component/a11y/build and fixture evidence; explicit merge | AUTH-004 and the password-policy reconciliation from `3c7acc8` are integrated locally; live AUTH-005 gate remains open |
 | `feature/CAT-integration` | integration | `main` baseline `6e5cbbf`, bounded preparation under CAT-DEC-014 | WS-CAT-INT | CAT-006 | `main` | BE+FE ready; live CAT gate | CAT-004 public frontend baseline frozen; upstream and live integration gates open |
 | `work/CAT-backend` | backend | separate earlier backend baseline under `origin/Back-end` CAT-DEC-002 | WS-CAT-BE | CAT-001–CAT-003 | `feature/CAT-integration` | backend catalog suite; explicit merge | existing remote branch; not derived from the new integration branch; history reconciliation pending |
 | `work/CAT-frontend` | frontend | same frozen CAT integration commit | WS-CAT-FE | CAT-004–CAT-005 | `feature/CAT-integration` | client/a11y/responsive/build; explicit merge | planned |
@@ -111,3 +111,19 @@ Stop when a conflict touches another owner's canonical path or contract. BE neve
 ## 7. Historical Branch Exceptions
 
 The 2026-10-21 FND checkpoint authorization and all later FND/UI evidence remain historical and unchanged on their owning branches. DEC-008 introduces no retroactive branch rename, merge, push, completion, or release authorization.
+
+## 2026-11-02 — AUTH-003 current development disposition
+
+AUTH-DEC-007/008 approve only the AUTH-003 early start and admin bootstrap/API policy;
+FND-DEC-010 approves exact shared config/ESLint paths. Implementation and isolated verification
+are recorded in verification-matrix §26. AUTH-003 is blocked on original documentation validation
+and failed sandbox fixture cleanup. AUTH-001/002 remain blocked; AUTH is 0/5 and not ready for
+integration. Current branch work/AUTH-backend remains at checkpoint 7f3849f with uncommitted
+AUTH-003 changes. No commit, push, merge, deploy, FE change or next task is authorized. This current
+entry supersedes earlier current-state references saying AUTH-003 is not started; history is retained.
+
+### 2026-11-02 — Latest verification supersedes cleanup blocker
+
+Verification-matrix §27 records requested full rerun (unit 140/140, integration 71/71, lint/build/
+diff pass) and observed host cleanup. Earlier §26 cleanup blocker is resolved; original mandatory
+documentation validation remains BLOCKED / NOT RUN. AUTH-003 still blocked, no commit or next task.

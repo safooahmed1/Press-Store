@@ -9,8 +9,11 @@
 
 | Scope ID | Type | Status | Branch | Completed/Total | Last Evidence | Blockers |
 |---|---|---|---|---:|---|---|
-| FND | feature | in-progress | `feature/FND-application-foundation` | 3/6 | 2026-10-27: FND-006 local production preparation under FND-DEC-005; 3 config/4 fake-DB production, 15 unit-file/45 non-live-MySQL integration checks, lint/build/install pass; verification-matrix §18 | FND-002/FND-005/FND-006 blocked: validator missing, upstream/actual host/real-DB/session/recovery gates open; FND-005 cleanup resolved by user |
+| FND | feature | in-progress | `feature/FND-application-foundation` | 6/6 | 2026-11-02: user accepts all FND tasks for downstream development, FND-DEC-007/008 | Not release-verified; original docs validator BLOCKED / NOT RUN; host/session/backup evidence unverified |
 | UI | feature | in-progress | `feature/UI-design-system-app-shell` | 4/4 | 2026-10-28: UI-004 admin layout; UI/foundation/lint/build/audit/docs gates pass | FND must be present in main and shared visual acceptance matrix closed before merge |
+| AUTH | feature | in-progress | `feature/AUTH-integration` | 4/5 | AUTH-001–004 present on the local integration branch | AUTH-005 and full security/browser acceptance remain open |
+| CAT | feature | planned | `feature/CAT-catalog-discovery` | 0/6 | Planning only; no implementation evidence | Dependencies not implemented |
+
 | AUTH | feature | planned | `feature/AUTH-identity-accounts` | 0/5 | Planning only; no implementation evidence | A-005 before AUTH-001 |
 | CAT | feature | in-progress | `feature/CAT-integration` | 2/6 accepted | CAT-002/003 task tracking accepted on `origin/Back-end`; CAT-004 public FE baseline frozen under CAT-DEC-014 | CAT-001 blocked; backend history reconciliation and full integration remain open |
 | SET | feature | planned | `feature/SET-store-settings` | 0/3 | Planning only; no implementation evidence | A-004 optional social scope |
@@ -21,6 +24,12 @@
 | ADM | feature | planned | `feature/ADM-admin-dashboard` | 0/3 | Planning only; no implementation evidence | Owner projection contracts not implemented |
 
 ## 2. Activity
+
+### 2026-10-31 — AUTH-004 frontend authentication screens
+
+- On frozen AUTH contract commit `4e92f8f`, created `work/AUTH-frontend` and implemented only `src/features/auth/**` plus AUTH-owned tests and documentation. The production adapter remains aimed at `/api/v1`; fixtures are test-only.
+- Node 24 checks: `npm run test -- auth` passed; focused AUTH API and component/axe checks passed; `npm run lint` and `npm run build` passed. Browser DOM QA found no horizontal overflow at 375, 768, or 1440px; mobile rendering provides the constrained zoom-equivalent layout check.
+- `WS-AUTH-FE` is ready for integration. No server implementation, push, PR, merge, deployment, or AUTH-005 live security claim occurred.
 
 ### 2026-12-20 — CAT public contract preparation
 
@@ -57,7 +66,7 @@
 - `npm run test -- ui` passed 23/23 with the existing child-process helper rerun using authorized elevated execution; `npm run lint` and `npm run build` passed. Chrome headless visual QA captured mobile/tablet/desktop evidence under the UI feature evidence directory.
 - UI-001 is done; UI remains in progress at 1/4. No push, merge, deployment, or next-task implementation occurred.
 | UI | feature | planned | `feature/UI-design-system-app-shell` | 0/4 | Planning only; no implementation evidence | A-003/A-004 affect content; A-007 reference screenshot unavailable |
-| AUTH | feature | planned | `feature/AUTH-integration` | 0/5 | DEC-008 splits BE/FE/INT; no implementation evidence | FND-002 and A-005 before AUTH-BE |
+| AUTH | feature | in-progress | `feature/AUTH-integration` | 4/5 | AUTH-001–004 present after local lane integration | AUTH-005 and full security/browser acceptance remain open |
 | CAT | feature | planned | `feature/CAT-integration` | 0/6 | DEC-008 splits BE/FE/INT; no implementation evidence | Dependencies not implemented |
 | SET | feature | planned | `feature/SET-integration` | 0/3 | DEC-008 splits BE/FE/INT; no implementation evidence | A-004 optional social scope |
 | HOME | feature | planned | `feature/HOME-integration` | 0/4 | DEC-008 splits BE/FE/INT; no implementation evidence | Dependencies not implemented |
@@ -299,3 +308,169 @@
   production wiring 4/4, lint/build/audit, whitespace, and the prescribed documentation validator all
   pass; see verification-matrix §19. FND remains 3/6 with FND-002/FND-005/FND-006 blocked. No push, merge,
   PR, deployment, or UI navigation migration is implied.
+
+### 2026-11-02 — FND-002 acceptance and FND-005 closeout verification
+
+- User explicitly accepted FND-002 as complete; recorded the bounded exception in FND-DEC-007.
+- Switched from clean main to the assigned existing FND branch; stash retained, no merge/rebase.
+- Reviewed existing observability and helper implementation; no source defect requiring an edit identified.
+- Focused 17/17, foundation unit 92/92, non-live integration 48/48, lint/build passed after required sandbox reruns.
+- Original docs validator invocation exits 2 (file absent). FND-005/FND-006 remain blocked; no completion commit.
+- No live MySQL, AUTH implementation, remote write or deployment; see verification-matrix §20 for boundaries.
+
+### 2026-11-02 — User accepts foundation and authorizes AUTH-001
+
+FND-DEC-008 records user acceptance of the remaining FND tasks. FND task accounting is 6/6;
+release checks are not promoted to passes. AUTH-001 is authorized next. User confirms Egypt-only
+phone input normalized to +20; this matches AUTH-DEC-002 already on origin/feature/AUTH-integration.
+Commit/push restrictions remain in force. No application code or acceptance requirements changed.
+
+### 2026-11-02 — AUTH-001 local implementation
+
+- Branch work/AUTH-backend created from frozen origin/feature/AUTH-integration 4e92f8f.
+- Foundation acceptance notes preserved on the original branch in a separate stash and carried
+  into current canonical documentation without overwriting newer main/UI/routing history.
+- AUTH-DEC-003 approved; A-005 reconfirmed. Only AUTH-001 server/platform paths and owned docs edited.
+- Added schema/identity/password/session/cookie primitives and tests. No HTTP endpoints or UI changes.
+- No completion/commit/push. Exact observations, skips and limitations: verification-matrix §22.
+
+### 2026-11-02 — AUTH-001 actual MySQL closeout check
+
+- User requested remaining work; ran authorized isolated MySQL tests, not an application database.
+- Strengthened persisted-session test to recreate the pool and service. Final combined suite passes
+  13/13 with no skips on MySQL 8.4.11; cleanup verified and lint passed.
+- Original docs validator still missing (invocation exit 2); task is blocked, completed 0/5 unchanged.
+- No completion commit, push, existing database migration or AUTH-002 implementation.
+
+### 2026-11-02 — Authorized AUTH-001 preservation and push
+
+- User explicitly authorizes one checkpoint commit of the current reviewed work and a non-force
+  push to origin/work/AUTH-backend. Prior session-specific no-commit/no-push notes remain historical.
+- Planned subject: `chore(AUTH-001): checkpoint verified identity and session foundation`.
+- Includes AUTH-001 code/tests/docs and the current user's FND acceptance notes carried as dependencies.
+- Existing 13/13 actual-MySQL/focused checks, lint/build and prior regression evidence retained;
+  no application or live-DB checks rerun for Git-only preservation.
+- Original docs validation remains BLOCKED / NOT RUN; AUTH-001 stays blocked, 0/5 complete.
+- No completion commit, PR, merge, deployment or AUTH-002 work is authorized by this preservation step.
+
+
+### 2026-11-02 — AUTH-002 preflight and shared composition approval gate
+
+User approved the AUTH-002 development exception (AUTH-DEC-004). Read-only runtime inspection
+found the single-mount/no-context server manifest contract cannot compose both documented AUTH API
+namespaces with the existing lifecycle-owned database. AUTH-DEC-005 contains a bounded proposed
+FND owner/AUTH consumer amendment. AUTH-002 is blocked pending explicit shared-owner approval;
+AUTH-001 remains blocked on the missing original validator. No code/test/database/commit/push action.
+
+### 2026-11-02 — AUTH-002 customer authentication API implementation
+
+- User approved coordinated FND/AUTH amendment. Loader supports descriptor arrays/context factories;
+  startup injects its existing pool/runtime config/production origin and retains lifecycle cleanup.
+- AUTH-002 mounts frozen registration/login/logout/account URLs with transactional registration,
+  scoped sessions, safe DTOs, same-origin boundary, validation, no-store and storage failure handling.
+- Full unit 136/136, final isolated actual-MySQL/HTTP suite 5/5, foundation regression 50 reported
+  non-live checks, lint/build pass. No database/application credentials or existing DB was used.
+- Original validator remains BLOCKED / NOT RUN; AUTH-002 blocked, completion 0/5 unchanged.
+- No admin/FE/rate-limit implementation, new dependency, commit, push, merge, deployment or later task.
+
+### 2026-11-02 — User-requested full verification
+
+- Full unit suite: 136 passed; full integration with disposable MySQL: 66 passed, 0 failed/skipped.
+- Lint/build/whitespace passed; no remaining MySQL fixture process/root after teardown.
+- No source/test/dependency change. Exact commands and outputs: verification-matrix §25.
+- Original docs validator remains BLOCKED / NOT RUN. No task completion, commit or push.
+
+### 2026-11-02 — Authorized AUTH-002 preservation commit and push
+
+- User explicitly requested committing/pushing the verified AUTH-002 work and approved FND runtime amendment.
+- Planned checkpoint subject: `chore(AUTH-002): checkpoint verified customer authentication APIs`.
+- Existing full unit 136/136, full actual-MySQL integration 66/66 and lint/build/cleanup evidence
+  remain in verification-matrix §25; no application test is rerun for Git-only preservation.
+- Original documentation validation stays BLOCKED / NOT RUN; AUTH-002 is not marked done.
+- Only checkpoint preservation/non-force branch push authorized; no PR, merge, deployment or next task.
+
+### 2026-11-02 — AUTH-003 implementation and independent-review handoff
+
+- User explicitly approved AUTH-DEC-007/008, bounded FND-DEC-010 config/ESLint changes, and testing
+  only with new isolated MySQL fixtures. Implemented bootstrap and separate admin APIs on
+  work/AUTH-backend against checkpoints 9b86081 / 7f3849f; no frontend/dependency/migration changes.
+- Focused 9/9, full unit 140/140 and all integration 71/71 (no skips), lint/build/diff pass. See §26.
+- Original validator invocation exit 2, BLOCKED / NOT RUN. Four failed-sandbox initializer processes
+  and roots still require privileged cleanup; successful unrestricted fixtures cleaned up.
+- AUTH-003 blocked; AUTH feature 0/5; AUTH-001/002 not promoted. No commit, push, merge, deploy or
+  next-task implementation. Existing application DB/env file and unrelated system MySQL untouched.
+
+### 2026-11-02 — Requested test rerun and host cleanup resolution
+
+Full unit 140/140 and full actual-MySQL integration 71/71 pass without failures/skips; lint/build/
+diff pass. Before rerun the four prior initializer PIDs were observed absent; removed only their
+exact inactive temporary directories. Final host inventory: no disposable processes/roots, unrelated
+system MySQL PID 1719 untouched. This resolves the prior cleanup blocker without rewriting failure
+history. Original validator still exits 2, BLOCKED / NOT RUN; AUTH-003 remains blocked, AUTH 0/5.
+No implementation change, independent review, commit, push, merge, deploy or next task. Exact
+commands, logs and evidence: verification-matrix §27.
+
+### 2026-11-02 — AUTH-003 independent review and authorized checkpoint push
+
+Separate reviewer agent returned PASS WITH WARNINGS after read-only static review. No confirmed
+AUTH-003 defects; rate limiting remains an approved AUTH-005 production/security prerequisite.
+The user then explicitly requested commit/push of this task. Planned preservation subject:
+`chore(AUTH-003): checkpoint reviewed admin authentication`. Existing §27 test/cleanup evidence retained, not rerun for Git-only work.
+Original documentation validation remains BLOCKED / NOT RUN; AUTH-003 blocked and AUTH 0/5.
+Only one checkpoint/non-force push authorized, no completion/PR/merge/deployment/next task.
+Hash and push verification reported in chat, without a circular hash-recording commit.
+
+## 2026-12-21 — AUTH-001 closeout on work/AUTH-backend
+
+Original documentation validator, 13/13 focused identity and database-backed session checks, 140/140 unit checks, 71/71 disposable-MySQL integration checks, lint and build passed. AUTH-BE is 1/3 complete on this branch. Planned local subject `docs(AUTH-001): record verified identity foundation closeout`. The earlier unavailable-validator evidence is preserved. AUTH-002/003 and AUTH-005 require separate closeout. No merge was performed.
+
+## 2026-12-21 — AUTH-002 closeout on work/AUTH-backend
+
+Original documentation validator, 24/24 focused manifest/input/repository checks, 5/5 focused HTTP/core checks, 140/140 full unit checks, 71/71 full disposable-MySQL integration checks, lint and build passed. AUTH-BE is 2/3 complete on this branch. Planned local subject `docs(AUTH-002): record verified customer API closeout`. AUTH-003 and AUTH-005 remain separate gates. No code change or merge.
+
+## 2026-12-21 — AUTH-003 closeout on work/AUTH-backend
+
+Original documentation validator, 9/9 focused bootstrap/admin API checks, 140/140 unit checks, 71/71 isolated MySQL integration checks, lint and build passed. AUTH-BE is 3/3 and ready for integration. Planned local subject `docs(AUTH-003): record verified admin API closeout`. No AUTH-005 execution, merge, or release claim.
+
+### 2026-12-21 — AUTH-004 integration review
+
+Corrected the frontend test assertion for multiple field alerts and test-only query cleanup. Node 24 focused tests 7/7, AUTH test command 25/25, lint, build, documentation validation and whitespace checks passed. No live AUTH acceptance is claimed.
+
+## 2026-12-21 — AUTH backend integrated locally
+
+Combined AUTH-BE `f2e1a97` with the existing AUTH-004 frontend on `feature/AUTH-integration` at `8c6741d`. The merge result passed 7/7 focused frontend checks, 147/147 unit tests, 71/71 isolated MySQL integration tests, lint, build, and the original documentation validator. Six documentation conflicts were resolved without changing implementation code. Planned local merge subject `merge(AUTH): integrate verified backend lane`. AUTH-005 and the merge to main remain separate.
+
+### 2026-12-21 — AUTH-004 password policy reconciliation
+
+On `work/AUTH-frontend`, the focused AUTH suite passed 12/12. The prescribed AUTH test command, lint, build, original documentation validator and Chrome fixture checks passed. Planned local subject `fix(AUTH-004): align forms and fixtures with password policy`. The backend and integration branches were not changed.
+
+## 2026-12-21 — AUTH-004 correction integrated locally
+
+The combined AUTH integration tree passed 12/12 focused FE tests, 152/152 unit tests, 71/71 disposable-MySQL integration tests, lint, build and docs validation. The merged client and backend password validators agreed for 529 synthetic inputs. Planned merge subject `merge(AUTH): integrate frontend password policy correction`. Main remains unchanged and no AUTH-005 work was started.
+
+## 2026-12-21 — AUTH-005 preparation review
+
+Recorded the user's delegation and completed the AUTH-004 frontend owner acknowledgement. Pinned main `6e5cbbf` as the security runtime and `80ab5f6` as the published policy, test and historical evidence reference. Read-only Git blob comparison matched 21/21 AUTH runtime files and identified the 12 existing integration tests and seven additional security tests to preserve. The original documentation validator and whitespace checks passed for the documentation update. AUTH-005 remains not started. Main and all runtime and test files are unchanged. Planned documentation subject `docs(AUTH): record frontend handoff and security baseline`.
+
+
+## 2026-12-21 — AUTH-005 local security composition
+
+On the local AUTH integration worktree, composed the approved AUTH admission, guards and cleanup implementation from the pinned main source. The original twelve AUTH tests remain in the branch. Six published checks and their shared model were carried forward. The published runner integration was verified separately. Full units passed 228/228 and full local integration passed 84/84 with disposable MySQL. Chrome verified both authentication flows and production cookie attributes on local HTTPS. The absent protected `/admin` destination and absent FND runner on the AUTH integration branch prevent completion of the live feature gate. See the verification matrix for open evidence and the planned completion commit subject in the backlog.
+
+
+## 2026-12-23 — AUTH-005 integration closeout
+
+| ID | Kind | Status | Branch | Completed | Evidence | Next gate |
+|---|---|---|---|---:|---|---|
+| AUTH | feature | merge-ready | `feature/AUTH-integration` | 5/5 | 242 unit, 91 integration, 4 production wiring and 63 isolated consumer checks passed. Chrome and live cleanup passed with disposable MySQL. | Explicit authorization for the main merge and post-merge verification. |
+
+The FND runner matches the pinned main runtime. The protected ADM landing is bounded by ADM-DEC-005. Test coverage and the scope of isolated consumer and deployment evidence are recorded in the verification matrix. Planned completion subject `test(AUTH-005): enforce authentication security`.
+
+
+## 2026-12-23 — AUTH local main merge
+
+| ID | Kind | Status | Branch | Completed | Evidence | Scope |
+|---|---|---|---|---:|---|---|
+| AUTH | feature | complete | `main` | 5/5 | 242 unit, 91 integration, 4 production wiring and 63 published consumer checks passed. Chrome and MySQL cleanup also passed. | Local merge of `f0b7d80` into `6e5cbbf`. See the merge verification matrix entry. |
+
+Planned merge subject `merge(AUTH): integrate verified authentication`.

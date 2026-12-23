@@ -481,8 +481,449 @@ subject `chore(FND-006): add Hostinger production shape` is a reference only; no
 This corrective FND-001 amendment preserves the feature's 3/6 completion count. It does not resolve the
 existing FND-002, FND-005, or FND-006 blockers and does not authorize a merge or release.
 
+## Observed AUTH-004 Frontend Evidence — 2026-10-31
+
+| Check | Exact command/procedure | Observed result |
+|---|---|---|
+| Phone/API unit tests | Node 24 `node --test src/features/auth/api/auth-api.test.js` | Egyptian local and `+20` normalization plus safe canonical field-error mapping passed. |
+| Component/a11y | Node 24 `node --test src/features/auth/auth-004.component.test.js` | Customer registration validation/focus, safe credential failure, unauthorized Account recovery, and axe check passed against AUTH contract fixtures. |
+| Focused suite | Node 24 `npm run test -- auth` | Passed with the AUTH tests and existing selected test set. |
+| Lint/build | Node 24 `npm run lint`; `npm run build` | Passed; Vite emitted lazy `AuthPages` route chunk. |
+| Responsive/manual | In-app browser DOM inspection of `/register`, `/admin/login`, and `/login` at 375, 768, and 1440px | No horizontal overflow; mobile form is before the editorial identity section. The 375px constrained layout is the available local zoom-equivalent check. |
+| Completion status | Re-read AUTH-004 acceptance and FE completion gate | Done as fixture-only FE work; `WS-AUTH-FE` is `ready-for-integration`, not feature completion. |
+
 Second pass: re-read FND-006/AC-FND-004 and reviewed tracked changes plus new configuration,
 upload-serving code, tests and runbook for ownership, secret exposure, path handling and cleanup.
 `node --version` reported v24.18.1; `git diff --check` passed. Lockfile, DB/AUTH/client source
 unchanged; index empty. The final unchanged validator invocation still exited 2. No new dependency,
 live MySQL, real hosting/session smoke, full-feature acceptance or completion claim.
+
+## 2026-12-21 — AUTH-004 integration review
+
+Node v24.24.0: node --test src/features/auth/api/auth-api.test.js src/features/auth/auth-004.component.test.js src/features/auth/manifest.test.js passed 7/7 after correcting the multiple-alert query and test cache timers. npm run test -- auth passed 25/25. npm run lint, npm run build, git diff --check, and the prescribed documentation validator passed. This is fixture-only FE evidence. AUTH-005 and live security verification remain open.
+
+## 20. FND-005 Closeout Attempt and FND-002 Acceptance — 2026-11-02
+
+Branch: `feature/FND-application-foundation`, baseline `aa61d3f`. Node v24.18.1.
+FND-DEC-007 records explicit user acceptance of FND-002; this is not a newly observed hosting pass.
+The branch is behind main; no merge/rebase or removal of main's later UI/routing changes occurred.
+Existing stash was inspected read-only and remains untouched.
+
+| Check | Exact command/procedure | Observed result |
+|---|---|---|
+| Focused logger/helpers/HTTP | `node --test --test-isolation=none server/src/platform/observability/foundation-observability.test.js tests/helpers/foundation-quality.test.js server/src/platform/observability/foundation-observability.integration.test.js` | Initial sandbox: 9 pass, 8 HTTP failures due to listen EPERM. Authorized unrestricted rerun: 17 passed, 0 failed, 3 suites. |
+| Foundation unit | `npm run test -- foundation` | Initial sandbox: 15 files pass, selection test fails. Detailed `node --test --test-isolation=none tests/helpers/foundation-test-selection.test.js` identified spawnSync npm EPERM. Authorized unrestricted rerun: 92 tests passed, 0 failed, 16 suites. Cleanup selection uses fake processes only. |
+| Non-live integration | `FND_DISPOSABLE_MYSQL_TESTS=0 npm run test:integration -- foundation` outside sandbox | 48 passed, 0 failed, 7 suites. Disposable MySQL and query-plan suites explicitly skipped; no live database operation. Includes four production fake-DB cases and synthetic secret-bundle fixture. |
+| Lint | `npm run lint` | Exit 0. |
+| Build | `npm run build` | Exit 0; Vite 8.3.5, 68 modules, JS 248.14 kB / gzip 77.08 kB. |
+| Typecheck | Inspect package scripts | No typecheck script in approved JavaScript base; not run. |
+| Original documentation validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Invocation exit 2: script absent; validation BLOCKED / NOT RUN. No alternate validator invented. |
+
+Second pass: reviewed the complete seven-document diff, task acceptance criteria and remaining
+runbook gates. `git diff --check` passes. Only FND documentation changed; application source,
+dependencies, acceptance checkboxes and the existing stash are unchanged. No staging or commit.
+
+No FND-005 completion commit. AC-FND-002 remains unchecked pending the mandatory closeout.
+FND-006 production wiring is locally tested; actual host/database/session persistence,
+backup/restore and remaining runbook checks are not executed evidence. AC-FND-004 remains unchecked.
+
+## 21. User Acceptance Boundary — 2026-11-02
+
+FND-DEC-008 records the user's acceptance of remaining FND task accounting for AUTH development.
+No new verification ran for this decision. Original documentation validation remains BLOCKED / NOT RUN;
+no acceptance checkbox, live hosting/session check, backup/restore check or release gate is marked passed.
+Commit and push still require explicit user approval. Historical evidence above remains unchanged.
+
+## 22. AUTH-001 Local Implementation Evidence — 2026-11-02
+
+Baseline: frozen `origin/feature/AUTH-integration` at `4e92f8f`; working branch `work/AUTH-backend`.
+User accepts all FND tasks for downstream development under FND-DEC-007/008, reconfirms A-005 and
+approves AUTH-DEC-003. FND acceptance notes were preserved in a separate named stash and copied into
+the dependency documentation without rewriting this baseline's newer history. Both stashes remain.
+
+| Check | Exact command/procedure | Observed result |
+|---|---|---|
+| Focused primitives/source migration discovery | `node --test --test-isolation=none server/src/features/auth/repositories/auth-identities.test.js server/src/features/auth/services/auth-core.test.js server/src/features/auth/services/auth-core.integration.test.js server/src/platform/auth/auth-sessions.test.js` | 12 passed, 0 failed, 6 suites. Covers phone/password boundaries, scrypt salts/verification/cost parsing, scoped hashed-token lifecycle, fixed expiry, logout, cookie attributes/duplicates, persistence failure/rotation rollback with a fake repository, safe summaries and source migration discovery. Real-MySQL suite explicitly skipped. |
+| Prescribed auth unit | `npm run test -- auth` | Final exit 0: 25 file checks passed, 0 failed. Test-name filter selects AUTH cases; other loaded files are not evidence of all their cases running. Initial attempt failed to import react-router-dom/jsdom because local dependencies belonged to the older FND checkout. |
+| Existing dependency restoration | `npm ci` | Exit 0; 316 packages installed from the existing lockfile, 317 audited; six moderate vulnerabilities reported in that locked graph. No audit fix, version or manifest/lockfile change. This is dependency restoration, not a new dependency decision. |
+| Non-live auth integration selection | `FND_DISPOSABLE_MYSQL_TESTS=0 npm run test:integration -- auth` | Exit 0, 8 file checks; actual DB constraint/persistence scenario explicitly skipped. Direct focused row above reports the migration-source case separately. |
+| Foundation regression | `FND_DISPOSABLE_MYSQL_TESTS=0 npm run test:integration -- foundation` outside sandbox | Exit 0: 49 passed, 0 failed, 7 suites/file groups, including the filtered AUTH file load. Foundation real-MySQL/query-plan suites explicitly skipped; no new live-DB result claimed. |
+| Lint/build | `npm run lint`; `npm run build` | Both exit 0. Vite 8.3.5, 78 modules; JS 286.04 kB / gzip 90.00 kB. |
+| Typecheck | Inspect approved package scripts | No typecheck script; not run. |
+| Live migration/constraint/persistence | Opt-in AUTH MySQL scenario, not executed | NOT RUN; requires explicit authorization and disposable MySQL. Unit/fake transaction checks do not establish actual SQL compatibility, FK/CHECK enforcement or restart persistence. |
+| Original documentation validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Invocation exit 2: original script absent; validation BLOCKED / NOT RUN. No replacement path or tool installed; requirements unchanged. |
+
+Reviewed the complete source and documentation changes for ownership, secrets, fixed work factors,
+cookie scope, parameterized SQL, atomic rotation and accidental route/bootstrap installation.
+AUTH-004 owner acknowledgement and fixture reconciliation for AUTH-DEC-003 are required before INT;
+no FE source was modified. AUTH-002/003 endpoints and AUTH-005 live guards/CSRF/rate limits remain
+future tasks. AUTH-001 is in-progress, not done; no completion commit or push is authorized.
+`git diff --check` passes; dependency manifests/lockfile and acceptance checkboxes are unchanged.
+
+## 23. AUTH-001 Actual Disposable MySQL Evidence — 2026-11-02
+
+Scope: remaining AUTH-001 verification authorized by the user's request after the missing actual
+MySQL tests were reported. Branch remains work/AUTH-backend with all prior work preserved.
+No existing/application database or environment file was used. Only a private synthetic fixture
+was initialized through the existing helper; no platform/helper code was modified.
+
+| Check | Exact command/procedure | Observed result |
+|---|---|---|
+| Runtime / database binary | `node --version`; `mysqld --version` | Node v24.18.1; MySQL 8.4.11-0ubuntu0.26.04.1, Ubuntu build. |
+| Initial actual DB verification | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/auth/services/auth-core.integration.test.js` outside sandbox | 2 passed, 0 failed, 0 skipped, 2 suites. Empty identity schema, populated upgrade/session migration, repeat migrations, constraints, scoped session lifecycle and failed-rotation rollback passed. |
+| Final focused suite | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/auth/repositories/auth-identities.test.js server/src/features/auth/services/auth-core.test.js server/src/features/auth/services/auth-core.integration.test.js server/src/platform/auth/auth-sessions.test.js` outside sandbox | 13 passed, 0 failed, 0 skipped, 6 suites. Real-DB case now closes/recreates the pool as well as the service before reading the persisted session; diagnostic confirms MySQL 8.4.11. |
+| Fixture cleanup | `ps -C mysqld -o pid,ppid,comm`; `ls -d /tmp/press-fnd002-mysql-*` before/after runs | No mysqld process before or after; after each completed run, no matching temporary root. Commands with no matches return nonzero; those results establish absence, not a test failure. Fixture teardown itself completed without error. |
+| Lint after test improvement | `npm run lint` | Exit 0. No application source or dependency change in this closeout attempt; previous build and local regression evidence remains in §22 and was not rerun. |
+| Original docs validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Invocation exit 2: original script still absent. Validation BLOCKED / NOT RUN; no fabricated tool/path or acceptance-requirement change. |
+
+The real-DB NOT RUN status in §22 is historical and superseded for the tested local MySQL scenarios.
+This is not actual Hostinger compatibility, production backup/restore or full HTTP AUTH acceptance.
+AUTH-001 remains blocked on the original mandatory documentation validator and has no completion
+commit; explicit no-commit/no-push restriction remains in force. AUTH-002 was not started.
+
+## 24. AUTH-002 Customer APIs and FND Composition Amendment — 2026-11-02
+
+Branch: work/AUTH-backend; baseline published AUTH-001 checkpoint 9b86081. User approved the
+AUTH-002 development exception AUTH-DEC-004 and coordinated FND owner/AUTH consumer amendment
+AUTH-DEC-005 / FND-DEC-009. Shared source changes are limited to the loader/startServer and their
+existing tests. No FND DB interface, dependency, FE source or unrelated feature source changed.
+
+| Check | Exact command/procedure | Observed result |
+|---|---|---|
+| Focused manifests/validation/repositories | `node --test --test-isolation=none server/src/app/foundation-manifests.test.js server/src/features/auth/services/auth-customer-input.test.js server/src/features/auth/repositories/auth-identities.test.js` | 24 passed, 0 failed, 4 suites. Static/array/factory/context compatibility, pre-factory rejection and input boundaries. Subsequent full unit run includes the lint-corrected validator. |
+| Initial actual customer HTTP/DB | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/auth/routes/auth-customer.integration.test.js` outside sandbox | 3 passed, 0 failed, 0 skipped, 2 suites on MySQL 8.4.11. Default manifest/startServer mounts and app restart; duplicate registration/race; atomic identity/session rollback; origin/media/validation and storage outage boundary. |
+| Final AUTH actual HTTP/DB regression | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/auth/routes/auth-customer.integration.test.js server/src/features/auth/services/auth-core.integration.test.js` outside sandbox | 5 passed, 0 failed, 0 skipped, 4 suites. Includes added real admin-token rejection/customer-logout isolation and existing core migrations/FK/session constraints. MySQL 8.4.11 diagnostic emitted; no application DB. |
+| Full unit suite | `npm run test` outside sandbox | 136 passed, 0 failed, 24 suites. Includes existing UI/foundation and AUTH units. Existing JSDOM canvas-not-implemented notices appeared during axe tests; assertions passed, no dependency added. |
+| Foundation non-live HTTP/platform regression | `FND_DISPOSABLE_MYSQL_TESTS=0 npm run test:integration -- foundation` outside sandbox | 50 reported passing checks, 0 failures. AUTH integration files loaded under the foundation name filter; actual AUTH scenarios are evidenced by the final focused row instead. Foundation live-MySQL/query-plan suites explicitly skipped here. |
+| Lint | `npm run lint` | Initial no-control-regex violation in name validation was corrected using bounded code-point checks; rerun exit 0. No rule disabled. |
+| Build | `npm run build` | Exit 0; Vite 8.3.5, 78 modules, JS 286.04 kB / gzip 90.00 kB. |
+| Typecheck | Inspect approved package scripts | Not available; JavaScript base retained. |
+| Cleanup | `ps -C mysqld -o pid,ppid,comm`; `ls -d /tmp/press-fnd002-mysql-*` after final focused live suite | No running mysqld process or matching private MySQL fixture root remained. Test teardown completed without failure. |
+| Original docs validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Required original script remains unavailable; validation BLOCKED / NOT RUN. No alternative installed or acceptance requirement changed. |
+
+Verification covers customer API behavior and explicit development exceptions only. AC-AUTH-001
+still requires client/UI integration evidence; AC-AUTH-002/003, admin APIs/bootstrap, full abuse
+rate limits, browser CSRF/origin and cross-feature security remain their later owner tasks/gates.
+No acceptance checkbox or task completion claim. AUTH-002 is blocked on original documentation
+validation, not the now-approved shared amendment. No completion commit or additional push.
+
+Second pass: re-read AUTH-002 and AC-AUTH-001/003, reviewed the full tracked diff and new manifest,
+router, service, validator and tests for scope, safe DTOs/errors, transaction rollback, cookie/origin
+handling and debug/secret artifacts. `git diff --check` passes; package/lockfile and client source
+are unchanged. Existing stashes remain untouched. No further task or remote write was performed.
+
+## 25. User-Requested Full Code Verification — 2026-11-02
+
+Scope: explicit user request to test the current AUTH/FND work on work/AUTH-backend. Existing
+uncommitted implementation/documentation was preserved; no source/test or dependency changes.
+All database scenarios used their own synthetic disposable MySQL fixtures, not an application DB.
+
+| Check | Exact command/procedure | Observed result |
+|---|---|---|
+| Full unit | `npm run test > /tmp/press-auth002-full-unit-20261102.log 2>&1` outside sandbox | Exit 0; 136 tests passed, 0 failed, 0 skipped, 24 suites. |
+| Full integration with actual disposable MySQL | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration > /tmp/press-auth002-full-integration-20261102.log 2>&1` outside sandbox | Exit 0; 66 tests passed, 0 failed, 0 skipped, 11 suites. AUTH customer HTTP/core scenarios, FND real DB migrations/transactions/lifecycle, HTTP/errors/observability/storage, fake-DB local production and real DB indexed query-plan sanity all ran. MySQL 8.4.11-0ubuntu0.26.04.1. |
+| Lint | `npm run lint` | Exit 0. |
+| Build | `npm run build` | Exit 0; Vite 8.3.5, 78 modules; JS 286.04 kB / gzip 90.00 kB. |
+| Cleanup | `ps -C mysqld -o pid,ppid,comm`; `ls -d /tmp/press-fnd002-mysql-*` | No mysqld process before/after; no matching private fixture root after completion. No unrelated process was signaled or existing DB modified. |
+| Whitespace | `git diff --check` | Exit 0. |
+| Original docs validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Invocation exit 2: original script absent. Validation remains BLOCKED / NOT RUN; no replacement/waiver. |
+| Typecheck | Inspect package scripts | No typecheck command in approved JavaScript base; not run. |
+
+This supersedes earlier skipped local-MySQL regression evidence only for scenarios actually present
+in this suite. It is not AUTH-003/004/005 acceptance, live browser/Hostinger/backup verification or
+permission to advance tasks. AUTH-001/AUTH-002 remain blocked on original docs validation, no
+acceptance checkboxes promoted, no completion commit/checkpoint/push or subsequent implementation.
+
+## 26. AUTH-003 Implementation and Verification — 2026-11-02
+
+Scope: only AUTH-003 BE on work/AUTH-backend, HEAD 7f3849fa333bf19c9b0381dad00a04662e7b5e0e.
+User-approved AUTH-DEC-007/008 and FND-DEC-010 permit early development and bounded config/ESLint
+amendments. AUTH-001/002 remain blocked; no acceptance requirement is waived. No completion,
+commit, push, merge, deploy, dependency, migration file, frontend implementation or later task.
+All executed DB operations targeted newly created disposable fixtures with synthetic inputs;
+no existing application database connection or server/.env read was performed.
+
+| Check | Exact command/procedure | Observed result |
+|---|---|---|
+| Focused AUTH-003 | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/config/admin-bootstrap-config.test.js server/src/features/auth/services/auth-admin-bootstrap.test.js server/src/features/auth/routes/auth-admin.integration.test.js > /tmp/press-auth003-focused-final-20261102.log 2>&1` outside sandbox | Exit 0; 9 tests, 4 suites, 0 failures/skips. |
+| Full unit | `npm run test > /tmp/press-auth003-full-unit-20261102.log 2>&1` outside sandbox | Exit 0; 140 tests, 26 suites, 0 failures/skips. |
+| Full integration | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration > /tmp/press-auth003-full-integration-20261102.log 2>&1` outside sandbox | Exit 0; 71 tests, 13 suites, 0 failures/skips, including actual MySQL, HTTP and CLI subprocesses. |
+| Lint | `npm run lint` | Exit 0, including authorized bootstrap CLI coverage. Log /tmp/press-auth003-lint-20261102.log. |
+| Build | `npm run build > /tmp/press-auth003-build-20261102.log 2>&1` | Exit 0; Vite 8.3.5, 78 modules, existing JS bundle 286.04 kB / gzip 90.00 kB. |
+| Whitespace | `git diff --check` and inspection of new files | Passed at implementation review; rechecked after documentation update. |
+| Original docs validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Exit 2, original script absent; BLOCKED / NOT RUN. No replacement installed or waiver. |
+| Typecheck | Existing package scripts inspected | No typecheck in approved JavaScript project; not run. |
+| Host cleanup | Host `ps` with exact task PIDs and /tmp fixture-root inventory | BLOCKED for initial sandbox attempt; details below. Successful unrestricted runs did not leave additional fixtures. |
+
+### Verified behavior and second pass
+
+Real CLI creates and repeats without exposing protected values; argument/config errors are rejected
+before DB construction, pools close on validation/storage failures, and close failure suppresses
+success output. Real DB checks confirm unchanged hashes/timestamps/sessions on matching rerun or
+mismatched phone/password, normalized-phone idempotency, concurrent same-identity reconciliation,
+and refusal of a competing identity without overwriting the winner.
+
+HTTP checks cover absent/wrong credentials, safe adminId-only DTO, separate customer/admin
+credentials/cookies, 401 absent/expired vs 403 valid customer-only current-session, admin precedence,
+wrong-scope/duplicate cookies, eight-hour absolute expiry, transactional rotation and rollback on
+session-insert failure, actual application restart persistence, idempotent logout, unrelated-session
+preservation, customer/admin logout isolation, production clear-cookie flags, origin/media/body
+validation, no public admin registration, no-store router responses, and safe storage failures with
+no premature cookie issuance/clearing. Existing unit cookie tests cover production issuance flags.
+Log assertions exclude credential values, raw tokens and DB failure detail. Static review confirms
+no password arguments, credential interpolation, automatic bootstrap, migration invocation,
+credential UPDATE path or new runtime pool. Re-read AUTH-003, AC-AUTH-002 and linked policies;
+reviewed complete source/test/tooling diff and new files for scope, debug artifacts and regressions.
+Rate limiting, reusable cross-feature guards and full browser/security acceptance remain AUTH-005.
+No AUTH acceptance checkbox is marked passed.
+
+### Initial failures and outstanding cleanup
+
+The initial sandbox command was:
+`FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/auth/routes/auth-admin.integration.test.js > /tmp/press-auth003-focused-integration-20261102.log 2>&1`.
+HTTP failed with listen EPERM. Four MySQL initializer attempts timed out (about 32 seconds each)
+and left confined initializer processes alive; successful unrestricted reruns are separate evidence.
+An unrestricted initial run also exposed an incorrect test expectation (422 for null JSON); corrected
+the test to expect FND's existing strict-parser 400, then focused/full runs passed. No FND transport
+behavior was changed. Parser failures occur before feature middleware; no-store assertions apply
+to responses within the AUTH routers, as in AUTH-002.
+
+Verified ownership before attempting cleanup:
+
+| Initializer PID | Parent test runner | Exact owned fixture root |
+|---:|---:|---|
+| 52655 | 52638 | /tmp/press-fnd002-mysql-NF6qMt |
+| 52757 | 52638 | /tmp/press-fnd002-mysql-wUt0ZN |
+| 53141 | 52638 | /tmp/press-fnd002-mysql-CISByl |
+| 53386 | 52638 | /tmp/press-fnd002-mysql-mW63M8 |
+
+All four command lines are mysqld --initialize-insecure for the matching root/data, not running
+application DB instances. Host signal attempt failed PermissionError (errno 13). The initializer
+security label is /usr/sbin/mysqld//&bwrap//&unpriv_bwrap (enforce). `sudo -n kill -TERM 52655 52757
+53141 53386` failed because interactive authentication is required. Interrupting the original tool
+session returned exit 130 but subsequent host inspection still found parent 52638 and four active
+initializers. No active fixture directory was removed. Unrelated system MySQL PID 1719 (mysql user,
+started before this work) was neither connected to nor signaled. No passwords were requested,
+provided as arguments or printed. No unrelated process was terminated.
+
+Host operator action remains: re-identify these exact task-owned PIDs/command lines to avoid PID
+reuse, stop only those initializers/test runner with appropriate privileges, then remove only these
+four roots after confirming their processes have stopped. Re-run the host process/root inventory.
+Do not terminate PID 1719 or delete another test's fixtures. Until observed cleanup succeeds,
+AUTH-003 remains blocked on cleanup as well as the original documentation validator.
+
+### Files and independent-review handoff
+
+New files:
+- scripts/bootstrap-admin.js
+- server/src/config/admin-bootstrap-config.js
+- server/src/config/admin-bootstrap-config.test.js
+- server/src/features/auth/services/bootstrap-admin.js
+- server/src/features/auth/services/admins.js
+- server/src/features/auth/services/auth-admin-bootstrap.test.js
+- server/src/features/auth/routes/admin-routes.js
+- server/src/features/auth/routes/auth-admin.integration.test.js
+
+Modified source/tests/tooling:
+- server/src/features/auth/manifest.js
+- server/src/features/auth/repositories/identities.js
+- server/src/features/auth/routes/customer-routes.js (export existing boundaries for reuse)
+- server/src/features/auth/routes/auth-customer.integration.test.js (remove obsolete absent-admin-login expectation)
+- server/src/features/auth/README.md
+- eslint.config.js
+
+Modified documentation: AUTH technical contracts/backlog/change log/decisions; FND technical
+contracts/change log/decisions; delivery backend-track, branch-plan, workstreams, integration-plan,
+build-log and this verification matrix. Historical evidence is retained; current amendments are
+explicit. No new assumption or FE change.
+
+Review the uncommitted diff against HEAD 7f3849f, including untracked files. Prioritize insert-only
+bootstrap/concurrency, CLI secret/error/lifecycle boundaries, customer/admin separation and
+rotation rollback. Reuse the exact focused/full commands above only under authorized fixture
+conditions. No independent review has been performed by another agent; this is the author's second
+pass and a handoff for review. AUTH-003 blocked, AUTH 0/5, no acceptance/completion/commit claim.
+
+## 27. Requested AUTH-003 Full Test Rerun and Cleanup Resolution — 2026-11-02
+
+Scope: user requested TEST for current uncommitted AUTH-003. No implementation, dependency,
+migration or frontend source changed. Existing changes and both stashes preserved. DB tests used
+only newly created disposable MySQL with synthetic input; no existing application DB or server/.env.
+
+| Check | Exact command/procedure | Observed result |
+|---|---|---|
+| Full unit | `npm run test > /tmp/press-auth003-rerun-unit-20261102.log 2>&1` outside sandbox | Exit 0; 140 passed, 26 suites, 0 failed/skipped. |
+| Full integration | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration > /tmp/press-auth003-rerun-integration-20261102.log 2>&1` outside sandbox | Exit 0; 71 passed, 13 suites, 0 failed/skipped. Includes actual MySQL, CLI, HTTP, bootstrap races, rollback, restart and scope isolation. |
+| Lint | `npm run lint > /tmp/press-auth003-rerun-lint-20261102.log 2>&1` | Exit 0. |
+| Build | `npm run build > /tmp/press-auth003-rerun-build-20261102.log 2>&1` | Exit 0; Vite 8.3.5, 78 modules. |
+| Diff | `git diff --check` | Exit 0; rechecked after recording this evidence. |
+| Original docs validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Exit 2; original script absent, BLOCKED / NOT RUN. No replacement/waiver. |
+| Typecheck | Existing approved JavaScript script surface | No typecheck script; not run. |
+| Cleanup | Host `ps -C mysqld -o pid,ppid,user,stat,comm` and Python Path('/tmp').glob('press-fnd002-mysql-*') before/after | Final inventory contains only unrelated system MySQL PID 1719 and zero disposable fixture roots. No unrelated process signaled or DB accessed. |
+
+Before rerun, host inventory showed the four §26 initializer processes had already stopped; this
+turn did not stop them and does not attribute how they exited. The four documented directories
+remained. Confirmed every old initializer PID absent under /proc, rejected symlinks, then removed
+only the exact inactive task-owned roots NF6qMt, wUt0ZN, CISByl and mW63M8. Inventory was empty
+before new tests and after successful rerun. No privileged signaling or sudo retry was needed.
+This observed result resolves §26's cleanup blocker; its earlier failure evidence remains historical.
+
+AUTH-003 remains blocked solely on the original mandatory documentation validator. AUTH-001/002
+statuses unchanged; AUTH remains 0/5. No acceptance boxes promoted, independent review claimed,
+commit, push, merge, deployment or later task. §26 retains the source inventory and review handoff;
+reviewers should use §27 as the latest full test and cleanup evidence.
+
+## 28. AUTH-003 Independent Review and Checkpoint Authorization — 2026-11-02
+
+A separate reviewer agent, auth003_independent_review, inspected the uncommitted diff and untracked
+AUTH-003 source, tests, approved contracts and relevant persistence/runtime dependencies. Verdict:
+PASS WITH WARNINGS; no confirmed actionable implementation defects within approved scope.
+Checked bootstrap singleton/concurrency and insert-only semantics, secret/password handling,
+admin/customer authentication and session isolation, transactional rotation/rollback, Origin/cookies,
+and safe DTO/errors. Reviewer ran read-only inspection and git diff --check (pass); no tests,
+MySQL connection, server/.env access, file writes or publication. Earlier §26/27 no-independent-review
+statements are historical and superseded only by this actual separate review.
+
+Warning W1: high residual deployment risk from absent login abuse controls at admin-routes.js:19
+and fixed-cost password verification in services/admins.js:18. This is the explicit AUTH-005
+allocation in AUTH-DEC-008, not an AUTH-003 scope defect or full security acceptance. Complete
+browser/CSRF integration, reusable cross-feature guards and rate limits remain AUTH-005.
+Reviewer did not rerun or independently reproduce the existing §27 unit/integration evidence.
+Original missing documentation validator remains a formal completion blocker, not a code defect.
+
+The user explicitly requested commit and push after receiving the review. Planned subject:
+`chore(AUTH-003): checkpoint reviewed admin authentication`. Authorizes one preservation checkpoint of the reviewed AUTH-003 source/tests/docs
+and approved FND-DEC-010 amendments, then non-force push to origin/work/AUTH-backend. No PR,
+merge, deployment, next task, acceptance change or completion claim. AUTH-003 stays blocked,
+AUTH remains 0/5. Source/test/dependency content is unchanged since §27; no application test
+rerun is claimed for this documentation/Git-only step. Whitespace/staging inventory reviewed
+before commit; resulting hash and remote verification reported in chat without follow-up commit.
+
+## 2026-12-21 — AUTH-001 verification closeout
+
+The verified branch is `work/AUTH-backend` at `7e3ca00`, with the AUTH-001 implementation checkpoint `9b86081`. Tests used Node 24.24.0 and disposable MySQL Community Server 8.4.13. The current change is documentation only.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Original documentation validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Passed. The missing-validator results in §§22–23 remain historical evidence. |
+| Focused identity/session | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/auth/repositories/auth-identities.test.js server/src/features/auth/services/auth-core.test.js server/src/features/auth/services/auth-core.integration.test.js server/src/platform/auth/auth-sessions.test.js` | 13/13 passed. Includes migration discovery, populated upgrade and rerun, uniqueness and scope, rotation rollback, persistence across pool recreation, and session cookie properties. |
+| Full regression | `npm run test` and `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` | 140/140 unit and 71/71 integration cases passed with no skips or cancellations. |
+| Lint, build and whitespace | `npm run lint`, `npm run build`, `git diff --check`, `git diff --cached --check` | Passed. |
+| Fixture cleanup | Check for disposable MySQL processes and datadirs after test exits | No test MySQL processes or disposable datadirs remained. |
+
+AUTH-001 is complete on the backend branch with FND-002/003 accepted for downstream development and A-005 confirmed. The full AC-AUTH-003 feature checkbox stays open for AUTH-005. These results do not establish hosting or live cross-feature integration.
+
+## 2026-12-21 — AUTH-002 verification closeout
+
+Verified `work/AUTH-backend` at `f3f52da` on Node 24.24.0 with disposable MySQL Community Server 8.4.13. The implementation checkpoint is `7f3849f`. The earlier unavailable-validator results in §§24–25 remain historical evidence.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused manifest and customer inputs | `node --test --test-isolation=none server/src/app/foundation-manifests.test.js server/src/features/auth/services/auth-customer-input.test.js server/src/features/auth/repositories/auth-identities.test.js` | 24/24 passed. Covers approved FND runtime loading, customer input validation, and safe identity projection. |
+| Focused customer HTTP and core MySQL | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/auth/routes/auth-customer.integration.test.js server/src/features/auth/services/auth-core.integration.test.js` | 5/5 passed. Exercises registration, normalized conflicts, login, own-account projection, restart persistence, logout, customer/admin scope separation, invalid input, store failure and atomic rollback. |
+| Full regression | `npm run test` and `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` | 140/140 unit and 71/71 integration cases passed, zero skips or cancellations. |
+| Docs and build checks | Original documentation validator, `npm run lint`, `npm run build`, and working-tree and staged whitespace checks | All passed. No typecheck script is available. |
+| Fixture cleanup | Inspect disposable MySQL processes and temporary data directories after tests | No test database processes or fixture directories remained. |
+
+This evidence closes the AUTH-002 backend task. The full AC-AUTH-001 feature acceptance still requires client integration evidence. AUTH-003 and AUTH-005 are outside this closeout.
+
+## 2026-12-21 — AUTH-003 verification closeout
+
+Verified `work/AUTH-backend` at `1879e0b`, with implementation checkpoint `7e3ca00` preserved. The closeout changes documentation only. Execution used Node 24.24.0 and disposable MySQL Community Server 8.4.13 on loopback.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused bootstrap and admin API | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/config/admin-bootstrap-config.test.js server/src/features/auth/services/auth-admin-bootstrap.test.js server/src/features/auth/routes/auth-admin.integration.test.js` | 9/9 passed. Covers CLI idempotency, concurrent singleton enforcement, admin/current-session/logout endpoints, absence of public admin registration, expiry and separation from customer sessions. |
+| Backend regression | `npm run test` and `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` | 140/140 unit and 71/71 integration cases passed. Zero failures, skips or cancellations. |
+| Build and documentation | `npm run lint`, `npm run build`, the original documentation validator, and working-tree and staged whitespace checks | Passed. Previous validator failures remain historical evidence. |
+| Fixture cleanup | Check test processes and disposable data directories after exit | No test MySQL process or disposable datadir remained. |
+
+This completes the AUTH-003 backend task. Feature acceptance checkboxes, production/hosting evidence, and the AUTH-005 live security and browser integration gate retain their separate status.
+
+## 2026-12-21 — AUTH local lane merge verification
+
+Scope is the local merge result of `work/AUTH-backend` at `f2e1a97` into `feature/AUTH-integration` at `8c6741d`, with common baseline `4e92f8f`. No new AUTH implementation is included. Six conflicts were limited to delivery and feature documentation. The FE source matches the target parent. Server, bootstrap and dependency files match the backend parent.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Client API adapter, routes and component fixtures | Node 24.24.0 with `node --test --test-isolation=none src/features/auth/api/auth-api.test.js src/features/auth/auth-004.component.test.js src/features/auth/manifest.test.js` | 7/7 passed on the combined tree. |
+| Full unit | `npm run test` | 147/147 passed. |
+| Full isolated integration | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` with MySQL Community Server 8.4.13 | 71/71 passed, including customer/admin HTTP, bootstrap, session and Foundation regression cases. No skipped or failed tests. |
+| Build, documentation and whitespace | `npm run lint`, `npm run build`, the original documentation validator, and working-tree/staged whitespace checks | Passed. |
+
+The local lane merge does not close the full AUTH-005 live browser and security gate. The AUTH-004 password-policy reconciliation/owner acknowledgement documented in the AUTH contract remains for INT. No deployment or merge into main is included.
+
+## 2026-12-21 — AUTH-004 password policy reconciliation
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused AUTH frontend | Node 24.24.0 with `node --test --test-isolation=none src/features/auth/api/password-policy.test.js src/features/auth/api/auth-api.test.js src/features/auth/auth-004.component.test.js src/features/auth/manifest.test.js` | 12/12 passed. Covers the inclusive 15/128 code-point bounds, invalid 14/129 and unpaired surrogates, unmodified valid input across all three forms, generic credential failure, safe account DTOs, and the existing axe check. |
+| Prescribed AUTH command | `npm run test -- auth` | Exit 0. The focused run above establishes the individual case count. |
+| Chrome fixture smoke | Headless Chrome against Vite and a temporary signed-out HTTP fixture at 375×812, 768×1024, and 1440×900. | Registration and both login screens had no horizontal overflow. At 375px, Enter submitted the registration form, validation focused the password, and the hint and error were associated with the field. No POST occurred for the invalid input. An initial automation attempt did not dispatch the keyboard input text; the corrected rerun passed. |
+| Repository checks | `npm run lint`, `npm run build`, original documentation validator, working-tree and staged whitespace checks | Passed. |
+
+The FE verification gate is satisfied against fixtures. Live auth integration, final owner handoff and AUTH-005 remain separate from this correction.
+
+## 2026-12-21 — AUTH-004 policy correction lane merge
+
+Verified the local merge tree of frontend `3c7acc8` into AUTH integration `828a923` on Node 24.24.0. Five conflicts were documentation only. Client source matches the FE parent. Server, bootstrap and dependency files match the integration parent.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused AUTH-004 | `node --test --test-isolation=none` for AUTH password policy, API adapter, component and manifest test files | 12/12 passed, including unchanged Unicode submission and exact allowed bounds. |
+| Client/server validation compatibility | Compare the production FE predicate with the backend password validator on the merged tree. Synthetic cases include ASCII, Arabic, supplementary characters, spaces, malformed Unicode and out-of-range lengths. | 529 comparisons matched. Each successful backend validation returned its original input. |
+| Full regression | `npm run test`, then `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` with disposable MySQL 8.4.13 | 152/152 unit and 71/71 integration checks passed with no skips, failures or cancellations. |
+| Repository gates | Lint, build, original documentation validator and staged/unstaged whitespace checks | Passed. |
+
+This evidence records the AUTH-004 merge. The complete AUTH-005 browser and security gate remains open. Neither main nor CAT integration was changed.
+
+
+## 2026-12-21 — AUTH-005 local composition verification
+
+Scope is the working tree on `feature/AUTH-integration` based on `a560d1c`. Ten AUTH runtime files were composed from pinned main `6e5cbbf`. The remaining differing AUTH runtime file, the identity repository, contains unrelated customer directory and dashboard projections on main. Its existing integration-branch version was retained. Existing FE, BE and migration files outside the reviewed AUTH security paths were preserved.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Full unit suite | Node 24.24.0, `npm run test` | 228 passed, zero failures or skips. Includes the published admission, fixed guard and session cleanup unit tests. |
+| Full integration suite | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration`, MySQL 8.4.13 | 84 passed, zero failures or skips. Includes loopback HTTP and disposable MySQL, canonical login admission and Origin behavior, customer/admin session isolation, no denied persistence side effects, credential validation, bootstrap and rotation. |
+| Chrome | Built React app through Express with production cookie policy, local HTTPS and disposable MySQL | Customer registration, Account identity, customer-only admin denial, logout, sign-in and expired-session recovery action passed. Admin sign-in, redirect, scoped API session and API logout passed. Both cookies were Secure, HttpOnly, SameSite=Lax, host-only and scoped to `/`. The destination `/admin` rendered empty, with no ADM route in the branch manifest. |
+| Isolated job composition | `node --test --test-isolation=none tests/integration/auth/session-cleanup.integration.test.js server/src/jobs/job-runner.test.js` with pinned main runner/ORD files and published tests | 20 passed, zero failures or skips. The scratch fixture also passed real MySQL deletion of expired rows across both scopes, preservation of both active sessions and an idempotent repeat. |
+| Published consumer regression | Pinned main server with the published CART core, CAT admin, ORD customer history, and ORD admin integration suites on disposable MySQL | 36 passed, zero failures or skips. Includes horizontal ownership and fixed-role checks. Evidence applies to the isolated main source composition. |
+| Build and lint | `npm run lint` and `npm run build` | Exit 0. |
+| Local production wiring | `npm run test:production` | 4 passed, zero failures or skips. Foundation smoke uses a fake database. |
+| Documentation | Prescribed project documentation validator plus tracked and new-file whitespace review | Passed. |
+
+The first browser harness used HTTP and hit the production HTTPS origin check. The HTTPS retry reached the synthetic expiry step, which rejected a timestamp before creation. A retry with coherent fixture timestamps verified expiry. The scratch MySQL fixture initially omitted required creation/update timestamps and passed after supplying them. The isolated runner check initially failed at test startup and passed with the test isolation override in the authorized local execution environment.
+
+The runner composition and its integration test were run from a separate temporary tree. The integration branch lacks its FND-owned entry points and the ORD job manifest. The published test is retained at `80ab5f6:tests/integration/auth/session-cleanup.integration.test.js`. The protected admin landing destination, full consumer checks on the final integration tree, approved deployment proxy topology, and hosting-specific validation retain open evidence.
+
+## 2026-12-23 — AUTH-005 integration closeout rerun
+
+Scope is the reconciled `feature/AUTH-integration` tree based on `a560d1c`. The FND job registry, runner and CLI match main `6e5cbbf`. The protected ADM landing and the AUTH client use the existing API-AUTH-002 admin session and logout endpoints. ADM-DEC-005 records the authorized landing scope.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused UI and API | `node --test --test-isolation=none src/features/auth/auth-004.component.test.js src/features/auth/api/auth-api.test.js` | 11 passed, including session denial, retry, and sign-out failure recovery. |
+| Full unit | `npm run test` with Node 24.24.0 | 242 passed, zero failures or skips. Includes twelve FND runner cases. |
+| Full integration | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` with MySQL 8.4.13 | 91 passed, zero failures or skips. Includes AUTH admissions, persistence, scope isolation, bootstrap, rotation, Origin enforcement and seven cleanup runner cases. |
+| Production wiring | `npm run test:production` | 4 passed, zero failures or skips. Uses fake database for the Foundation wiring smoke. |
+| Live browser | Headless Chrome, built app on loopback HTTPS, disposable MySQL | Passed customer registration, Account, login, logout and expiry recovery. Confirmed anonymous and customer denial on `/admin`, valid admin sign-in and landing, 375/768/1440 px widths, expiry recovery, re-login, and UI logout. Both production cookies had Secure, HttpOnly, SameSite=Lax, host-only and root-path attributes. |
+| Live cleanup | Disposable MySQL, FND runner and AUTH job from the integration tree | Deleted expired rows across both actor scopes, retained active sessions, and reported zero deletions on an idempotent rerun. |
+| Consumer regression | Pinned main server with byte-matched AUTH guards and published CART, CAT, CUS, HOME, ORD, SET and ADM integration suites on disposable MySQL | 63 passed, zero failures or skips. This isolated tree includes the dependent feature implementations. |
+| Repository checks | Lint, build, original document validator and whitespace review | Passed. |
+
+The branch runner tests exercise the installed AUTH job. The earlier isolated run above retains the published ORD-specific cases from the unmodified upstream tests. The first sandbox run could not spawn the CLI, and the authorized full rerun passed both CLI cases. Hosted proxy and resource acceptance remain deployment evidence. No external scheduling was activated.
+
+
+## 2026-12-23 — AUTH local main merge verification
+
+The merged tree combines main `6e5cbbf` and AUTH integration `f0b7d80`. Resolved three conflicts using the existing main versions of `feature-manifests.js`, `start-server.js`, and `identities.js` to preserve nested API mounts, the FND storage context, and CUS/ADM customer projections. There were no changes to main's server runtime JavaScript, dependency manifests or migration SQL.
+
+| Check | Procedure | Observed result |
+|---|---|---|
+| Full local suites | `npm run test`; `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` | 242 unit and 91 integration passed, zero failures or skips. |
+| Local production wiring | `npm run test:production` | 4 passed, zero failures or skips. |
+| Real browser and cleanup | Headless Chrome through built Express app over loopback HTTPS; FND cleanup job against disposable MySQL 8.4.13 | Customer registration, Account, login, logout and expiry passed. Admin role denial, signed-in landing, 375/768/1440 px, expiry recovery, re-login and UI logout passed. Both secure cookie scopes passed inspection. Cleanup removed expired sessions, retained active sessions and passed an idempotent repeat. |
+| Consumer regression | Published CART, CAT, CUS, HOME, ORD, SET and ADM suites on a temporary export of the merged tree with disposable MySQL | 63 passed, zero failures or skips. |
+| Repository gates | Lint, build, prescribed documentation validator and whitespace checks | Passed. |
+
+Hosting, deployment proxy acceptance and job schedule activation retain their separate operational gates.
