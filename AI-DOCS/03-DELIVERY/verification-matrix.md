@@ -1,5 +1,63 @@
 # Verification Matrix
 
+## 25. CAT-005 AUTH route discovery compatibility — 2026-12-21
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Direct component checks | Node 24.24.0 with `node --test --test-isolation=none src/features/catalog/admin/admin.component.test.js` and the same command for `src/features/catalog/shop/catalog.component.test.js` | CAT-005 21/21 and CAT-004 9/9 passed on `work/CAT-frontend`. |
+| AUTH-present candidate | Same admin command, lint and build after adding AUTH-004 files from `8c6741d` in an isolated snapshot | 21/21 admin checks passed, including discovering the login link through the actual manifest. Lint and build passed. |
+| Catalog runner and build | `npm run test -- catalog`, `npm run lint`, `npm run build` on the frontend branch | All exit 0. |
+| Documentation and diff | Original documentation validator, `git diff --check`, `git diff --cached --check` | Passed. No merge or live CAT integration is claimed. |
+
+## 24. CAT-005 admin access correction and CAT-004 regression — 2026-12-21
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| CAT-005 focused | Node 24.24.0 with `node --test --test-isolation=none src/features/catalog/admin/admin.component.test.js` | 20/20 passed. Covers all nine direct entries, session response validation and manual recovery, 401 and 403, late response suppression, browser history, Strict Mode, and existing CRUD and form behavior. |
+| CAT-004 regression | Node 24.24.0 with `node --test --test-isolation=none src/features/catalog/shop/catalog.component.test.js` | 9/9 passed. Covers supported filters, pagination, gallery, variants, quantity, and cart intent with contract fixtures. |
+| Catalog runner | `npm run test -- catalog` | Exit 0. Runner reported 24 entries including file wrappers. The direct runs above establish the component test counts. |
+| Accessibility | axe in component tests and Chrome keyboard/focus smoke | Automated markup checks passed with contrast excluded in JSDOM. Chrome verified keyboard focus and focus on the permission alert. |
+| Browser | Headless Chrome via DevTools Protocol against Vite with a temporary same-origin HTTP fixture, including image responses. | At 390×844, 768×1024, and 1440×900, Shop, Product Details, product and category edit, and brand creation had no horizontal overflow. Verified gallery image loading and selection at all three viewports. Verified direct 403 and 401, public Shop while signed out, and a save returning 401 after the form opened as admin. The denied direct route issued no private catalog read. |
+| Browser timeout diagnosis | Inspect the selected DevTools target URL, then rerun against the page target. | The original script selected a Chrome extension background page and waited for an app selector there. After selecting the page, the rerun exposed a React Strict Mode remount issue in admin edit. Access lifecycle handling was corrected and a focused regression was added. The final Chrome run exited 0. |
+| Build and repository checks | `npm run lint`, `npm run build`, original documentation validator, `git diff --check`, `git diff --cached --check` | Passed. No typecheck script is available. |
+| Limits | Fixture-backed frontend verification. | Live AUTH, MySQL, image storage, and consumer integration remain part of CAT-006. The login link was exercised in the component test with login-route availability enabled. |
+
+## 23. CAT-005 fixture-backed admin frontend — 2026-12-20
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused component/adapter tests | Node v24.15.0: `node --test src/features/catalog/admin/admin.component.test.js` | 13/13 passed: transport/multipart/versioned delete, currency/text/images, empty/auth/error states, category and brand forms, stale conflict/input preservation, pagination, ordered images, variant validation, creation and delete confirmation/focus. Fixtures do not prove backend behavior. |
+| Accessibility tooling | axe in focused component tests | No reported violations for admin list and product form fixture markup; color contrast disabled because JSDOM lacks canvas. Not a complete manual accessibility audit. |
+| Catalog test command | Node v24.15.0: `npm run test -- catalog` | Exit 0, 44 reported tests/files, including 13 admin and nine storefront fixture checks; name-filtered runner also reports files without matching tests. No live backend integration claimed. |
+| Lint and build | Node v24.15.0: `npm run lint`; `npm run build` | Both pass. No typecheck script exists. |
+| Browser fixture smoke | Chrome DevTools against temporary in-memory fixture API and Vite; product/category edit at 390×844, 768×1024, 1440×900; brand create/edit/delete at 390×844 | No horizontal overflow observed in measured views. Product edit save and delete-confirmation display, category edit view, and brand create/edit/confirmed delete were exercised against the temporary fixture, not a live API. Screenshots temporarily outside repository. |
+| Documentation and diff | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .`; `git diff --check`; `git diff --cached --check` | Pass. |
+| Intermediate failures | Initial lint and focused test runs; final reruns above | Initial lint rejected a non-component export; corrected. Two initial tests used exact label queries that included the visible required marker; corrected, and test query/mutation cache timers were bounded so the runner exits. One batch was interrupted by an environment restart; the interrupted checks were rerun successfully. Initial staged whitespace check found an extra EOF blank line; corrected. |
+| Limitations | Fixture and design review only | No real API/session, MySQL, storage, uploaded-image rendering, cross-feature integration, full contrast audit, feature acceptance, merge, or release is claimed. CAT-006 and the separate admin navigation owner retain those gates. Existing unrelated `package-lock.json` modification is preserved. |
+
+## 22. CAT-005 admin-contract preparation — 2026-12-20
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Core source comparison | `git diff --quiet a6603ca HEAD -- server/src/features/catalog/routes/multipart.js server/src/features/catalog/services/admin-catalog.js server/src/features/catalog/services/admin-input.js server/src/features/catalog/services/catalog-input.js` | Exit 0; multipart and admin service/input core match accepted CAT-003 checkpoint. |
+| Later admin source delta | `git diff --stat a6603ca HEAD -- server/src/features/catalog/routes/admin-routes.js server/src/features/catalog/repositories/admin-catalog.js` | Two files changed (6+/3- lines and 27-line repository delta): guard placement, curation revision/advance, image-preservation, and an internal product-count helper; source inspection confirmed no frozen request/response shape change. |
+| Documentation validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | PASS: generated project documentation is structurally valid. |
+| Whitespace | `git diff --check` | Exit 0. |
+| Lint | `npm run lint` under Node v22.23.2 | Exit 0; not a Node 24 CAT feature gate, no application tests/build claimed. |
+| Scope and limitations | `git status --short`; diff review | Only CAT contract/backlog/change-log/decision, assumption register, and CAT delivery documentation changed; pre-existing `package-lock.json` modification preserved unstaged. No server/client implementation, live API/MySQL/storage/browser check, feature acceptance, merge, push, or release claimed. |
+
+## 21. CAT-004 fixture-backed storefront — 2026-12-20
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused component tests | Node v24.15.0: `node --test src/features/catalog/shop/catalog.component.test.js` | 9/9 pass: HTTP adapter, filter requests and validation, pagination, empty/error recovery, gallery, matching variants, quantity, pending/failed/success cart intent, keyboard activation, and fixture markup. Fixture behavior does not prove backend filtering. |
+| Automated accessibility | axe in focused tests | No reported violations for Shop and detail fixture markup; color-contrast rule disabled because JSDOM has no canvas. Not a full manual accessibility audit. |
+| Catalog test command | Node v24.15.0: `npm run test -- catalog` | Exit 0, 31 reported tests/files including the nine CAT fixture checks; name-filtered runner also reports files without matching tests. Not evidence of live backend integration. |
+| Lint and build | Node v24.15.0: `npm run lint` and `npm run build` | Both pass. No typecheck script exists. |
+| Browser fixture smoke | Chrome DevTools with temporary same-origin fixture proxy and Vite, Shop and detail at 390×844, 768×1024, 1440×900 | No horizontal overflow observed in measured views. Mobile filter expands, images load, gallery switches, and `/shop?categoryId=2#top` redirects preserving query/hash. Responsive screenshots stored temporarily outside repository. Not a live API or actual storage check. |
+| Documentation and diff | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .`; `git diff --check` | Pass. |
+| Limitations | Existing Vite development proxy handles `/api` but not `/uploads`; browser smoke supplied images via temporary fixture proxy. | No live MySQL, real API, storage, CART handler, production browser, feature-level acceptance, merge or release is claimed. Live integration belongs to CAT-006. |
+
 ## 20. CAT public-contract preparation — 2026-12-20
 
 | Check | Command or procedure | Observed result |

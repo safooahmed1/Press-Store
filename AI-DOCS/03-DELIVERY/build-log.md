@@ -1,5 +1,10 @@
 # Build Log
 
+### 2026-12-21 — CAT-005 admin access correction
+
+- On `work/CAT-frontend`, all nine catalog admin routes verify the admin session before showing private content. CAT-005 admin tests passed 20/20 and the CAT-004 storefront regression passed 9/9 on Node 24.24.0. Catalog command, Chrome fixture smoke at three viewports, lint, and build passed. See verification-matrix §24 for the Chrome timeout diagnosis and rerun.
+- CAT FE remains `ready-for-integration`. CAT-001 and the real API/session integration gate remain open. Planned local correction subject `fix(CAT-005): guard admin catalog screens and handle expired sessions`.
+
 ### 2026-10-28 — UI-003 responsive navigation remediation
 
 - The customer mobile menu now closes at the `md` breakpoint and moves focus from a closing menu to `#main-content`. Direct component checks pass 6/6; UI suite 40/40; foundation 97/97; lint/build pass. Browser evidence at 390×844, 768×1024, 1440×900, and CSS 200% zoom has no observed horizontal overflow.
@@ -15,7 +20,7 @@
 | CAT | feature | planned | `feature/CAT-catalog-discovery` | 0/6 | Planning only; no implementation evidence | Dependencies not implemented |
 
 | AUTH | feature | planned | `feature/AUTH-identity-accounts` | 0/5 | Planning only; no implementation evidence | A-005 before AUTH-001 |
-| CAT | feature | in-progress | `feature/CAT-integration` | 2/6 accepted | CAT-002/003 task tracking accepted on `origin/Back-end`; CAT-004 public FE baseline frozen under CAT-DEC-014 | CAT-001 blocked; backend history reconciliation and full integration remain open |
+| CAT | feature | in-progress | `feature/CAT-integration` | 4/6 | CAT-002/003 accepted on `origin/Back-end`; CAT-004/005 fixture-backed FE tasks and CAT-005 access correction on `work/CAT-frontend`, verification-matrix §§21/23/24 | CAT-001 blocked; backend history reconciliation and full integration remain open |
 | SET | feature | planned | `feature/SET-store-settings` | 0/3 | Planning only; no implementation evidence | A-004 optional social scope |
 | HOME | feature | planned | `feature/HOME-homepage-merchandising` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
 | CART | feature | planned | `feature/CART-persistent-cart` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
@@ -30,6 +35,22 @@
 - On frozen AUTH contract commit `4e92f8f`, created `work/AUTH-frontend` and implemented only `src/features/auth/**` plus AUTH-owned tests and documentation. The production adapter remains aimed at `/api/v1`; fixtures are test-only.
 - Node 24 checks: `npm run test -- auth` passed; focused AUTH API and component/axe checks passed; `npm run lint` and `npm run build` passed. Browser DOM QA found no horizontal overflow at 375, 768, or 1440px; mobile rendering provides the constrained zoom-equivalent layout check.
 - `WS-AUTH-FE` is ready for integration. No server implementation, push, PR, merge, deployment, or AUTH-005 live security claim occurred.
+
+### 2026-12-20 — CAT-005 fixture-backed admin frontend
+
+- Built CAT admin lists/forms and production HTTP adapter against API-CAT-002; CAT-only route registration was separately approved under CAT-DEC-016. FE lane is `ready-for-integration`, not feature-complete.
+- Verification and limitations are recorded in verification-matrix §23. Planned task commit: `feat(CAT-005): build admin catalog experience`. CAT-006 retains live API, security, MySQL/storage, cross-feature and history-reconciliation gates.
+
+### 2026-12-20 — CAT-005 admin contract preparation
+
+- User directed completion of the CAT-005 admin contract preparation so implementation can start. Added the frozen `API-CAT-002` admin baseline (transport, auth, DTOs, multipart protocol, pagination, validation, mutation responses, errors) in CAT contracts §3 under CAT-DEC-015 and implementation-bound A-022.
+- Baseline matches the admin code on `work/CAT-frontend` `f84a151`; core admin files match accepted CAT-003 checkpoint `a6603ca` and later amendments do not change frozen API shapes. No server behavior, CAT-005 frontend code, dependencies, or shared paths changed.
+- Observations in verification-matrix §22: prescribed documentation validator, source comparison, lint under Node v22 (not the Node 24 CAT feature gate), and whitespace passed. No live API, MySQL, storage, browser, feature acceptance, merge, push, or release is claimed. Planned documentation commit: `docs(DOCS-CAT-002): freeze catalog admin frontend contract`.
+
+### 2026-12-20 — CAT-004 fixture-backed frontend
+
+- Shop and detail implemented on `work/CAT-frontend` from `ed638b4`, with real HTTP production adapter and fixture-only tests. Planned commit: `feat(CAT-004): build storefront catalog experience`. Browser smoke used a temporary fixture proxy; no live API, CART consumer, storage, or feature-level acceptance claimed.
+- Node 24 focused tests, catalog-filtered test command, lint, build, docs validation, and browser measurements are recorded in verification-matrix §21. Vite's existing proxy does not forward `/uploads`; real local image-serving composition remains to be coordinated outside this task.
 
 ### 2026-12-20 — CAT public contract preparation
 
@@ -532,3 +553,7 @@ The original documentation validator, focused domain tests (14/14), full unit te
 ## 2026-12-21 — CAT backend migration compatibility follow-up
 
 Backend integration passed 95/95 on `work/CAT-backend`. Isolated CAT integration snapshot with all six restored test files and the unchanged fifth migration passed 24/24 focused MySQL checks. Lint, build and original docs validator passed. Planned local subject `test(CAT-001): preserve catalog migration upgrade coverage`. No branch merge and no CAT-006 execution.
+
+### 2026-12-21 — CAT-005 AUTH manifest compatibility
+
+Verified `work/CAT-frontend` after restricting route discovery to `auth/manifest.js`. The focused admin suite passed 21/21, storefront passed 9/9, and catalog runner, lint and build passed. The isolated AUTH-present candidate also passed 21/21 admin checks and built without bundling the AUTH manifest test. Planned local subject `fix(CAT-005): discover only the AUTH route manifest`. Feature integration remains open.
