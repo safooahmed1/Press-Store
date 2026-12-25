@@ -57,3 +57,13 @@
 - **Decision:** Use Archivo Variable for English-first storefront typography with Noto Sans Arabic as a local fallback; use Canvas/Ink/Signal Red/Surface/Muted/Line tokens and hard-edged streetwear catalog composition.
 - **Rationale:** The supplied references consistently use large product imagery, white space, black structure, and red action signals. The result preserves the editorial fashion requirement without copying any screen.
 - **Affected contracts/tasks:** UI-001; UI-UI-005.
+
+## UI-DEC-008 — Public contact integration in CustomerShell
+
+- **Status:** Approved by the user for SET-003 on 2026-12-25.
+- **Decision:** Extend UI-DEC-005's supplied-contact behavior with a default read of the
+  frozen API-SET-002 projection when the caller supplies neither contact nor contact
+  status. Use the standard FND HTTP client and React Query. The footer retains its
+  existing loading and fallback rendering and hides optional links when the read fails.
+- **Scope:** CustomerShell and its focused tests. The existing contact inputs retain
+  precedence. SET owns the public response and UI owns its presentation.

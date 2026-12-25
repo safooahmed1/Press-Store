@@ -35,15 +35,17 @@ async function setDesktopViewport(matches) {
 }
 
 const vite = await createServer({ root: process.cwd(), logLevel: 'silent' })
-const [react, testing, userEventModule, axeModule, shell] = await Promise.all([
+const [react, testing, userEventModule, axeModule, shell, query, http] = await Promise.all([
   import('react'),
   import('@testing-library/react'),
   import('@testing-library/user-event'),
   import('axe-core'),
   vite.ssrLoadModule('/src/shared/ui/shell/customer/index.js'),
+  import('@tanstack/react-query'),
+  vite.ssrLoadModule('/src/shared/api/http-client.js'),
 ])
 const { createElement } = react
-const { act, cleanup, render, screen, within } = testing
+const { act, cleanup, render, screen, waitFor, within } = testing
 const userEvent = userEventModule.default
 const axe = axeModule.default?.run ? axeModule.default : axeModule
 
@@ -135,4 +137,32 @@ test('ui-003 main content can receive focus for skip-link navigation', async () 
   const main = screen.getByRole('main')
   await act(async () => main.focus())
   assert.equal(document.activeElement, main)
+})
+
+
+test('ui-003 shell retries transient public settings reads and hides stale links when settings become unavailable', async (t) => {
+  const previousAdapter = http.apiClient.defaults.adapter
+  t.after(() => { http.apiClient.defaults.adapter = previousAdapter })
+  let requests = 0
+  http.apiClient.defaults.adapter = async ({ url, method }) => {
+    assert.equal(url, '/settings/public-contact')
+    assert.equal(method, 'get')
+    requests++
+    if (requests === 1) throw { response: { status: 500, data: { error: { code: 'INTERNAL_ERROR', message: 'Unavailable' } } } }
+    if (requests === 2) return { data: { data: contact }, status: 200, headers: {} }
+    throw { response: { status: 503, data: { error: { code: 'SETTINGS_UNAVAILABLE', message: 'Unavailable' } } } }
+  }
+  const client = new query.QueryClient({ defaultOptions: { queries: { gcTime: 0, retryDelay: 0 } } })
+  const child = createElement('h1', null, 'Shop')
+  const view = render(createElement(query.QueryClientProvider, { client },
+    createElement(shell.CustomerShell, {}, child)))
+  assert.equal((await screen.findByRole('link', { name: 'WhatsApp' })).getAttribute('href'), 'https://wa.me/201000000000')
+  await act(async () => { await client.invalidateQueries({ queryKey: ['settings', 'public-contact'] }) })
+  await waitFor(() => assert.equal(Boolean(screen.queryByRole('link', { name: 'WhatsApp' })), false))
+  assert.equal(Boolean(screen.queryByRole('link', { name: 'Instagram' })), false)
+  assert.equal(requests, 3)
+  view.rerender(createElement(query.QueryClientProvider, { client },
+    createElement(shell.CustomerShell, { contact }, child)))
+  assert.ok(screen.getByRole('link', { name: 'WhatsApp' }))
+  assert.equal(requests, 3)
 })

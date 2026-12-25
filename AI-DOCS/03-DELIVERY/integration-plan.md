@@ -152,3 +152,22 @@ CAT-DEC-007 closes CAT-002/CAT-003 task tracking by user acceptance. CAT-001 rem
 - Main's SET owner backlog still says SET-001 is not started, and its owner documents do not contain SET-DEC-002–005 or the approved A-004 social policy. The published SET owner contract records the concrete initial version-0 provisioning, phone and optional social host rules. SET-002's frontend contract and fixtures require owner-first reconciliation onto the chosen SET integration baseline before implementation. No frontend owner acknowledgement or SET integration branch is inferred.
 - A temporary export of the merged source with published SET tests was checked on disposable MySQL. The older `0ac8db7` integration fixture stopped with `MIGRATION_OUT_OF_ORDER` and cancelled eight cases because it applied later migrations before SET. No existing database was touched. The newer migration-aware SET integration test from `80ab5f6`, paired with the published unit file, passed all 15 cases without skips or cancellations. This rerun did not alter either branch.
 - SET-002 remains `not-started`. Review and reconcile the accepted backend checkpoint, latest migration-aware tests and documented owner policy, then freeze and acknowledge API-SET-001 for the FE lane. Live SET consumer/privacy acceptance remains SET-003.
+
+## 2026-12-23 — SET frontend handoff preparation
+
+The user authorized reconciliation and approved API-SET-001 for SET-002 under SET-DEC-006.
+The local `feature/SET-integration` baseline is main `1e1f9d3`. The six SET production
+paths match accepted checkpoint `0ac8db7`, while the two restored tests retain both its
+unit checks and the newer `80ab5f6` migration-order assertions. The owner contract,
+A-004 and A-013 are reconciled. SET-002 remains not started, with fixtures test-only and
+live consumer/privacy verification assigned to SET-003.
+
+## 2026-12-25 — SET-003 storefront consumer finding
+
+The SET lane merge is `b1dee8f`. The public response includes the configured store name,
+store phone, WhatsApp phone, and social map. Chrome confirmed that the storefront footer
+renders the fallback instead. Existing catalog routes use CustomerShell without a contact
+prop, and the UI-owned shell passes that prop through to CustomerFooter without fetching
+API-SET-002. The bounded composition requires connecting that projection at the shared
+customer shell, with coverage of configured optional links and unavailable contact data.
+The frozen API and public DTO already support the required behavior.

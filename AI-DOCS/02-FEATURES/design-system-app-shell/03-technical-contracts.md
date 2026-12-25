@@ -101,3 +101,10 @@ Breaking prop/token/state changes require UI owner approval, named consumer upda
 ## 13. Assumptions and TODOs
 
 A-004 remains pending in `assumptions-register.md`; A-003 and A-007 were confirmed on 2026-10-28.
+
+## 2026-12-25 — Storefront contact composition
+
+UI-DEC-008 authorizes CustomerShell to read the existing API-SET-002 projection when no
+contact or contact status is supplied by its caller. An explicit caller projection or
+status takes precedence. CustomerFooter renders the received projection and its existing
+loading and fallback states. The authoritative response contract remains in SET §3.

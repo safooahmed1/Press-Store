@@ -1148,3 +1148,153 @@ migration SQL and existing production server code remain byte-identical to the m
 
 Filter and form interactions remain covered by the fixture-backed component suite. Hosting,
 deployment and backup acceptance remain separate.
+
+
+## SET-001 — Singleton Settings Backend Verification — 2026-11-04
+
+**Authorization:** SET-DEC-002/003 approve SET-001-only early development on work/SET-backend from published a6603ca5f2b5eb54b75e530906cee42821ec371e, provisioning/mobile/social policy and bounded FND/CAT composition changes (FND-DEC-012/CAT-DEC-009). A-004 confirmed; A-013 records transport/storage bounds. No frozen integration baseline, dependency/validator waiver, frontend, next task or publication implied.
+
+| Check | Exact command / procedure | Observed result |
+|---|---|---|
+| Focused SET + FND manifests | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/settings/services/settings.test.js server/src/features/settings/routes/settings.integration.test.js server/src/app/foundation-manifests.test.js > /tmp/press-set001-focused-final.log 2>&1` | Exit 0; 37 passed, 6 suites, 0 failed/cancelled/skipped |
+| Full unit | `npm run test > /tmp/press-set001-full-unit.log 2>&1` | Exit 0; 169 passed, 35 suites, 0 failed/cancelled/skipped |
+| Full integration final | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration > /tmp/press-set001-full-integration-final.log 2>&1` | Exit 0; 104 passed, 20 suites, 0 failed/cancelled/skipped |
+| Lint | `npm run lint > /tmp/press-set001-lint.log 2>&1` | Exit 0 |
+| Build | `npm run build > /tmp/press-set001-build.log 2>&1` | Exit 0 |
+| Diff | `git diff --check` | Exit 0 |
+| Required original docs validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Exit 2; prescribed script missing, BLOCKED / NOT RUN. No substitute installed or acceptance requirement changed. |
+| Typecheck | package.json inspection | No typecheck script; existing JavaScript/ESM unchanged. |
+| Host cleanup/preservation | Read-only process and exact /tmp fixture inventories, CAT git status and stash list | Only unrelated /usr/sbin/mysqld PID 1718 UID 124; no press-fnd002-mysql-* / press-cat003-images-* / press-cat001-images-* directories. CAT worktree remains clean; both original stashes preserved. System MySQL untouched. |
+
+All commands ran in /home/tarek/projects/Press-Store-SET-backend. Integration/subprocess suites ran outside sandbox against newly created disposable MySQL only, never an existing application database. No server/.env read, dependencies/lockfile changed, frontend implementation, Git commit/push/merge/deploy. Existing CAT node_modules is linked for test/build reuse; generated output is ignored.
+
+**Observed coverage:** Feature migration discovery, upgrade after existing AUTH/CAT schema/session data, rerun; MySQL singleton PK/CHECK/version enforcement. Missing public/admin state 503 without auto-seeding, nonzero PUT cannot provision missing record. Two concurrent version-0 PUTs yield one 200/one 409 and one row; two same-version updates yield one 200/one 409 with exactly one version increment. Four strict canonical phones; Wallet EG/InstaPay independently accept distinct/equal values. Optional social clearing and approved HTTPS hosts; invalid protocol/host/credentials/port/unknown fields/versions/phones rejected without changing prior configuration.
+
+Public SQL/DTO contact/social only, internal contact excludes social/payment/version and internal payment returns exactly one chosen number. Cash avoids settings DB reads; selected unavailable destination fails without falling back to another value. Synthetic repository extras/corrupted persisted social data do not escape projections. Actual HTTP responses/log capture exclude payment numbers, session tokens and credentials. FND safe errors do not echo supplied values/SQL/driver messages.
+
+SET admin requires valid scoped session; absent/expired 401 and customer-only 403. Actual CAT resources remain guarded. Session-query counting shows SET requests authenticate once through their own mount rather than traversing CAT. No cookie issuance/clear by settings. Origin/JSON/unknown-query rejection precedes mutation; production accepts only configured HTTPS Origin despite different request Host/forwarded host. Full-field settings remain unchanged after injected failure following an actual SQL UPDATE, confirming transaction rollback; error remains canonical safe 500. Settings and existing admin session survive actual server/pool recreation.
+
+**Failure history / resolution:** Initial full integration command `/tmp/press-set001-full-integration.log` exited 1: 94 passed, 10 cancelled by the CAT admin suite's failed setup, no skipped cases. Its fixture excluded cat_004 but included newer SET migration; adding cat_004 afterwards correctly triggered MIGRATION_OUT_OF_ORDER before upgrade. Changed only that test's initial migration list to the ordered prefix before cat_004, then reran all integration tests on entirely new disposable fixtures. Did not weaken FND validation, edit an existing SQL migration/history, retry/repair a deployed DB or silently skip CAT tests. Source review additionally rejected trailing-whitespace mount paths and added production Origin coverage; final focused/full results above are authoritative.
+
+**Second pass:** Re-read SET-001 and AC-SET-001/002 backend boundaries; reviewed new SQL, input/repository/service/routes/manifest/tests and narrow FND/CAT diff. Verified parameterized closed-identifier SQL, numeric version CAS/provisioning races, safe projection construction, host/key allowlist, actor/Origin boundaries and no payload logging. Multi-segment manifests still reject duplicate/reserved/traversal/encoded/parameter/trailing paths before attaching/factories; existing parent-prefix composition remains ordinary fall-through. Source ownership is server/src/features/settings/** plus approved FND manifest-loader/test and CAT router/fixture changes; owner docs/assumptions/delivery records updated. No unrelated source or frontend modifications. No independent review is claimed.
+
+**Disposition / handoff:** SET-001 implemented/tested, formal status blocked on original mandatory docs validator; SET remains 0/3, both feature Passed boxes unchecked. Planned subject feat(SET-001): add store settings contracts; commit None. Source is local on work/SET-backend, original checkouts preserved. Full footer/form/browser/ORD/CUS integration, normal frozen baseline/owner acknowledgement, production hosting/engine/migration/recovery/security acceptance remain separate/unrun. Existing FND global migration ordering was retained; future deployment migration strategy changes need independent approval. No SET-002/SET-003 or next backend task started. Review SET contracts §14, SET-DEC-002/003 and approved FND/CAT seams against this evidence; no publish/merge/deploy authorization inferred.
+
+
+## SET-001 — User-Accepted Backend Task Closeout — 2026-11-06
+
+SET-DEC-004 records explicit user-requested closeout after the code/evidence and missing mandatory validator were explained. SET-001 done by acceptance for task tracking; backend 1/1, feature 1/3. Prior actual evidence remains 169/169 unit, 104/104 isolated integration and lint/build/diff pass, with initial fixture-order failure and correction preserved. No new code test/lint/build run for this docs-only update.
+
+Bounded closeout checks: source/test/package hashes unchanged; SET-001 row done, SET-002/003 rows not-started; count 1/3, two feature Passed boxes unchecked, feature in-progress. Git diff whitespace check pass. This is manual consistency verification, not a substitute for the prescribed docs validator. Original validator command still exits 2 because the script is missing: BLOCKED / NOT RUN. No requirement, full privacy/FE/browser/consumer/integration/hosting/recovery/security/merge/release gate marked passed or waived.
+
+All SET implementation and approved shared changes remain local/uncommitted; completion commit None. CAT/AUTH worktrees and stashes unchanged in scope. No source/DB/env/frontend work, independent review, commit/push/merge/deploy or next task performed. Earlier blocked statements are historical and superseded only for SET-001 task tracking.
+
+
+## 2026-11-06 — User-authorized SET-001 checkpoint publication
+
+The user explicitly requested uploading SET and HOME to GitHub. SET-DEC-005 authorizes one preservation checkpoint for SET-001 and non-force push of work/SET-backend to origin, separately from the other worktree. Planned subject: `chore(SET-001): checkpoint verified store settings APIs`. SET-001 remains done by user acceptance SET-DEC-004, feature 1/3, BE 1/1 accepted. Original required docs validation remains BLOCKED / NOT RUN; all full feature/FE/INT/hosting/recovery/security/merge gates and unchecked acceptance boxes remain unchanged.
+
+Existing observed verification: 169 unit / 104 isolated integration, lint/build/diff passed, no failed/cancelled/skipped tests. No new code checks claimed during this docs/Git-only publication. Include only this task's source/tests/approved shared-owner amendments/docs. Preserve original CAT/AUTH and the other feature's work; no frontend, DB/env access, PR/merge/deployment or next task. The resulting checkpoint hash and observed push result are reported after execution rather than invented in a self-referencing follow-up commit. Earlier local/uncommitted/no-publication statements remain historical, superseded only for this authorized publication.
+
+## 2026-12-23 — SET-001 integration preparation and FE handoff
+
+Baseline is local main `1e1f9d3`. Six existing SET runtime/migration files match published
+checkpoint `0ac8db7` byte-for-byte. The SET unit test matches `0ac8db7`; the restored
+integration test matches `80ab5f6` and preserves ordered upgrade/rerun assertions. The
+user approved the frontend handoff under SET-DEC-006. Both SET feature acceptance boxes
+remain open for SET-002/003.
+
+| Check | Procedure | Observed result |
+|---|---|---|
+| Focused SET | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-concurrency=1 server/src/features/settings/services/settings.test.js server/src/features/settings/routes/settings.integration.test.js` | 15 passed, zero failures, cancellations or skips on disposable MySQL 8.4.13. |
+| Unit | `npm run test` with Node 24.24.0 | 296 passed, zero failures, cancellations or skips. |
+| Integration | Enumerate the same `*.integration.test.js` paths as the runner and execute `node --test --test-concurrency=1` with disposable MySQL enabled | 124 passed, zero failures, cancellations or skips. |
+| Production wiring | `npm run test:production` | 4 passed; Foundation smoke uses a fake database. |
+| Repository | `npm run lint`, `npm run build`, original project docs validator and whitespace review | Passed. |
+
+The first `npm run test:integration` run reported 75 passes, seven failures and 42
+cancellations because several disposable MySQL initializations failed while suites ran
+concurrently. The test output did not expose a specific initialization cause. The same
+integration files passed in the serial rerun above. Earlier SET-001 missing-validator
+evidence remains unchanged and the current validator pass applies to this baseline only.
+
+
+## 2026-12-25 — SET-002 frontend verification
+
+| Check | Procedure | Observed result |
+|---|---|---|
+| Form and accessibility | `node --test --test-isolation=none src/features/settings/settings.component.test.js` | Five fixture cases passed covering validation and versioned saves, explicit first save, conflict recovery, access loss and axe markup. JSDOM axe excludes color contrast. |
+| Full unit suite | `npm run test` | 301 passed, zero failures or skips. Includes the five SET-002 tests. |
+| Browser | Headless Chrome, built app with a loopback contract fixture | Discovered `/admin/settings`, rendered all eight fields without horizontal overflow at 375/768/1440 px, sent a versioned PUT and removed private form values after a 401. |
+| Repository | `npm run lint`, `npm run build`, original project docs validator and diff whitespace review | Passed. |
+
+The first component run needed label queries that account for required markers. The first
+Chrome run attached to an extension background target. The reruns passed after correcting
+the test queries and selecting a page target. SET-003 retains live API and consumer acceptance.
+
+## 2026-12-25 — SET-002 local lane merge verification
+
+Merged `work/SET-frontend` at `2572cb0` into `feature/SET-integration`, merge commit
+`b1dee8f`. The post-merge tree passed 301 unit tests, lint, build, the original docs
+validator and whitespace review. The complete set of 124 integration cases also
+passed with zero failures or skips using disposable MySQL and serial file execution.
+Chrome exercised the built admin route through the production adapter against the contract fixture at 375, 768 and 1440 px, including
+versioned save and removal of the form on a 401. Live SET-003 evidence is tracked
+separately below.
+
+## 2026-12-25 — SET-003 live verification
+
+The built app ran on loopback HTTPS with a disposable MySQL 8.4.13 database. Chrome
+verified unsigned admin recovery, sign-in, explicit version-zero setup, successful
+save and persisted values after reload. The anonymous public contact response had
+exactly the four documented fields. The storefront footer did not render the saved
+store name or WhatsApp link, even though the projection was available. AC-SET-002
+remains open.
+
+Published ORD quote, order creation, and admin order integration tests from `80ab5f6`
+were run against a temporary export of the merged tree with disposable MySQL.
+All 16 passed, including selected payment destination, pickup contact and WhatsApp
+behavior. These results leave the storefront footer check as the outstanding observed
+SET-003 gate.
+
+### Approved live footer resolution
+
+SET-DEC-007 and UI-DEC-008 authorize the limited CustomerShell integration. Chrome on
+the built application, loopback HTTPS and disposable MySQL 8.4.13 verified the fallback
+for unprovisioned settings, admin setup and persistence, the public response shape,
+the configured telephone/WhatsApp/Instagram links, and their update after an optional
+social link was removed. Neither configured payment number appeared in the storefront.
+
+The first live attempt received a 500 from the public contact endpoint during concurrent
+catalog reads. Diagnostic logging in the temporary runner identified `DB_UNAVAILABLE`
+while acquiring a connection from the two-connection fixture pool. The rerun used the same
+pool and recovered a transient read failure through the existing bounded FND retry.
+A focused shell test verifies this retry, removal of stale links after a 503, and precedence
+of an explicit contact projection. The temporary diagnostic is outside tracked source.
+
+
+### SET-003 completion checks
+
+| Check | Procedure | Observed result |
+|---|---|---|
+| Full unit | `npm run test` with Node 24.24.0 | 302 passed, zero failures or skips. Includes the new footer regression and the SET-002 accessibility/form cases. |
+| Full integration | All 17 integration files, `node --test --test-concurrency=1`, disposable MySQL 8.4.13 | 124 passed, zero failures or skips. Includes SET’s migration, permissions, privacy and concurrency coverage. |
+| Repository | Lint, build, original docs validator and Git whitespace checks | Passed. |
+
+The live browser and 16 published ORD consumer checks above complete the local acceptance
+gate. The ORD checks used the same production server code as the final integration tree.
+
+
+## 2026-12-25 — SET main merge verification
+
+The merged main tree combines `1e1f9d3` and SET integration `146b708`.
+Existing production server code, dependency manifests and migration SQL were preserved.
+
+| Check | Procedure | Observed result |
+|---|---|---|
+| Unit | `npm run test` | 302 passed with zero failures or skips. |
+| Integration | All 17 integration files using `node --test --test-concurrency=1` on disposable MySQL 8.4.13 | 124 passed with zero failures or skips, including the Foundation production wiring smoke. |
+| Live browser | Headless Chrome, built merged app and real API on loopback HTTPS and disposable MySQL | Passed fallback footer, admin provisioning and persisted reload, public projection privacy, live phone/WhatsApp/social links, and optional social removal. The bounded read retry recovered a transient connection acquisition failure in the test pool. |
+| Repository | Lint, build, prescribed docs validator and whitespace checks | Passed. |
+
+Hosted deployment and data migration acceptance remain separate.
