@@ -14,7 +14,7 @@ The feature is not complete until every required criterion passes and has eviden
 - **Then:** valid independent values persist atomically and reload
 - **Negative/edge behavior:** invalid/stale/unauthorized writes fail without partial changes
 - **Evidence:** API integration and form tests
-- [ ] Passed
+- [x] Passed
 
 ### AC-SET-002 — Consumers receive minimum projections
 
@@ -24,7 +24,7 @@ The feature is not complete until every required criterion passes and has eviden
 - **Then:** footer receives contact/social only and checkout receives only the chosen method's number
 - **Negative/edge behavior:** secrets/unselected payment numbers do not appear in public responses or logs
 - **Evidence:** projection/privacy tests and response inspection
-- [ ] Passed
+- [x] Passed
 
 ## 3. Cross-Feature Scenarios
 
@@ -60,3 +60,5 @@ Backend migration/admin/public/privacy/version/restart/Origin tests are recorded
 ## 2026-11-06 — User-accepted SET backend closeout
 
 SET-DEC-004 supersedes earlier blocked task-accounting status for SET-001. SET backend is 1/1 accepted, feature 1/3. Original docs validation remains BLOCKED / NOT RUN; all feature acceptance criteria and FE/browser/consumer/privacy/hosting/recovery/integration gates remain open. Both feature Passed boxes stay unchecked and feature remains in-progress, not merge-ready or release-verified. Implementation/docs remain local and uncommitted; completion commit None. Documentation-only closeout, no new source/tests/packages, code checks, frontend, existing DB/env access, commit/push/merge/deploy or next task. Earlier observed verification/failure history and separate CAT/AUTH work remain preserved.
+
+The 2026-12-25 SET-003 closeout in the delivery verification matrix records the local evidence for both criteria.

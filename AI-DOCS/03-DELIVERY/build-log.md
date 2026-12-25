@@ -591,3 +591,19 @@ See the verification matrix for the initial parallel fixture failures and rerun.
 SET-002 passed its FE gate on `work/SET-frontend` using approved contract fixtures.
 Unit, Chrome, lint, build and documentation checks passed. SET is 2/3 across its lanes.
 The FE lane is ready for integration. Planned subject `feat(SET-002): build admin settings UI`.
+
+## 2026-12-25 — SET frontend merge and SET-003 start
+
+SET-002 was merged locally at `b1dee8f`. Post-merge frontend verification passed.
+SET has two of three tasks complete on the integration branch. SET-003 live verification
+found that the storefront footer does not consume the existing public contact API.
+The next gate is the UI-owned consumer wiring and the live footer check.
+
+
+## 2026-12-25 — SET-003 integration closeout
+
+| ID | Kind | Status | Branch | Completed | Evidence | Next gate |
+|---|---|---|---|---:|---|---|
+| SET | feature | merge-ready | `feature/SET-integration` | 3/3 | Live Chrome, 302 units, 124 integrations and 16 isolated ORD consumer checks passed. | Explicit local main merge authorization and post-merge verification. |
+
+Planned local completion subject `test(SET-003): verify settings projections`.

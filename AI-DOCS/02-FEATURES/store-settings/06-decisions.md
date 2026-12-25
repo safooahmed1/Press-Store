@@ -54,3 +54,10 @@
 - **Basis:** SET-001 source and migration match published checkpoint `0ac8db7`;
   the migration-aware integration test comes from `80ab5f6`. SET-DEC-003 and A-013
   retain the accepted business policy and implementation bounds.
+
+## SET-DEC-007 — Storefront consumer approval
+
+- **Status:** Approved by the user, 2026-12-25.
+- **Decision:** Authorize the limited UI-owned CustomerShell wiring for the existing
+  API-SET-002 public projection on `feature/SET-integration`. See UI-DEC-008 for the
+  shell behavior and precedence of explicit caller inputs.

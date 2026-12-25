@@ -10,7 +10,7 @@
 |---:|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | SET-001 | SET/core-api | WS-SET-BE | Add singleton schema, admin API, and minimized consumer projections | REQ-SET-001, REQ-SET-002, REQ-SET-003 | FND-002, FND-003, AUTH-AUTH-002 | `server/src/features/settings/**` | migration/API/privacy tests | `done` | `work/SET-backend` | Published checkpoint `0ac8db7`; user-accepted SET-DEC-004/005 | 2026-11-06: accepted task-tracking closeout; prior unit 169/169, isolated integration 104/104, lint/build/diff pass. Original docs validator was BLOCKED / NOT RUN at that time; historical evidence retained. |
 | 2 | SET-002 | SET/admin-ui | WS-SET-FE | Build responsive version-aware admin Settings form | REQ-SET-001, REQ-SET-002 | SET-001, UI-002, UI-004 | `src/features/settings/**` | form/a11y tests | `done` | `work/SET-frontend` | `feat(SET-002): build admin settings UI` | Component, accessibility and Chrome fixture checks passed. See the 2026-12-25 SET-002 verification entry. |
-| 3 | SET-003 | SET/consumers | WS-SET-INT | Verify footer/payment/WhatsApp projections and privacy boundaries | REQ-SET-003, REQ-SET-004 | SET-001, SET-002 | settings tests/contracts | consumer/privacy suite | `not-started` | `feature/SET-integration` | — | — |
+| 3 | SET-003 | SET/consumers | WS-SET-INT | Verify footer/payment/WhatsApp projections and privacy boundaries | REQ-SET-003, REQ-SET-004 | SET-001, SET-002 | settings tests/contracts | consumer/privacy suite | `done` | `feature/SET-integration` | `test(SET-003): verify settings projections` | Live footer, admin, public projection, ORD and repository checks passed. See 2026-12-25 delivery evidence. |
 
 ## DEC-008 Effective Delivery Overlay
 
@@ -26,13 +26,13 @@ The ordered-task rows above and this lane summary are the canonical DEC-008 assi
 
 | Task ID | Blocker | Owner/Decision Needed | Next Action |
 |---|---|---|---|
-| SET-003 | FE delivery and live consumer/privacy evidence remain open. | SET integration | Complete SET-002 and run SET-003 after user authorization. |
+| None. | Local SET gate passed. | None. | Main merge requires explicit authorization and post-merge verification. |
 
 ## Completion Summary
 
-- **Completed:** 2/3. SET-001 accepted under SET-DEC-004. SET-002 verified against the approved FE contract.
-- **Next gate:** Integrate SET-002 into `feature/SET-integration` after explicit merge authorization. SET-003 requires the integrated lanes.
-- **Feature status:** `in-progress`
+- **Completed:** 3/3. SET-001 and SET-002 are integrated and SET-003 passed the live gate.
+- **Next ready task:** None in SET integration.
+- **Feature status:** `merge-ready`
 
 ## 2026-11-04 — SET-001 backend development
 

@@ -34,3 +34,21 @@ production API adapter. Loads and saves the authorized singleton, offers explici
 after an unavailable read, provides field feedback, preserves edits during version
 conflicts and hides the form on access denial. The fixture-based FE gate passed. Planned
 local subject `feat(SET-002): build admin settings UI`.
+
+## 2026-12-25 — SET frontend merge and consumer verification
+
+Integrated SET-002 locally at `b1dee8f` and started the SET-003 consumer gate. Chrome
+against the built application, real API, and disposable MySQL verified admin setup and
+persisted reload. The public contact response contained only the documented public fields.
+The storefront rendered its fallback footer with no configured contact links despite that
+response. The UI-owned CustomerShell needs explicit approval for the consumer wiring.
+SET-003 remains blocked pending that change and live verification.
+
+
+## 2026-12-25 — SET-003 live closeout
+
+Connected CustomerShell to the public contact projection under SET-DEC-007 and UI-DEC-008.
+The live footer, admin and privacy checks passed on the same disposable MySQL setup,
+including optional social removal. All 302 unit and 124 integration checks passed.
+The published ORD consumer regression passed 16 cases on the merged runtime.
+Planned local completion subject `test(SET-003): verify settings projections`.

@@ -161,3 +161,13 @@ paths match accepted checkpoint `0ac8db7`, while the two restored tests retain b
 unit checks and the newer `80ab5f6` migration-order assertions. The owner contract,
 A-004 and A-013 are reconciled. SET-002 remains not started, with fixtures test-only and
 live consumer/privacy verification assigned to SET-003.
+
+## 2026-12-25 — SET-003 storefront consumer finding
+
+The SET lane merge is `b1dee8f`. The public response includes the configured store name,
+store phone, WhatsApp phone, and social map. Chrome confirmed that the storefront footer
+renders the fallback instead. Existing catalog routes use CustomerShell without a contact
+prop, and the UI-owned shell passes that prop through to CustomerFooter without fetching
+API-SET-002. The bounded composition requires connecting that projection at the shared
+customer shell, with coverage of configured optional links and unavailable contact data.
+The frozen API and public DTO already support the required behavior.

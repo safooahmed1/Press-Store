@@ -6,7 +6,7 @@
 - **Kind:** `shared`
 - **Parent Feature:** `None`
 - **Owner:** `WS-SET-BE`, `WS-SET-FE`, `WS-SET-INT`
-- **Status:** `in-progress`
+- **Status:** `merge-ready`
 
 ## 2. Summary
 

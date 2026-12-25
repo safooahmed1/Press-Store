@@ -1231,3 +1231,55 @@ evidence remains unchanged and the current validator pass applies to this baseli
 The first component run needed label queries that account for required markers. The first
 Chrome run attached to an extension background target. The reruns passed after correcting
 the test queries and selecting a page target. SET-003 retains live API and consumer acceptance.
+
+## 2026-12-25 — SET-002 local lane merge verification
+
+Merged `work/SET-frontend` at `2572cb0` into `feature/SET-integration`, merge commit
+`b1dee8f`. The post-merge tree passed 301 unit tests, lint, build, the original docs
+validator and whitespace review. The complete set of 124 integration cases also
+passed with zero failures or skips using disposable MySQL and serial file execution.
+Chrome exercised the built admin route through the production adapter against the contract fixture at 375, 768 and 1440 px, including
+versioned save and removal of the form on a 401. Live SET-003 evidence is tracked
+separately below.
+
+## 2026-12-25 — SET-003 live verification
+
+The built app ran on loopback HTTPS with a disposable MySQL 8.4.13 database. Chrome
+verified unsigned admin recovery, sign-in, explicit version-zero setup, successful
+save and persisted values after reload. The anonymous public contact response had
+exactly the four documented fields. The storefront footer did not render the saved
+store name or WhatsApp link, even though the projection was available. AC-SET-002
+remains open.
+
+Published ORD quote, order creation, and admin order integration tests from `80ab5f6`
+were run against a temporary export of the merged tree with disposable MySQL.
+All 16 passed, including selected payment destination, pickup contact and WhatsApp
+behavior. These results leave the storefront footer check as the outstanding observed
+SET-003 gate.
+
+### Approved live footer resolution
+
+SET-DEC-007 and UI-DEC-008 authorize the limited CustomerShell integration. Chrome on
+the built application, loopback HTTPS and disposable MySQL 8.4.13 verified the fallback
+for unprovisioned settings, admin setup and persistence, the public response shape,
+the configured telephone/WhatsApp/Instagram links, and their update after an optional
+social link was removed. Neither configured payment number appeared in the storefront.
+
+The first live attempt received a 500 from the public contact endpoint during concurrent
+catalog reads. Diagnostic logging in the temporary runner identified `DB_UNAVAILABLE`
+while acquiring a connection from the two-connection fixture pool. The rerun used the same
+pool and recovered a transient read failure through the existing bounded FND retry.
+A focused shell test verifies this retry, removal of stale links after a 503, and precedence
+of an explicit contact projection. The temporary diagnostic is outside tracked source.
+
+
+### SET-003 completion checks
+
+| Check | Procedure | Observed result |
+|---|---|---|
+| Full unit | `npm run test` with Node 24.24.0 | 302 passed, zero failures or skips. Includes the new footer regression and the SET-002 accessibility/form cases. |
+| Full integration | All 17 integration files, `node --test --test-concurrency=1`, disposable MySQL 8.4.13 | 124 passed, zero failures or skips. Includes SET’s migration, permissions, privacy and concurrency coverage. |
+| Repository | Lint, build, original docs validator and Git whitespace checks | Passed. |
+
+The live browser and 16 published ORD consumer checks above complete the local acceptance
+gate. The ORD checks used the same production server code as the final integration tree.
