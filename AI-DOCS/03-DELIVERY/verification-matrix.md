@@ -1217,3 +1217,17 @@ cancellations because several disposable MySQL initializations failed while suit
 concurrently. The test output did not expose a specific initialization cause. The same
 integration files passed in the serial rerun above. Earlier SET-001 missing-validator
 evidence remains unchanged and the current validator pass applies to this baseline only.
+
+
+## 2026-12-25 — SET-002 frontend verification
+
+| Check | Procedure | Observed result |
+|---|---|---|
+| Form and accessibility | `node --test --test-isolation=none src/features/settings/settings.component.test.js` | Five fixture cases passed covering validation and versioned saves, explicit first save, conflict recovery, access loss and axe markup. JSDOM axe excludes color contrast. |
+| Full unit suite | `npm run test` | 301 passed, zero failures or skips. Includes the five SET-002 tests. |
+| Browser | Headless Chrome, built app with a loopback contract fixture | Discovered `/admin/settings`, rendered all eight fields without horizontal overflow at 375/768/1440 px, sent a versioned PUT and removed private form values after a 401. |
+| Repository | `npm run lint`, `npm run build`, original project docs validator and diff whitespace review | Passed. |
+
+The first component run needed label queries that account for required markers. The first
+Chrome run attached to an extension background target. The reruns passed after correcting
+the test queries and selecting a page target. SET-003 retains live API and consumer acceptance.
