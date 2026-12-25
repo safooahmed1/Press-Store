@@ -25,3 +25,12 @@ Reconciled the published SET-001 checkpoint, accepted owner decisions and policy
 integration baseline. Preserved the newer migration-aware test from `80ab5f6` and the
 published SET unit test. SET-DEC-006 records the user's approval of the existing frontend
 contract. SET-002 and SET-003 remain not started.
+
+
+## 2026-12-25 — SET-002 Admin Settings form
+
+Added the SET-owned `/admin/settings` route and form using the shared admin layout and
+production API adapter. Loads and saves the authorized singleton, offers explicit setup
+after an unavailable read, provides field feedback, preserves edits during version
+conflicts and hides the form on access denial. The fixture-based FE gate passed. Planned
+local subject `feat(SET-002): build admin settings UI`.

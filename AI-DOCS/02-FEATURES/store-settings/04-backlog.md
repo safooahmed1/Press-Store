@@ -9,7 +9,7 @@
 | Order | Task ID | Parent/Sub-feature | Workstream | Summary | Requirement IDs | Depends On | Owned Paths | Verification | Status | Branch | Commit Ref | Evidence |
 |---:|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | SET-001 | SET/core-api | WS-SET-BE | Add singleton schema, admin API, and minimized consumer projections | REQ-SET-001, REQ-SET-002, REQ-SET-003 | FND-002, FND-003, AUTH-AUTH-002 | `server/src/features/settings/**` | migration/API/privacy tests | `done` | `work/SET-backend` | Published checkpoint `0ac8db7`; user-accepted SET-DEC-004/005 | 2026-11-06: accepted task-tracking closeout; prior unit 169/169, isolated integration 104/104, lint/build/diff pass. Original docs validator was BLOCKED / NOT RUN at that time; historical evidence retained. |
-| 2 | SET-002 | SET/admin-ui | WS-SET-FE | Build responsive version-aware admin Settings form | REQ-SET-001, REQ-SET-002 | SET-001, UI-002, UI-004 | `src/features/settings/**` | form/a11y tests | `not-started` | `work/SET-frontend` | — | — |
+| 2 | SET-002 | SET/admin-ui | WS-SET-FE | Build responsive version-aware admin Settings form | REQ-SET-001, REQ-SET-002 | SET-001, UI-002, UI-004 | `src/features/settings/**` | form/a11y tests | `done` | `work/SET-frontend` | `feat(SET-002): build admin settings UI` | Component, accessibility and Chrome fixture checks passed. See the 2026-12-25 SET-002 verification entry. |
 | 3 | SET-003 | SET/consumers | WS-SET-INT | Verify footer/payment/WhatsApp projections and privacy boundaries | REQ-SET-003, REQ-SET-004 | SET-001, SET-002 | settings tests/contracts | consumer/privacy suite | `not-started` | `feature/SET-integration` | — | — |
 
 ## DEC-008 Effective Delivery Overlay
@@ -30,8 +30,8 @@ The ordered-task rows above and this lane summary are the canonical DEC-008 assi
 
 ## Completion Summary
 
-- **Completed:** 1/3 — SET-001 done by user acceptance, SET-DEC-004; BE 1/1 accepted.
-- **Next ready task:** SET-002 FE against the approved SET-DEC-006 handoff, after separate user authorization.
+- **Completed:** 2/3. SET-001 accepted under SET-DEC-004. SET-002 verified against the approved FE contract.
+- **Next gate:** Integrate SET-002 into `feature/SET-integration` after explicit merge authorization. SET-003 requires the integrated lanes.
 - **Feature status:** `in-progress`
 
 ## 2026-11-04 — SET-001 backend development
