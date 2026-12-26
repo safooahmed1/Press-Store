@@ -98,7 +98,7 @@
 | SET-001 | REQ-SET-001/002/003 | AC-SET-001/002 | schema/API/projection tests | auth integration | response/privacy inspection | yes |
 | SET-002 | REQ-SET-001/002 | AC-SET-001 | form/conflict tests | build | mobile/keyboard form | yes |
 | SET-003 | REQ-SET-003/004 | AC-SET-002 | consumer/privacy tests | UI/ORD contract checks | log/response inspection | yes |
-| HOME-001 | REQ-HOME-002–005/007/009 | AC-HOME-002 | schema/API/limit tests | CAT/storage integration | admin invariant review | yes |
+| HOME-001 | REQ-HOME-002–005/007/009 | AC-HOME-001/002 (backend) | schema/API/limit tests | CAT/storage integration | admin invariant review | yes |
 | HOME-002 | REQ-FND-009, REQ-HOME-001/002/005/006/008/009 | AC-HOME-001 | public UI/carousel tests | build | section/viewport/a11y evidence | yes |
 | HOME-003 | REQ-HOME-003–007/009/010 | AC-HOME-002 | admin UI/form tests | HOME/CAT integration | responsive admin flow | yes |
 | HOME-004 | REQ-HOME-010 | AC-HOME-001/002 | full HOME regression | build | order/limit visual review | yes |
@@ -1298,3 +1298,67 @@ Existing production server code, dependency manifests and migration SQL were pre
 | Repository | Lint, build, prescribed docs validator and whitespace checks | Passed. |
 
 Hosted deployment and data migration acceptance remain separate.
+
+## HOME-001 — Homepage Content and Atomic CAT Curation Verification — 2026-11-06
+
+**Scope/authorization:** HOME-001 only, early CAT-derived baseline a6603ca5f2b5eb54b75e530906cee42821ec371e on work/HOME-backend. User explicitly approved HOME-DEC-002: reuse four already approved FND/CAT composition files from SET, extend CAT-owned bounded read/atomic list/revision commands with additive migration, 1–3 active hero rule, nullable disabled/absent banners including banner1 and internal product/filter CTA policy. CAT-DEC-011 owns CAT changes, FND-DEC-012/CAT-DEC-009 remain the reused source seams. A-014 records transport/order bounds. SET source/migration is not imported; original CAT/SET/AUTH work remains separate and untouched. Full tests below cover all source present in this approved HOME branch, not an unperformed merged SET integration.
+
+| Check | Exact command / procedure | Observed result |
+|---|---|---|
+| Focused HOME/MySQL | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-isolation=none server/src/features/homepage/services/homepage.test.js server/src/features/homepage/routes/homepage.integration.test.js > /tmp/press-home001-focused-final.log 2>&1` | Exit 0; 15 passed, 2 suites, 0 failed/cancelled/skipped |
+| Full unit final | `npm run test > /tmp/press-home001-full-unit-final.log 2>&1` | Exit 0; 168 passed, 35 suites, 0 failed/cancelled/skipped |
+| Full integration final | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration > /tmp/press-home001-full-integration-final.log 2>&1` | Exit 0; 105 passed, 19 suites, 0 failed/cancelled/skipped |
+| Lint | `npm run lint > /tmp/press-home001-lint.log 2>&1` | Exit 0 |
+| Build | `npm run build > /tmp/press-home001-build.log 2>&1` | Exit 0 |
+| Diff | `git diff --check` | Exit 0 |
+| Required original docs validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Exit 2; original script missing, BLOCKED / NOT RUN. No replacement or invented pass. |
+| Typecheck | package.json | No typecheck script; project stays JavaScript/ESM. |
+| Host cleanup | Read-only ps and exact /tmp fixture inventories after final runs | Only unrelated /usr/sbin/mysqld PID 1713 UID 124. No press-fnd002-mysql-* / press-home001-images-* / press-cat003-images-* / press-cat001-images-* roots remain. System service untouched. |
+| Preservation / source transfer | CAT/SET status, stash list, SHA-256 and package diff | Original worktree changes and both original stashes preserved. FND loader copy hash de72b67f1d0fbb7f1eb75bf6486756dbeb529e8dd2352707b184245b8af83932 and CAT router copy hash 6e807fa4c508e7aeee8f78f8f803d705b87414c0c7db7bfc90a73d53c671b017 equal their SET sources. No dependency/lockfile change. |
+
+**Observed API/security/content coverage:** Actual startServer/runtime with the one lifecycle DB and explicit new temporary upload root; explicit migration upgrade from pre-cat_005 prefix to all new CAT/HOME migrations and rerun. Public unconfigured homepage 503, initial inactive hero rejected with no persisted files, first valid active image creates version 1. Fixed public key order, active safe slide DTOs, bounded CAT categories/curated products, no private version/path/token/hash fields. Anonymous admin 401/customer-only 403, valid admin precedence with both cookies; cross-origin writes blocked before files. Production configured HTTPS Origin accepted independently of request/forwarded host, wrong Origin rejected, expired session denied while public reads still work. No auth cookie changes by HOME.
+
+Hero tests cover last-active delete/deactivation rejection, competing active creates at the three-slide boundary (one 201/one 409), row-version concurrent update conflicts, ordering, valid inactive lifecycle, image replacement, and cleanup of removed image files after commit. Injected failure after an actual SQL image UPDATE rolls back original metadata/image reference, removes only newly staged file and retains old files. Stale update/multiple-image requests do not leave extra files. Unit compensation/post-commit cleanup failure proves committed new files stay present and responses expose only cleanupPending, not internal paths.
+
+Banner tests create both fixed slots, show active text, disable either to null, reject third slot and stale CAS, and allow one of two competing edits. Curation tests atomically choose eight, reject ninth/missing/duplicate IDs without state change, allow one same-revision whole-set writer and reject stale competition. Real CAT create/update/setFlags/delete mutations advance list revision on membership change, so stale HOME replacement fails. Unavailable canonical selections are private but excluded from public purchase display; deletion clears flags/revision and public data. Injected failure after the first actual flag UPDATE rolls back all flags and list revision. Content/selection state survives real HTTP server and DB-pool recreation.
+
+**Second-pass validation fixes:** Initial focused/full runs already passed. Source review found encoded CTA output could exceed the 2048-character storage bound even when raw Unicode input fit, and JavaScript dollar-end regex anchoring could admit trailing line separators in IDs. Added normalized output/control checks to HOME CTA validation, exact BigInt string round-trip validation to HOME IDs and the new CAT bulk command, plus regression assertions (including 100 emoji size + 100 emoji color, newline IDs and links). Repeated focused/full checks after those source changes: final logs above are authoritative. No false failing-test history is invented; these were review-discovered gaps fixed before final verification. No claim is made of rewriting all legacy CAT validation.
+
+**Source/ownership review:** Re-read HOME-001 and backend portions of AC-HOME-001/002. Reviewed all HOME SQL/input/repository/service/router/manifest/tests, CAT revision/read/replace/legacy-writer diff, and reused FND/CAT source seams for exact validation, parameterization, lock ordering, conflict behavior, image ownership/cleanup, actor derivation, sensitive/error exposure and source drift. HOME SQL touches only its own tables; CAT SQL stays in CAT repositories behind named read/command services. New migrations only, previous applied SQL files unchanged. No frontend, new pool/dependency/env reader, existing application DB/server/.env access, source publication or unrelated original-worktree edits. This is self-verification, not a claimed independent review.
+
+**Limits / disposition:** HOME-001 implemented/verified locally, formal status blocked by original mandatory docs validator; feature 0/4 and both Passed boxes unchecked. Full FE/carousel/responsive/browser/consumer/CAT/UI acknowledgement, normal frozen baseline/merge, production load/hosting/isolation/migration/recovery/security acceptance remain unrun/separate. Category limit/order and global list revision are documented in A-014/CAT contract. HOME/CAT read snapshots are separate transactions, no global single-instant projection guarantee. Existing FND file compensation does not promise crash/distributed atomicity; cleanupPending/ambiguous commit/orphan inventory need explicit approved reconciliation, no blind retry/job. Global migration ordering/interruption rules are unchanged, no existing DB recovery attempted. Planned subject feat(HOME-001): add homepage content API; completion commit None. No commit/push/PR/merge/deploy or next task. Review handoff: HOME contracts §14, CAT §17, new HOME source, CAT revision/merchandising/legacy writer and reused mount seams against these observed checks.
+
+
+## 2026-11-06 — User-authorized HOME-001 checkpoint publication
+
+The user explicitly requested uploading SET and HOME to GitHub. HOME-DEC-003 authorizes one preservation checkpoint for HOME-001 and non-force push of work/HOME-backend to origin, separately from the other worktree. Planned subject: `chore(HOME-001): checkpoint verified homepage APIs`. HOME-001 remains formally blocked, feature 0/4; this does not accept or close the task. Original required docs validation remains BLOCKED / NOT RUN; all full feature/FE/INT/hosting/recovery/security/merge gates and unchecked acceptance boxes remain unchanged.
+
+Existing observed verification: 168 unit / 105 isolated integration, lint/build/diff passed, no failed/cancelled/skipped tests. No new code checks claimed during this docs/Git-only publication. Include only this task's source/tests/approved shared-owner amendments/docs. Preserve original CAT/AUTH and the other feature's work; no frontend, DB/env access, PR/merge/deployment or next task. The resulting checkpoint hash and observed push result are reported after execution rather than invented in a self-referencing follow-up commit. Earlier local/uncommitted/no-publication statements remain historical, superseded only for this authorized publication.
+
+## 2026-12-26 — HOME-001 backend closeout verification
+
+**Baseline and scope:** `work/HOME-backend`, published implementation checkpoint `2ef9a4e`, Node 24 and disposable MySQL 8.4.13. HOME-DEC-002/CAT-DEC-011 cover the CAT read and atomic selection command; FND storage and the AUTH admin guard remain the existing composition dependencies. The HOME-001 rerun covers the backend portions of AC-HOME-001 and AC-HOME-002. Feature-wide UI and live composition gates remain assigned to HOME-002–004.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused HOME | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-concurrency=1 server/src/features/homepage/services/homepage.test.js server/src/features/homepage/routes/homepage.integration.test.js` | 15 passed, zero failed, cancelled or skipped |
+| Unit suite | `npm run test` | 168 passed, zero failed, cancelled or skipped |
+| Integration suite | Run all 14 `*.integration.test.js` files under `src`, `server/src` and `tests` with `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-concurrency=1`, passing the sorted paths as arguments | 105 passed, zero failed, cancelled or skipped |
+| Lint and build | `npm run lint`; `npm run build` | Both passed |
+| Original documentation validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Passed against the backend checkout |
+
+The source checkpoint already contains the additive HOME/CAT migrations, ordered public projection, admin session and origin checks, hero and banner invariants, image compensation, and revision-checked CAT curation. This closeout updates delivery evidence. When preparing the integration baseline, preserve the newer image transaction preservation hook present on `main`.
+
+## 2026-12-26 — HOME backend integration and API handoff
+
+**Baseline:** `feature/HOME-integration` from `main` `a565581` and `work/HOME-backend` `6dfe599`. The merged production JavaScript and migration SQL match the main baseline, including the newer HOME image transaction marker and `cat_005`. The existing CAT migration assertions and the HOME backend suites are present together.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused HOME | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-concurrency=1 server/src/features/homepage/services/homepage.test.js server/src/features/homepage/routes/homepage.integration.test.js` | 15 passed |
+| Unit | `npm run test` | 309 passed |
+| Integration | Run the project's sorted `*.integration.test.js` files under `src`, `server/src` and `tests` via `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-concurrency=1` using disposable MySQL 8.4.13 | 134 passed |
+| Production wiring | `npm run test:production` | 4 passed with the Foundation fake database fixture |
+| Repository | `npm run lint`, `npm run build`, original documentation validator and staged whitespace review | Passed |
+
+All reported suites had zero failures, cancellations or skips. Focused tests exercised the real HTTP API, protected admin flow, storage, public section ordering, CAT projections and curation. The existing CAT navigation and UI-003 shell are present on the frozen baseline. HOME-002 owns browser, responsive, carousel and UI acceptance for the public page; the approved Swiper package will be wired during that task.

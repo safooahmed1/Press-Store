@@ -22,7 +22,7 @@
 | AUTH | feature | planned | `feature/AUTH-identity-accounts` | 0/5 | Planning only; no implementation evidence | A-005 before AUTH-001 |
 | CAT | feature | in-progress | `feature/CAT-integration` | 4/6 | CAT-002/003 accepted on `origin/Back-end`; CAT-004/005 fixture-backed FE tasks and CAT-005 access correction on `work/CAT-frontend`, verification-matrix §§21/23/24 | CAT-001 blocked; backend history reconciliation and full integration remain open |
 | SET | feature | planned | `feature/SET-store-settings` | 0/3 | Planning only; no implementation evidence | A-004 optional social scope |
-| HOME | feature | planned | `feature/HOME-homepage-merchandising` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
+| HOME | feature | in-progress | `feature/HOME-integration` | 1/4 | 2026-12-26: HOME backend integration and API freeze passed | HOME-002 ready for implementation authorization |
 | CART | feature | planned | `feature/CART-persistent-cart` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
 | ORD | feature | planned | `feature/ORD-checkout-payments-orders` | 0/8 | Planning only; no implementation evidence | A-001 before ORD-008; dependencies not implemented |
 | CUS | feature | planned | `feature/CUS-customer-directory` | 0/3 | Planning only; no implementation evidence | ORD read contract not implemented |
@@ -90,7 +90,7 @@
 | AUTH | feature | in-progress | `feature/AUTH-integration` | 4/5 | AUTH-001–004 present after local lane integration | AUTH-005 and full security/browser acceptance remain open |
 | CAT | feature | planned | `feature/CAT-integration` | 0/6 | DEC-008 splits BE/FE/INT; no implementation evidence | Dependencies not implemented |
 | SET | feature | planned | `feature/SET-integration` | 0/3 | DEC-008 splits BE/FE/INT; no implementation evidence | A-004 optional social scope |
-| HOME | feature | planned | `feature/HOME-integration` | 0/4 | DEC-008 splits BE/FE/INT; no implementation evidence | Dependencies not implemented |
+| HOME | feature | in-progress | `feature/HOME-integration` | 1/4 | 2026-12-26: HOME backend integration and API freeze passed | HOME-002 ready for implementation authorization |
 | CART | feature | planned | `feature/CART-integration` | 0/4 | DEC-008 splits BE/FE/INT; no implementation evidence | Dependencies not implemented |
 | ORD | feature | planned | `feature/ORD-integration` | 0/11 | ORD-009/010/011 split mixed API/UI/job work; no implementation evidence | A-001 before ORD-011/008; dependencies not implemented |
 | CUS | feature | planned | `feature/CUS-integration` | 0/3 | DEC-008 splits BE/FE/INT; no implementation evidence | ORD read contract not implemented |
@@ -616,3 +616,30 @@ Planned local completion subject `test(SET-003): verify settings projections`.
 | SET | feature | complete | `main` | 3/3 | Post-merge 302 unit and 124 integration cases passed, plus live Chrome and repository checks. |
 
 Planned local merge subject `merge(SET): integrate verified store settings`.
+
+## 2026-11-06 — HOME-001 backend implemented / formal completion blocked
+
+HOME-DEC-002/CAT-DEC-011 approve CAT-derived early baseline a6603ca on work/HOME-backend and coordinated owner read/atomic-selection/revision amendment, with reused FND-DEC-012/CAT-DEC-009 mount seams only from SET. Added hero/banner schema, protected content APIs, ordered safe public projection, image compensation/post-commit cleanup, internal CTA whitelist, nullable banners and 1–3 active hero / max-eight selection invariants. Existing CAT single-product flag writers coordinate revision; HOME owns no CAT table writes. SET source/work remains separate, no dependency/frontend changes.
+
+Final observed results: focused 15/15, full unit 168/168 (35 suites), full disposable-MySQL integration 105/105 (19 suites), all zero failed/cancelled/skipped; lint/build/diff passed. Initial successful checks were repeated after review-discovered encoded CTA-length/newline-ID boundary fixes with regression assertions. Exact final commands/logs, owner rollback/legacy compatibility/restart/security evidence and limits are in HOME-001 verification appendix.
+
+Final host cleanup inventory: only unrelated system MySQL PID 1713 UID 124; no disposable DB/image fixture roots. Original CAT/SET/AUTH worktree changes and stashes preserved, no old SQL or package/lock edits. Required original docs validator still missing (exit 2, BLOCKED / NOT RUN), HOME-001 blocked and feature 0/4, both feature acceptance boxes unchecked. No commit/push/merge/deploy, existing DB/env access, FE/INT completion or next task. Planned subject feat(HOME-001): add homepage content API; completion commit None.
+
+
+## 2026-11-06 — User-authorized HOME-001 checkpoint publication
+
+The user explicitly requested uploading SET and HOME to GitHub. HOME-DEC-003 authorizes one preservation checkpoint for HOME-001 and non-force push of work/HOME-backend to origin, separately from the other worktree. Planned subject: `chore(HOME-001): checkpoint verified homepage APIs`. HOME-001 remains formally blocked, feature 0/4; this does not accept or close the task. Original required docs validation remains BLOCKED / NOT RUN; all full feature/FE/INT/hosting/recovery/security/merge gates and unchecked acceptance boxes remain unchanged.
+
+Existing observed verification: 168 unit / 105 isolated integration, lint/build/diff passed, no failed/cancelled/skipped tests. No new code checks claimed during this docs/Git-only publication. Include only this task's source/tests/approved shared-owner amendments/docs. Preserve original CAT/AUTH and the other feature's work; no frontend, DB/env access, PR/merge/deployment or next task. The resulting checkpoint hash and observed push result are reported after execution rather than invented in a self-referencing follow-up commit. Earlier local/uncommitted/no-publication statements remain historical, superseded only for this authorized publication.
+
+## 2026-12-26 — HOME-001 backend closeout
+
+Verified `work/HOME-backend` at `2ef9a4e` against its approved CAT/FND/AUTH baseline. 15 focused, 168 unit and 105 disposable MySQL integration tests passed, alongside lint, build and the original documentation validator. Scope covered existing backend acceptance for AC-HOME-001/002. Planned completion commit subject: `docs(HOME-001): record verified homepage backend closeout`. HOME is 1/4 complete.
+
+## 2026-12-26 — HOME backend integration and frontend handoff
+
+| ID | Kind | Status | Branch | Completed | Evidence | Next gate |
+|---|---|---|---|---|---|---|
+| HOME | feature | in-progress | `feature/HOME-integration` | 1/4 | 15 focused, 309 unit, 134 MySQL integration and 4 production-wiring tests. HOME-DEC-004 records the API freeze. | HOME-002 is dependency-ready on the frozen baseline and awaits implementation authorization. |
+
+Planned local merge subject `merge(HOME): integrate verified homepage backend`.
