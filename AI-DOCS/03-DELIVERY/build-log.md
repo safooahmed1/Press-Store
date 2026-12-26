@@ -22,7 +22,7 @@
 | AUTH | feature | planned | `feature/AUTH-identity-accounts` | 0/5 | Planning only; no implementation evidence | A-005 before AUTH-001 |
 | CAT | feature | in-progress | `feature/CAT-integration` | 4/6 | CAT-002/003 accepted on `origin/Back-end`; CAT-004/005 fixture-backed FE tasks and CAT-005 access correction on `work/CAT-frontend`, verification-matrix §§21/23/24 | CAT-001 blocked; backend history reconciliation and full integration remain open |
 | SET | feature | planned | `feature/SET-store-settings` | 0/3 | Planning only; no implementation evidence | A-004 optional social scope |
-| HOME | feature | in-progress | `work/HOME-frontend` | 3/4 | 2026-12-26: HOME-003 frontend, HTTP and live Chrome verification passed | Frontend integration and HOME-004 await authorization |
+| HOME | feature | merge-ready | `feature/HOME-integration` | 4/4 | 2026-12-26: HOME-004 local integration and acceptance passed | Explicit main merge and post-merge verification |
 | CART | feature | planned | `feature/CART-persistent-cart` | 0/4 | Planning only; no implementation evidence | Dependencies not implemented |
 | ORD | feature | planned | `feature/ORD-checkout-payments-orders` | 0/8 | Planning only; no implementation evidence | A-001 before ORD-008; dependencies not implemented |
 | CUS | feature | planned | `feature/CUS-customer-directory` | 0/3 | Planning only; no implementation evidence | ORD read contract not implemented |
@@ -90,7 +90,7 @@
 | AUTH | feature | in-progress | `feature/AUTH-integration` | 4/5 | AUTH-001–004 present after local lane integration | AUTH-005 and full security/browser acceptance remain open |
 | CAT | feature | planned | `feature/CAT-integration` | 0/6 | DEC-008 splits BE/FE/INT; no implementation evidence | Dependencies not implemented |
 | SET | feature | planned | `feature/SET-integration` | 0/3 | DEC-008 splits BE/FE/INT; no implementation evidence | A-004 optional social scope |
-| HOME | feature | in-progress | `work/HOME-frontend` | 3/4 | 2026-12-26: HOME-003 frontend, HTTP and live Chrome verification passed | Frontend integration and HOME-004 await authorization |
+| HOME | feature | merge-ready | `feature/HOME-integration` | 4/4 | 2026-12-26: HOME-004 local integration and acceptance passed | Explicit main merge and post-merge verification |
 | CART | feature | planned | `feature/CART-integration` | 0/4 | DEC-008 splits BE/FE/INT; no implementation evidence | Dependencies not implemented |
 | ORD | feature | planned | `feature/ORD-integration` | 0/11 | ORD-009/010/011 split mixed API/UI/job work; no implementation evidence | A-001 before ORD-011/008; dependencies not implemented |
 | CUS | feature | planned | `feature/CUS-integration` | 0/3 | DEC-008 splits BE/FE/INT; no implementation evidence | ORD read contract not implemented |
@@ -651,3 +651,11 @@ Front-end worktree `work/HOME-frontend` starts from frozen `55874d6`. The built 
 ## 2026-12-26 — HOME-003 frontend verification
 
 HOME-003 verified on `work/HOME-frontend` from `412a8ae`. Passed 7 focused frontend tests, 321 full unit tests, 10 disposable MySQL HTTP tests and live Chrome at 390, 768 and 1440 CSS px. Planned local commit subject `feat(HOME-003): build homepage administration`. HOME frontend is ready for integration and progress is 3/4.
+
+## 2026-12-26 — HOME frontend lane integration and HOME-004 closeout
+
+| ID | Kind | Status | Branch | Completed | Evidence | Next gate |
+|---|---|---|---|---|---|---|
+| HOME | feature | merge-ready | `feature/HOME-integration` | 4/4 | Local frontend merge `3d78112`; 321 unit, 134 MySQL integrations, 4 production-wiring, 27 focused HOME checks and live Chrome passed. | Explicit merge into main and the post-merge verification gate. |
+
+Planned completion subject `test(HOME-004): verify homepage limits and ordering`.

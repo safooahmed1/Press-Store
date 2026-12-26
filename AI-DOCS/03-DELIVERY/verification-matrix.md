@@ -1391,3 +1391,19 @@ With the fixture pool limited to two connections, simultaneous HOME and footer r
 | Repository | `npm run lint`, `npm run build`, original documentation validator and staged whitespace review | Passed. |
 
 Reported automated checks had zero failures, cancellations or skips. Full feature acceptance and lane integration remain with HOME-004.
+
+## 2026-12-26 — HOME frontend merge and HOME-004 verification
+
+**Scope:** local `feature/HOME-integration` after merging backend baseline `55874d6` and frontend tip `438da6d` at `3d78112`. The merge tree matched the frontend tip. HOME-004 extends the HOME-owned HTTP test with cross-feature CAT assertions. Production code and dependency contents were verified on the merged tree.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Post-merge unit | `npm run test` | 321 passed. |
+| Post-merge integration | Run all 18 sorted integration test files under `src`, `server/src` and `tests` via `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-concurrency=1` | 134 passed with disposable MySQL 8.4.13. |
+| Production wiring | `npm run test:production` | 4 passed using the existing Foundation fake database fixture. |
+| Focused HOME after cross-feature assertion | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-concurrency=1 server/src/features/homepage/services/homepage.test.js server/src/features/homepage/routes/homepage.integration.test.js src/features/homepage/public/homepage.component.test.js src/features/homepage/admin/homepage-admin.component.test.js` | 27 passed. Confirms the same purchasable summary in HOME and CAT, that unavailable selections remain privately selected but absent publicly, and that deleted entries are removed from CAT detail and public HOME. Existing coverage verifies 1–3 active slides, eight-item curation limit, authentication/Origin, validation, failure compensation, and numeric revision conflicts. |
+| Live public browser | Built app over loopback HTTPS, Chrome and disposable MySQL | Passed 503/retry, no-store projection, one and three slides, fixed section order and conditional banner, image loading, keyboard/touch controls, wraparound, focus and reduced motion at 390/768/1440 CSS px. Reviewed layout captures. |
+| Live cross-feature browser | Built app over loopback HTTPS, Chrome and disposable MySQL with real HOME, CAT, AUTH and SET handlers | Passed admin image upload and edits appearing on the public page, active-slide protection, banner and curated saves, CAT category/filter/detail/See More navigation, unavailable/deleted product transitions, SET footer data/privacy, expired/anonymous session, stale revision and reload, and responsive admin layout. Axe found zero WCAG A/AA violations in the sampled populated public and admin main regions. |
+| Repository | `npm run lint`, `npm run build`, original docs validator and staged whitespace check | Passed. |
+
+All reported automated suites had zero failures, cancellations, or skips. AC-HOME-001 and AC-HOME-002 passed locally. HOME is merge-ready; Hostinger and release verification remain separately owned.

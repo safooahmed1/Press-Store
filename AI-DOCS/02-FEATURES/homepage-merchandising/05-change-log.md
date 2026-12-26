@@ -29,3 +29,7 @@ Registered the root route through the HOME client manifest. The shared customer 
 ## 2026-12-26 — HOME-003 homepage administration
 
 Registered `/admin/homepage` through the HOME manifest. The existing admin shell hosts hero create, edit and delete, two banner slot editors, and paginated CAT selectors for both curated lists. Admin writes use the frozen API-HOME-002 transport and current versions. The UI displays image cleanup warnings, reloads after a conflict or uncertain write, and removes private content when access expires. Category management links to the CAT owner route. 7 focused frontend checks, 321 unit checks, 10 disposable MySQL HTTP checks, and live Chrome verification passed. Frontend lane is ready for explicitly authorized integration. HOME is 3/4 complete.
+
+## 2026-12-26 — HOME-004 integration acceptance
+
+Integrated `work/HOME-frontend` `438da6d` locally at `3d78112`. Verified the public and admin homepage together, including CAT product and category navigation, unavailable/deleted product handling, SET footer data, slide/image constraints, curation bounds and revision conflicts. Both HOME acceptance criteria passed. HOME is 4/4 and merge-ready on the integration branch.

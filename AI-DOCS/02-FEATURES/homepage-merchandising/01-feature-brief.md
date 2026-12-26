@@ -6,7 +6,7 @@
 - **Kind:** `business`
 - **Parent Feature:** `None`
 - **Owner:** `WS-HOME-BE`, `WS-HOME-FE`, `WS-HOME-INT`
-- **Status:** `in-progress`
+- **Status:** `merge-ready`
 
 ## 2. Summary
 
