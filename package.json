@@ -25,6 +25,7 @@
     "react-dom": "^19.2.8",
     "react-router-dom": "^7.18.5",
     "sharp": "0.35.5",
+    "swiper": "14.5.0",
     "zustand": "^5.0.16"
   },
   "devDependencies": {
