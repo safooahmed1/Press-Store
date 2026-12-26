@@ -28,7 +28,7 @@
 | SET-001 | REQ-SET-001/002/003 | AC-SET-001/002 | schema/API/projection tests | auth integration | response/privacy inspection | yes |
 | SET-002 | REQ-SET-001/002 | AC-SET-001 | form/conflict tests | build | mobile/keyboard form | yes |
 | SET-003 | REQ-SET-003/004 | AC-SET-002 | consumer/privacy tests | UI/ORD contract checks | log/response inspection | yes |
-| HOME-001 | REQ-HOME-002–005/007/009 | AC-HOME-002 | schema/API/limit tests | CAT/storage integration | admin invariant review | yes |
+| HOME-001 | REQ-HOME-002–005/007/009 | AC-HOME-001/002 (backend) | schema/API/limit tests | CAT/storage integration | admin invariant review | yes |
 | HOME-002 | REQ-FND-009, REQ-HOME-001/002/005/006/008/009 | AC-HOME-001 | public UI/carousel tests | build | section/viewport/a11y evidence | yes |
 | HOME-003 | REQ-HOME-003–007/009/010 | AC-HOME-002 | admin UI/form tests | HOME/CAT integration | responsive admin flow | yes |
 | HOME-004 | REQ-HOME-010 | AC-HOME-001/002 | full HOME regression | build | order/limit visual review | yes |
@@ -907,3 +907,17 @@ Banner tests create both fixed slots, show active text, disable either to null, 
 The user explicitly requested uploading SET and HOME to GitHub. HOME-DEC-003 authorizes one preservation checkpoint for HOME-001 and non-force push of work/HOME-backend to origin, separately from the other worktree. Planned subject: `chore(HOME-001): checkpoint verified homepage APIs`. HOME-001 remains formally blocked, feature 0/4; this does not accept or close the task. Original required docs validation remains BLOCKED / NOT RUN; all full feature/FE/INT/hosting/recovery/security/merge gates and unchecked acceptance boxes remain unchanged.
 
 Existing observed verification: 168 unit / 105 isolated integration, lint/build/diff passed, no failed/cancelled/skipped tests. No new code checks claimed during this docs/Git-only publication. Include only this task's source/tests/approved shared-owner amendments/docs. Preserve original CAT/AUTH and the other feature's work; no frontend, DB/env access, PR/merge/deployment or next task. The resulting checkpoint hash and observed push result are reported after execution rather than invented in a self-referencing follow-up commit. Earlier local/uncommitted/no-publication statements remain historical, superseded only for this authorized publication.
+
+## 2026-12-26 — HOME-001 backend closeout verification
+
+**Baseline and scope:** `work/HOME-backend`, published implementation checkpoint `2ef9a4e`, Node 24 and disposable MySQL 8.4.13. HOME-DEC-002/CAT-DEC-011 cover the CAT read and atomic selection command; FND storage and the AUTH admin guard remain the existing composition dependencies. The HOME-001 rerun covers the backend portions of AC-HOME-001 and AC-HOME-002. Feature-wide UI and live composition gates remain assigned to HOME-002–004.
+
+| Check | Command or procedure | Observed result |
+|---|---|---|
+| Focused HOME | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-concurrency=1 server/src/features/homepage/services/homepage.test.js server/src/features/homepage/routes/homepage.integration.test.js` | 15 passed, zero failed, cancelled or skipped |
+| Unit suite | `npm run test` | 168 passed, zero failed, cancelled or skipped |
+| Integration suite | Run all 14 `*.integration.test.js` files under `src`, `server/src` and `tests` with `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-concurrency=1`, passing the sorted paths as arguments | 105 passed, zero failed, cancelled or skipped |
+| Lint and build | `npm run lint`; `npm run build` | Both passed |
+| Original documentation validator | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Passed against the backend checkout |
+
+The source checkpoint already contains the additive HOME/CAT migrations, ordered public projection, admin session and origin checks, hero and banner invariants, image compensation, and revision-checked CAT curation. This closeout updates delivery evidence. When preparing the integration baseline, preserve the newer image transaction preservation hook present on `main`.
