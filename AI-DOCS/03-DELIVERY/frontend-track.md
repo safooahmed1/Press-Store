@@ -20,7 +20,7 @@ This is the Frontend developer entry point, not a duplicate specification. Canon
 
 | 2 | CAT | WS-CAT-FE | CAT-004–CAT-005 | UI shells; frozen CAT contracts | `work/CAT-frontend` | `src/features/catalog/**` | CAT-004/005 fixture-backed tasks complete; `ready-for-integration`; live integration open |
 | 3 | SET | WS-SET-FE | SET-002 | admin shell; frozen SET contract | `work/SET-frontend` | `src/features/settings/**` | SET-002 locally integrated at `b1dee8f`; post-merge frontend verification passed |
-| 4 | HOME | WS-HOME-FE | HOME-002–HOME-003 | UI shells; frozen HOME/CAT contracts | `work/HOME-frontend` | `src/features/homepage/**` | HOME-002 ready on the frozen integration baseline; awaiting implementation authorization. |
+| 4 | HOME | WS-HOME-FE | HOME-002–HOME-003 | UI shells; frozen HOME/CAT contracts | `work/HOME-frontend` | `src/features/homepage/**` | HOME-002 passed component and live browser verification; HOME-003 awaits authorization. |
 | 5 | CART | WS-CART-FE | CART-003 | UI shell; frozen CART/CAT contracts | `work/CART-frontend` | `src/features/cart/**` | planned; parallel-safe with HOME-FE |
 | 6 | ORD | WS-ORD-FE | ORD-004, ORD-007, ORD-010 | UI shells; frozen ORD contracts | `work/ORD-frontend` | `src/features/orders/**` | planned |
 | 7 | CUS | WS-CUS-FE | CUS-002 | admin shell; frozen CUS contract | `work/CUS-frontend` | `src/features/customers/**` | planned |

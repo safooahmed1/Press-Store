@@ -35,3 +35,9 @@
 - **Provenance:** The integration branch starts at `main` `a565581` and incorporates `work/HOME-backend` `6dfe599`. The existing HTTP contract and newest migrations, CAT tests, and image transaction preservation behavior are carried forward.
 - **Consumers:** HOME-002 consumes the public projection together with the existing CAT navigation contract and UI-003 shell. HOME-003 consumes the admin contract. This records the user's freeze instruction. Separate named frontend owner signoff has not been recorded.
 - **Next gate:** Use the frozen integration HEAD as the base of `work/HOME-frontend` when HOME-002 is authorized. UI and end-to-end HOME acceptance remain with HOME-002–004.
+
+## HOME-DEC-005 — Public carousel and empty section behavior
+
+- **Status:** Implemented for HOME-002, 2026-12-26.
+- **Decision:** Use the approved Swiper client dependency with manual controls and touch gestures. Keep focus on the controls, announce the current slide, and omit controls for a single slide. Manual navigation respects reduced motion. Empty product sections keep their headings and Shop links in the fixed sequence, and absent banners are omitted.
+- **Composition:** The HOME feature manifest registers only `/` for HOME-002. Reuse the shared customer shell and the current CAT list, detail and category filter routes. These presentation choices preserve the frozen API and catalog rules.

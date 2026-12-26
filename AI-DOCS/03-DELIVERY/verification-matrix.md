@@ -1362,3 +1362,18 @@ The source checkpoint already contains the additive HOME/CAT migrations, ordered
 | Repository | `npm run lint`, `npm run build`, original documentation validator and staged whitespace review | Passed |
 
 All reported suites had zero failures, cancellations or skips. Focused tests exercised the real HTTP API, protected admin flow, storage, public section ordering, CAT projections and curation. The existing CAT navigation and UI-003 shell are present on the frozen baseline. HOME-002 owns browser, responsive, carousel and UI acceptance for the public page; the approved Swiper package will be wired during that task.
+
+## 2026-12-26 — HOME-002 frontend and Swiper verification
+
+**Scope:** HOME-002 on `work/HOME-frontend` from frozen baseline `55874d6`. Evidence covers the frontend portion of AC-HOME-001.
+
+| Check | Procedure | Observed result |
+|---|---|---|
+| Focused component and API | `node --test --test-isolation=none src/features/homepage/public/homepage.component.test.js` | 5 passed with zero failed or skipped. Includes the root manifest, frozen request and response shape, bound and unsafe-data rejection, ordered sections and links, retry, empty and optional content, lazy images and axe rules in the DOM. |
+| Unit | `npm run test` | 314 passed with zero failed or skipped. |
+| Live Chrome and Swiper | Build with `npm run build`; run headless Chrome against loopback HTTPS on the actual Express app with freshly migrated disposable MySQL 8.4.13 and synthetic images | Verified the live 503 and retry to 200, no-store header, one-slide and three-slide modes, keyboard and touch navigation, wraparound, reduced-motion speed, inactive slide isolation and focus, stored images, nullable Banner 2, order and category route. Layout fits at 390, 768 and 1440 CSS px. |
+| Repository | `npm run lint`, `npm run build`, original documentation validator and staged whitespace review | Passed. |
+
+The verification uses synthetic campaign content in a disposable fixture. HOME-003 and HOME-004 acceptance remain separate.
+
+With the fixture pool limited to two connections, simultaneous HOME and footer reads could produce a transient 503. The shared query retry policy recovered to 200 in Chrome. An unconfigured homepage still showed the retry state after the bounded automatic retry.

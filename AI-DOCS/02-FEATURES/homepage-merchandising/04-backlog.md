@@ -9,7 +9,7 @@
 | Order | Task ID | Parent/Sub-feature | Workstream | Summary | Requirement IDs | Depends On | Owned Paths | Verification | Status | Branch | Commit Ref | Evidence |
 |---:|---|---|---|---|---|---|---|---|---|---|---|---|
 | 1 | HOME-001 | HOME/core-api | WS-HOME-BE | Add hero/banner schema, public/admin APIs, and CAT curation orchestration | REQ-HOME-002, REQ-HOME-003, REQ-HOME-004, REQ-HOME-005, REQ-HOME-007, REQ-HOME-009 | CAT-003 contract, FND-004, AUTH guard | `server/src/features/homepage/**` | migration/API/limit tests | `done` | `work/HOME-backend` | Implementation checkpoint `2ef9a4e`; closeout subject `docs(HOME-001): record verified homepage backend closeout` | 2026-12-26 verification matrix: 15 focused, 168 unit, 105 integration; lint, build and original docs validator passed. |
-| 2 | HOME-002 | HOME/public-ui | WS-HOME-FE | Build ordered responsive homepage with Swiper and catalog navigation | REQ-FND-009, REQ-HOME-001, REQ-HOME-002, REQ-HOME-005, REQ-HOME-006, REQ-HOME-008, REQ-HOME-009 | HOME-001, CAT-002, UI-003 | `src/features/homepage/public/**` | component/a11y/responsive tests | `not-started` | `work/HOME-frontend` | — | — |
+| 2 | HOME-002 | HOME/public-ui | WS-HOME-FE | Build ordered responsive homepage with Swiper and catalog navigation | REQ-FND-009, REQ-HOME-001, REQ-HOME-002, REQ-HOME-005, REQ-HOME-006, REQ-HOME-008, REQ-HOME-009 | HOME-001, CAT-002, UI-003 | `src/features/homepage/public/**`, HOME-owned client manifest and Swiper dependency entries | component/a11y/responsive tests | `done` | `work/HOME-frontend` | `feat(HOME-002): build the public homepage` | 5 component/API checks, 314 unit checks, and real Chrome/Swiper against the built app and disposable MySQL. See verification matrix for viewport and interaction evidence. |
 | 3 | HOME-003 | HOME/admin-ui | WS-HOME-FE | Build unified admin Homepage management area | REQ-HOME-003, REQ-HOME-004, REQ-HOME-005, REQ-HOME-006, REQ-HOME-007, REQ-HOME-009, REQ-HOME-010 | HOME-001, UI-004 | `src/features/homepage/admin/**` | admin UI/form tests | `not-started` | `work/HOME-frontend` | — | — |
 | 4 | HOME-004 | HOME/verification | WS-HOME-INT | Complete limits, ordering, CAT integration, security, and visual verification | REQ-HOME-010 | HOME-001–HOME-003 | HOME tests/docs | full homepage suite/build | `not-started` | `feature/HOME-integration` | — | — |
 
@@ -27,12 +27,12 @@ The ordered-task rows above and this lane summary are the canonical DEC-008 assi
 
 | Task ID | Blocker | Owner/Decision Needed | Next Action |
 |---|---|---|---|
-| None | HOME-002 dependencies verified on the frozen integration baseline. | HOME frontend owner | Use the integration HEAD to branch `work/HOME-frontend` when HOME-002 is authorized. |
+| None | HOME-002 verified on the frozen baseline. | HOME frontend owner | HOME-003 awaits implementation authorization. |
 
 ## Completion Summary
 
-- **Completed:** 1/4
-- **Next ready task:** HOME-002 (FE), with HOME-001, CAT-002, UI-003 and the API-HOME-001 freeze satisfied. Status remains `not-started`.
+- **Completed:** 2/4
+- **Next ready task:** HOME-003 (FE), with HOME-001, UI-004 and the API-HOME-002 freeze satisfied. Status remains `not-started`.
 - **Feature status:** `in-progress`
 
 ## 2026-11-06 — HOME-001 backend implementation
