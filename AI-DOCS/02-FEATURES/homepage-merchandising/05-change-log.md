@@ -25,3 +25,7 @@ The local integration branch combines main `a565581` with backend closeout `6dfe
 ## 2026-12-26 — HOME-002 public homepage
 
 Registered the root route through the HOME client manifest. The shared customer shell renders the frozen API-HOME-001 projection in order, with Swiper 14.5.0 for manual navigation, bounded curated grids, nullable red banners, filtered category links, and retry and empty states. 5 focused component/API tests, 314 unit tests, lint, build, documentation validation, and live Chrome verification passed. HOME is 2/4 complete. HOME-004 still owns full live feature acceptance.
+
+## 2026-12-26 — HOME-003 homepage administration
+
+Registered `/admin/homepage` through the HOME manifest. The existing admin shell hosts hero create, edit and delete, two banner slot editors, and paginated CAT selectors for both curated lists. Admin writes use the frozen API-HOME-002 transport and current versions. The UI displays image cleanup warnings, reloads after a conflict or uncertain write, and removes private content when access expires. Category management links to the CAT owner route. 7 focused frontend checks, 321 unit checks, 10 disposable MySQL HTTP checks, and live Chrome verification passed. Frontend lane is ready for explicitly authorized integration. HOME is 3/4 complete.

@@ -1377,3 +1377,17 @@ All reported suites had zero failures, cancellations or skips. Focused tests exe
 The verification uses synthetic campaign content in a disposable fixture. HOME-003 and HOME-004 acceptance remain separate.
 
 With the fixture pool limited to two connections, simultaneous HOME and footer reads could produce a transient 503. The shared query retry policy recovered to 200 in Chrome. An unconfigured homepage still showed the retry state after the bounded automatic retry.
+
+## 2026-12-26 — HOME-003 admin interface verification
+
+**Scope:** HOME-003 on `work/HOME-frontend` from `412a8ae`, against the frozen API-HOME-002 baseline. Evidence covers the frontend and its HTTP composition for AC-HOME-002.
+
+| Check | Procedure | Observed result |
+|---|---|---|
+| Focused frontend | `node --test --test-isolation=none src/features/homepage/admin/homepage-admin.component.test.js` | 7 passed. Covers API payloads, form validation and numeric versions, hero CRUD and image warnings, two fixed banner slots, bounded CAT selection across pages and shared revision, access states, retry, and the category owner link. Includes DOM accessibility checks. |
+| Full unit | `npm run test` | 321 passed. |
+| HOME HTTP | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test --test-concurrency=1 server/src/features/homepage/routes/homepage.integration.test.js` | 10 passed against disposable MySQL 8.4.13. |
+| Live browser | Built app on loopback HTTPS in headless Chrome, real Express API, newly migrated disposable MySQL | Verified anonymous and expired access, image upload, versioned hero update, last-active rejection, banner setup, CAT selection, stale revision/reload, and layout at 390, 768 and 1440 CSS px. |
+| Repository | `npm run lint`, `npm run build`, original documentation validator and staged whitespace review | Passed. |
+
+Reported automated checks had zero failures, cancellations or skips. Full feature acceptance and lane integration remain with HOME-004.

@@ -41,3 +41,9 @@
 - **Status:** Implemented for HOME-002, 2026-12-26.
 - **Decision:** Use the approved Swiper client dependency with manual controls and touch gestures. Keep focus on the controls, announce the current slide, and omit controls for a single slide. Manual navigation respects reduced motion. Empty product sections keep their headings and Shop links in the fixed sequence, and absent banners are omitted.
 - **Composition:** The HOME feature manifest registers only `/` for HOME-002. Reuse the shared customer shell and the current CAT list, detail and category filter routes. These presentation choices preserve the frozen API and catalog rules.
+
+## HOME-DEC-006 — Homepage administration interaction
+
+- **Status:** Implemented for HOME-003, 2026-12-26.
+- **Decision:** Register the protected HOME route through the feature manifest and use the shared AdminLayout. Keep one editor open at a time. Reveal a reload action on stale or uncertain writes, with an explicit label when reloading discards the draft.
+- **Ownership:** Use the paginated CAT product list to choose products. CAT continues to own product and category management. The admin UI uses the frozen API-HOME-002 versions, media and error semantics.

@@ -59,7 +59,7 @@ function show(load) {
 }
 
 test('homepage manifest and API use the public root and frozen request envelope', async () => {
-  assert.deepEqual(feature.routes.map(({ path }) => path), ['/'])
+  assert.equal(feature.routes.filter(({ path }) => path === '/').length, 1)
   const signal = new AbortController().signal
   const response = await loadHomepage(signal, {
     get: async (path, options) => {
