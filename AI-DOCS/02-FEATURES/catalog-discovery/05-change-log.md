@@ -88,3 +88,7 @@ Merged CAT integration `d57a3c7` into `main` at `d0f456c` under user authorizati
 Preserved main's complete lockfile metadata and all CAT migrations. Full local unit,
 integration, production-wiring and Chrome checks passed on the merge result. See the
 delivery verification matrix. Planned merge subject `merge(CAT): integrate verified catalog`.
+
+## 2026-11-06 — Approved HOME consumer amendment
+
+CAT-DEC-011 adds bounded READ-CAT-002 projections and atomic globally versioned selection replacement under existing lock, with additive cat_005 revision and coordinated legacy flag writers. Reuses already approved CAT-DEC-009 route scoping/fixture prefix, extends migration discovery regression expectation. No HOME direct CAT writes, old SQL edits, dependencies, frontend or publication. Evidence is HOME-001 verification appendix; original CAT worktree/acceptance closeout remains separate and unchanged.

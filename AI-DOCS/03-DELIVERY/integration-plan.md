@@ -171,3 +171,15 @@ prop, and the UI-owned shell passes that prop through to CustomerFooter without 
 API-SET-002. The bounded composition requires connecting that projection at the shared
 customer shell, with coverage of configured optional links and unavailable contact data.
 The frozen API and public DTO already support the required behavior.
+
+## 2026-11-06 — HOME-001 CAT owner/consumer handoff
+
+HOME-DEC-002/CAT-DEC-011 define ordered public content, nullable banner1/banner2, internal CTA whitelist, bounded CAT reads and atomic global-revision selection replacement. Canonical contracts HOME §14 / CAT §17; A-014 details bounds. No frontend source, full frozen owner/fixture acknowledgement, real UI/browser/carousel/consumer integration or full HOME-004 acceptance claimed. SET source is not in this HOME branch; final verification covers all source present on the approved CAT-derived HOME baseline. Global FND migration ordering remains unchanged; deployment across later feature prefixes/partially applied DDL needs its existing separately approved operational process, not history edits or automatic retries.
+
+## 2026-12-26 — HOME backend integration and frontend handoff
+
+HOME-DEC-004 records the freeze of API-HOME-001/002 in the owner contract. HOME-001, CAT-002 and UI-003 are done and their implementations are available in the integration baseline. CAT-DEC-011 and CAT §17 document the CAT projection and atomic revision command. Use the frozen integration HEAD for `work/HOME-frontend` on authorization. HOME-004 owns live frontend composition and complete feature acceptance.
+
+## 2026-12-26 — HOME frontend integration and feature acceptance
+
+Frontend tip `438da6d` is integrated locally at `3d78112`. HOME-004 verified both acceptance criteria with the real HOME/CAT/AUTH/SET composition. HOME is 4/4 and merge-ready. Main merge requires explicit authorization.
