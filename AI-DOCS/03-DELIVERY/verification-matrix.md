@@ -1419,3 +1419,30 @@ fixture customer. Rerunning that case alone with
 server passed. The combined fixture's interaction with the AUTH limit remains relevant
 when composing the full CART integration suite. The original documentation validator
 and `git diff --check` passed on the freeze change.
+
+## 2026-12-27 — CART-003 frontend verification
+
+| Check | Procedure and observed result |
+|---|---|
+| CART frontend cases | Five tests cover mutation request bodies, version-conflict recovery, unavailable items, confirmation, session expiry, loading and retry, clear, and the exported handler with a test consumer under APP-FND-001. |
+| Unit and component regression | `npm run test` on Node 24.24.0 passed 326 tests with zero failures or skips. |
+| Lint and build | `npm run lint` and `npm run build` passed on Node 24.24.0. |
+| Responsive and keyboard | Built route on a temporary fixture HTTP server in Chrome. At 375, 768 and 1440px it had no horizontal overflow. The summary stacked at the first two sizes. Enter opened the remove dialog, Tab reached confirmation, and Escape returned focus to the trigger. |
+| Outstanding closeout | Mount the CART-owned handler through the separate FND task and verify the first add directly from Product Details. Full live CART integration remains CART-004. |
+
+The UI uses the server projection for price, quantity and availability. The checkout
+control links to the ORD route when it is registered and the cart is eligible.
+
+## 2026-12-27 — CART-003 closeout after FND registration
+
+| Check | Observed result |
+|---|---|
+| Foundation registration | FND-001 follow-up `a1bd92f`. Twelve focused discovery, action lifecycle and routing tests passed. |
+| Frontend and regression | `npm run test -- cart` reported 54 passes and `npm run test` passed 327 tests on Node 24.24.0. Lint, production build and documentation validator passed. |
+| First live add | Built frontend in Chrome, same-origin loopback proxy to real Express in test mode and freshly migrated disposable MySQL 8.4.11. CAT admin endpoints created the synthetic product. AUTH registered the customer and Chrome used the resulting session cookie. |
+| Direct product entry | Opened the product URL directly. No CART request preceded the selection of Black, size M and activation of Add to cart. GET of the current cart followed by POST of the versioned item both succeeded while the browser was still on Product Details. The page announced success. |
+| Cart readback | Followed View cart. Verified the variant, quantity 1 and EGP 87.51 after the cart GET. Closed the app, browser and test database. |
+| Remaining feature gate | CART-004 owns full INT acceptance, including persistence, isolation, stale-variant and concurrency scenarios in the integration composition. |
+
+Planned local subject `feat(CART-003): build cart experience`. The responsive and
+keyboard results above are fixture-backed. First-add evidence uses the real API.

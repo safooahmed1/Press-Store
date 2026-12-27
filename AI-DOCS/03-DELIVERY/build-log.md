@@ -667,3 +667,11 @@ The CART-DEC-009 documentation commit pins the local integration baseline from
 on a frontend branch from this baseline. Production action registration remains an
 FND deliverable required for CART-003 closeout. See the verification matrix for the
 contract test results and AUTH fixture limit.
+
+## 2026-12-27 — CART-003 frontend verification
+
+On `work/CART-frontend` from `cbcdc37`, the cart route and add-action adapter pass frontend checks. CART-003 remains in progress pending FND registration and verification of first add directly from Product Details.
+
+## 2026-12-27 — CART-003 closeout
+
+CART-003 passed the live first-add check with FND registration `a1bd92f` and the full Node 24 test suite. Planned local subject `feat(CART-003): build cart experience`. CART-004 remains open.
