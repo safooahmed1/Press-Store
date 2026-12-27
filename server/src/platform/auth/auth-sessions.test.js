@@ -54,6 +54,29 @@ describe('auth session lifecycle', () => {
     assert.equal(await context.service.find(customer.token, 'customer'), null)
   })
 
+  it('checks admin ownership and expiry under lock using only a digest', async () => {
+    const calls = []
+    const token = randomBytes(32).toString('base64url')
+    const repository = createSessionRepository({ async query(sql, values) {
+      calls.push({ sql, values })
+      return sql.startsWith('DELETE') ? { affectedRows: 1 } : [{ admin_id: '1' }]
+    } })
+    const service = createSessionService({ repository })
+    assert.equal(await service.lockActiveAdminSession('invalid', '1'), false)
+    assert.equal(await service.lockActiveAdminSession(token, '1'), true)
+    await repository.revokeAdminSessions('1')
+    assert.equal(calls.length, 3)
+    const digest = createHash('sha256').update(token, 'ascii').digest()
+    for (const call of calls.slice(0, 2)) {
+      assert.match(call.sql, /actor_type = 'admin' AND admin_id = \?/)
+      assert.match(call.sql, /FOR UPDATE$/)
+      assert.deepEqual(call.values, [digest, '1'])
+    }
+    assert.match(calls[1].sql, /expires_at > UTC_TIMESTAMP/)
+    assert.doesNotMatch(calls[0].sql, /expires_at/)
+    assert.match(calls[2].sql, /WHERE admin_id = \? AND actor_type = 'admin'/)
+  })
+
   it('rotates the previous session, keeps unrelated sessions and makes logout idempotent', async () => {
     const { service } = fixture()
     const first = await service.create({ actorType: 'customer', actorId: '5' })

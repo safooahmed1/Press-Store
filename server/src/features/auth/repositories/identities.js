@@ -5,6 +5,16 @@ function customerSummary(row) {
     lastName: row.last_name, phone: row.phone } : null
 }
 
+function adminCredentials(row) {
+  return row ? { adminId: row.admin_id, phone: row.phone,
+    passwordHash: row.password_hash, revision: row.credential_revision } : null
+}
+
+const adminCredentialColumns = `admin_id, phone, password_hash,
+  DATE_FORMAT(updated_at, '%Y-%m-%d %H:%i:%s.%f') AS credential_revision`
+// Distinguish a phone changed away and back while an earlier login was verifying.
+const nextCredentialRevision = 'GREATEST(UTC_TIMESTAMP(6), updated_at + INTERVAL 1 MICROSECOND)'
+
 async function countCustomers(database) {
   const [{ total }] = await database.query('SELECT COUNT(*) AS total FROM customers')
   return Number(total)
@@ -39,9 +49,24 @@ export function createIdentityRepository(database) {
       return row ? { ...customerSummary(row), passwordHash: row.password_hash } : null
     },
     async findAdminCredentials(phone) {
-      const [row] = await database.query(`SELECT admin_id, password_hash FROM admins
-        WHERE admin_id = 1 AND phone = ?`, [normalizePhone(phone)])
-      return row ? { adminId: row.admin_id, passwordHash: row.password_hash } : null
+      const [row] = await database.query(`SELECT ${adminCredentialColumns} FROM admins
+        WHERE phone = ? AND admin_id = 1`, [normalizePhone(phone)])
+      return adminCredentials(row)
+    },
+    async readAdminCredentials(adminId, { lock = false } = {}) {
+      const [row] = await database.query(`SELECT ${adminCredentialColumns} FROM admins
+        WHERE admin_id = ?${lock ? ' FOR UPDATE' : ''}`, [adminId])
+      return adminCredentials(row)
+    },
+    async changeAdminPhone(adminId, phone) {
+      const result = await database.query(`UPDATE admins SET phone = ?,
+        updated_at = ${nextCredentialRevision} WHERE admin_id = ?`, [phone, adminId])
+      if (result.affectedRows !== 1) throw new Error('Administrator update failed')
+    },
+    async changeAdminPassword(adminId, passwordHash) {
+      const result = await database.query(`UPDATE admins SET password_hash = ?,
+        updated_at = ${nextCredentialRevision} WHERE admin_id = ?`, [passwordHash, adminId])
+      if (result.affectedRows !== 1) throw new Error('Administrator update failed')
     },
     async readCustomerSummary(customerId) {
       // IDs are strings because DB-FND-001 preserves BIGINT precision.

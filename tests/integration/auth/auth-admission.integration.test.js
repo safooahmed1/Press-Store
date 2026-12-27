@@ -35,7 +35,12 @@ async function setup(t, { production = false, authenticated = false, maxKeys, cl
       }
       if (/FROM customers WHERE phone/.test(sql)) return customers.filter((row) => row.phone === values[0])
       if (/FROM customers WHERE customer_id/.test(sql)) return customers.filter((row) => row.customer_id === values[0])
-      if (/FROM admins/.test(sql)) return values[0] === input.phone.replace(/^0/, '+20') ? [{ admin_id: '1', password_hash: encoded }] : []
+      if (/FROM admins/.test(sql)) {
+        const phone = input.phone.replace(/^0/, '+20')
+        const expected = /WHERE admin_id/.test(sql) ? '1' : phone
+        return values[0] === expected ? [{ admin_id: '1', phone, password_hash: encoded,
+          credential_revision: '2026-01-01 00:00:00.000000' }] : []
+      }
       if (/DELETE FROM sessions/.test(sql)) {
         writes.push(sql)
         const key = values[0].toString('hex'), entry = sessions.get(key)
@@ -81,6 +86,28 @@ async function limited(response, maximum) {
 }
 
 describe('SEC-01 offline HTTP admission (no MySQL)', () => {
+  it('charges both account changes to the stored admin phone despite new phones and spoofed forwarding', async (t) => {
+    const app = await setup(t, { authenticated: true })
+    const login = await app.request(adminLogin)
+    assert.equal(login.status, 200)
+    const cookie = login.headers.get('set-cookie').split(';')[0]
+    for (let attempt = 0; attempt < 10; attempt++) {
+      const isPhone = attempt % 2 === 0
+      const response = await fetch(app.origin + '/api/v1/auth/admin/account/' + (isPhone ? 'phone' : 'password'), {
+        method: 'PATCH', headers: { Origin: app.origin, 'Content-Type': 'application/json',
+          Cookie: cookie, 'X-Forwarded-For': '192.0.2.' + (attempt + 1) },
+        body: JSON.stringify({ currentPassword: 'synthetic incorrect password',
+          ...(isPhone ? { newPhone: '+20111234567' + attempt } : { newPassword: password }) }),
+      })
+      if (attempt === 9) await limited(response, 900)
+      else {
+        assert.equal(response.status, 401)
+        assert.equal((await response.json()).error.code, 'INVALID_CREDENTIALS')
+      }
+    }
+    assert.equal(app.sessions.size, 1)
+  })
+
   it('shares normalized identity across local/+20 input, isolates roles, and charges storage failures', async (t) => {
     const app = await setup(t)
     for (const path of [customerLogin, adminLogin]) {

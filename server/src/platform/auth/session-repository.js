@@ -31,16 +31,37 @@ export function createSessionRepository(database) {
           actorType === 'admin' ? actorId : null, expiresAt, now, now])
       })
     },
-    async findActive(sessionHash, actorType, now) {
-      return database.transaction(async (tx) => {
-        await tx.query(`UPDATE sessions SET last_seen_at = GREATEST(last_seen_at, ?)
-          WHERE session_id_hash = ? AND actor_type = ? AND expires_at > ?`,
-        [now, sessionHash, actorType, now])
-        const [row] = await tx.query(`SELECT actor_type, customer_id, admin_id FROM sessions
-          WHERE session_id_hash = ? AND actor_type = ? AND expires_at > ?`, [sessionHash, actorType, now])
+    async findActive(sessionHash, actorType, now, { touch = true } = {}) {
+      const key = [sessionHash, actorType, now]
+      async function read(handle) {
+        const [row] = await handle.query(`SELECT actor_type, customer_id, admin_id FROM sessions
+          WHERE session_id_hash = ? AND actor_type = ? AND expires_at > ?`, key)
         return row ? { actorType: row.actor_type,
           actorId: row.actor_type === 'customer' ? row.customer_id : row.admin_id } : null
+      }
+      if (!touch) return read(database)
+      return database.transaction(async (tx) => {
+        await tx.query(`UPDATE sessions SET last_seen_at = GREATEST(last_seen_at, ?)
+          WHERE session_id_hash = ? AND actor_type = ? AND expires_at > ?`, [now, ...key])
+        return read(tx)
       })
+    },
+    // The caller holds the administrator row lock and supplies the same transaction.
+    async lockActiveAdminSession(sessionHash, adminId) {
+      const key = [sessionHash, adminId]
+      const [session] = await database.query(`SELECT admin_id FROM sessions
+        WHERE session_id_hash = ? AND actor_type = 'admin' AND admin_id = ? FOR UPDATE`, key)
+      if (!session) return false
+      // Sample time in a separate statement, after any wait for the session lock.
+      const [active] = await database.query(`SELECT admin_id FROM sessions
+        WHERE session_id_hash = ? AND actor_type = 'admin' AND admin_id = ?
+        AND expires_at > UTC_TIMESTAMP(6) FOR UPDATE`, key)
+      return Boolean(active)
+    },
+    async revokeAdminSessions(adminId) {
+      const result = await database.query(`DELETE FROM sessions
+        WHERE admin_id = ? AND actor_type = 'admin'`, [adminId])
+      if (result.affectedRows < 1) throw new Error('Administrator session revocation failed')
     },
     async revoke(sessionHash, actorType) {
       await database.query('DELETE FROM sessions WHERE session_id_hash = ? AND actor_type = ?',

@@ -22,14 +22,18 @@ export function createSessionService({ repository, clock = () => new Date() }) {
         previousHash: isSessionToken(previousToken) ? digest(previousToken) : null })
       return { token, expiresAt }
     },
-    async find(token, actorType) {
+    async find(token, actorType, options) {
       validateActorType(actorType)
       if (!isSessionToken(token)) return null
-      const actor = await repository.findActive(digest(token), actorType, time())
+      const actor = await repository.findActive(digest(token), actorType, time(), options)
       if (!actor) return null
       validateActor(actor.actorType, actor.actorId)
       if (actor.actorType !== actorType) throw new Error('Session scope mismatch')
       return { actorType: actor.actorType, actorId: actor.actorId }
+    },
+    async lockActiveAdminSession(token, adminId) {
+      validateActor('admin', adminId)
+      return isSessionToken(token) && await repository.lockActiveAdminSession(digest(token), adminId)
     },
     async revoke(token, actorType) {
       validateActorType(actorType)
