@@ -75,6 +75,8 @@ None.
 |---|---|---|---|---|---|
 | NAV-ADM-001 | Admin navigation manifest | fixed path/label/icon entries plus logout action | current/nested/mobile | UI-UI-004, all admin pages | current-page semantics, keyboard ordering |
 
+Under DEC-009, ADM-001 includes an **Account settings** link to the protected AUTH page at `/admin/account` in NAV-ADM-001. AUTH owns the forms and API-AUTH-003.
+
 ## 7. Permissions and Security
 
 All dashboard/navigation session data is admin-only. Logout uses API-AUTH-002. Client route hiding never replaces API guard.

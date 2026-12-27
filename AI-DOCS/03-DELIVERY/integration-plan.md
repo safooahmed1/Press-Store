@@ -31,6 +31,7 @@ Merge owner contracts before consumers, never redefine an interface, preserve ta
 | UI-UI-001–UI-UI-004 | UI | all client features | UI contracts | breaking props/tokens require visual/a11y consumer updates |
 | UI-UI-005 | UI | all client features | UI contracts §6 | token names/values and breakpoint changes require visual regression review |
 | API-AUTH-001/002, AUTH-AUTH-001/002, READ-AUTH-001 | AUTH | customer/admin features | AUTH contracts | auth/security changes require critical user approval |
+| API-AUTH-003 | AUTH | AUTH account page | [AUTH technical contracts](../02-FEATURES/identity-accounts/03-technical-contracts.md) | Additive account API. AUTH-012 verifies the live flows through the ADM-001 link. |
 | API-CAT-001/002, READ-CAT-001/002/003, CMD-CAT-001, UI-CAT-001 | CAT | HOME, CART, ORD, ADM | CAT contracts | money/availability/curation/intent changes require consumer integration |
 | API-SET-001/002, READ-SET-001/002 | SET | UI, ORD | SET contracts | projection privacy must never broaden silently |
 | API-HOME-001/002 | HOME | HOME UIs | HOME contracts | limits/order changes require scope approval |

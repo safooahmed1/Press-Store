@@ -59,6 +59,9 @@
 | REQ-AUTH-012 | User decision 2026-10-18 | security | Authentication uses MySQL-backed sessions in Secure HttpOnly cookies. | AUTH | AUTH-001, AUTH-002, AUTH-003 | planned |
 | REQ-AUTH-013 | User decision 2026-10-18 | security | The single admin is provisioned from protected environment input and has no public registration route. | AUTH | AUTH-003 | planned |
 | REQ-AUTH-014 | §35 Security Basics | security | Authentication endpoints receive abuse controls and credentials are handled securely. | AUTH | AUTH-005 | planned |
+| REQ-AUTH-015 | User decision DEC-009 | functional | Display the current administrator login phone from the protected dashboard. | AUTH | AUTH-006, AUTH-011, AUTH-012 | planned |
+| REQ-AUTH-016 | User decision DEC-009 | functional | Change the login phone after current-password verification under the session and concurrency rules of API-AUTH-003. | AUTH | AUTH-006, AUTH-011, AUTH-012 | planned |
+| REQ-AUTH-017 | User decision DEC-009 | functional | Change the password after current-password verification and form confirmation under the same API-AUTH-003 rules. | AUTH | AUTH-006, AUTH-011, AUTH-012 | planned |
 | REQ-CAT-001 | §8.1 Product Information | data | A product stores name, brand, category, description, base price, discount percentage, images, flags, and available variants. | CAT | CAT-001, CAT-003 | planned |
 | REQ-CAT-002 | §8.2 Product Images | data | Every product has one main image and zero to three additional images. | CAT | CAT-001, CAT-003 | planned |
 | REQ-CAT-003 | §8.3 Product Variants | data | Product variants represent available color/size combinations without numeric stock quantities. | CAT | CAT-001 | planned |
@@ -162,3 +165,5 @@
 | Requirements with exactly one owner | 145 |
 | Requirements mapped to one or more tasks | 145 |
 | Initial status `planned` | 145 |
+
+DEC-009 adds three planned AUTH requirements to the 145 baseline entries above, bringing the total to 148.

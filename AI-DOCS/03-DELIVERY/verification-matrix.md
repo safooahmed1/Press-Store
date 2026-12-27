@@ -1298,3 +1298,7 @@ Existing production server code, dependency manifests and migration SQL were pre
 | Repository | Lint, build, prescribed docs validator and whitespace checks | Passed. |
 
 Hosted deployment and data migration acceptance remain separate.
+
+## Administrator account settings
+
+AUTH-011 verifies the account forms, API responses and sign-in recovery with contract fixtures. AUTH-012 verifies AC-AUTH-004 through AC-AUTH-008 with the live API, browser and isolated database. Both checks are planned. See the [AUTH acceptance criteria](../02-FEATURES/identity-accounts/02-acceptance-criteria.md).

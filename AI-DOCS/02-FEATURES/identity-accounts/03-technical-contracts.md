@@ -20,6 +20,7 @@
 |---|---|---|---|---|
 | API-AUTH-001 | API | Customer register/login/logout/current account | customer UI, CART, ORD | §3 |
 | API-AUTH-002 | API | Admin login/logout/current session | admin shell/features | §3 |
+| API-AUTH-003 | API | Administrator account settings | AUTH account page | Administrator account settings below |
 | AUTH-AUTH-001 | service | Require customer and derive customer ID | CART, ORD | §7 |
 | AUTH-AUTH-002 | service | Require admin | CAT, HOME, ORD, CUS, SET, ADM | §7 |
 | READ-AUTH-001 | service | Read safe customer summary by ID | ORD, CUS | §4 |
@@ -182,3 +183,19 @@ is idempotent and scoped. Rate limiting and reusable guards remain AUTH-005, not
 ## 2026-11-04 — CAT-003 fixed guard consumer handoff
 
 Under user-approved CAT-DEC-006, the existing AUTH-005 fixed-scope guard and its regression test are copied unchanged into the CAT development branch; original AUTH working files are untouched. createAuthGuards({sessions,cookies}) exposes requireAdmin/requireCustomer Express middleware. Matching scoped session is authoritative and wins when both valid cookies exist; an opposite-scope-only valid cookie is 403, no valid authentication is 401, storage errors fail closed. req.auth is a frozen actor derived only from the session. CAT also reuses the existing exported mutationBoundary from AUTH customer-routes for the unchanged Origin policy. No cookie/password/session policy or full AUTH-005 security/abuse gate is changed or newly claimed passed by this consumer handoff.
+
+## API-AUTH-003 — Administrator account settings
+
+Use the existing admin guard and fixed permission `admin:account:manage`. Derive the administrator from the session. Use the existing private-response, JSON validation, origin/CSRF and credential abuse controls. API-AUTH-002 retains its adminId-only session response.
+
+| Method and path | Request | Success (HTTP 200) |
+|---|---|---|
+| GET `/api/v1/auth/admin/account` | No body | `{"data":{"admin":{"adminId":"1","phone":"<canonical Egyptian phone>"}}}` |
+| PATCH `/api/v1/auth/admin/account/phone` | `{currentPassword, newPhone}` | `{"data":{"reauthenticationRequired":true}}` |
+| PATCH `/api/v1/auth/admin/account/password` | `{currentPassword, newPassword}` | `{"data":{"reauthenticationRequired":true}}` |
+
+Both PATCH bodies accept only the two listed string fields. Verify the current password with the existing password service. Normalize the phone under A-005 and apply AUTH-DEC-003 to validate and hash the replacement password. Update only the selected credential on the existing singleton row. Return existing safe errors for invalid fields (422), wrong current password (401 INVALID_CREDENTIALS), missing or expired admin authentication (401 AUTH_REQUIRED), and customer-only access or rejected origin (403 FORBIDDEN). A rejected change leaves credentials and sessions intact.
+
+Use the existing database transaction boundary to serialize credential changes and admin login against the same administrator row. Before writing, confirm the initiating session is still valid and the credentials being relied on are still current under that serialization. Change the credential and revoke all sessions for that admin in one transaction. Clear the admin cookie only after commit. Preserve customer sessions and cookies. A competing change using the revoked session must fail. A login verified before a change must either create its session before revocation or fail revalidation before creating a session.
+
+The AUTH page at `/admin/account` reads the phone on entry and submits each form to its corresponding endpoint. Check password confirmation locally and omit it from the request. Show loading, field validation, pending and safe error states. Keep wrong-password feedback on the form. On successful change or session expiry, clear secret inputs and private admin state and offer fresh sign-in at `/admin/login`, including when a customer cookie remains valid.

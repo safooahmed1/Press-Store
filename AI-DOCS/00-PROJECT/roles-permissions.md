@@ -25,6 +25,7 @@ Permission keys are fixed code contracts, not configurable RBAC.
 | `admin:customers:read` | Read customer directory/detail projections | CUS |
 | `admin:settings:manage` | Manage store and payment settings | SET |
 | `admin:dashboard:read` | Read lightweight dashboard metrics | ADM |
+| `admin:account:manage` | View own login phone and change own credentials | AUTH |
 
 ## 3. Permission Matrix
 
@@ -41,6 +42,7 @@ Permission keys are fixed code contracts, not configurable RBAC.
 | `admin:customers:read` | no | yes | no | Read-only projection |
 | `admin:settings:manage` | no | yes | no | Payment values never appear in logs |
 | `admin:dashboard:read` | no | yes | no | Aggregates only; no analytics expansion |
+| `admin:account:manage` | no | yes | no | Admin session required. Verify current password for either change. |
 
 ## 4. Enforcement Rules
 
