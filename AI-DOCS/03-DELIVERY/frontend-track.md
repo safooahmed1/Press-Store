@@ -37,3 +37,7 @@ Only the INT workstream may prove that the real API replaces the fixture success
 ## 5. Work-in-Progress Limit
 
 One FE task may be `in-progress` per developer. Finished work waiting for integration is not reopened casually; contract changes return through the documented owner/change gate.
+
+## Administrator account settings
+
+AUTH-011 is the planned AUTH frontend task under DEC-009. See the [AUTH backlog](../02-FEATURES/identity-accounts/04-backlog.md#administrator-account-settings) for dependencies and verification.

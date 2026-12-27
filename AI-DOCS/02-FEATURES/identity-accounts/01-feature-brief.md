@@ -31,6 +31,9 @@ Customer, Admin, and Anonymous visitors entering authentication flows.
 | REQ-AUTH-010, REQ-AUTH-011 | Password hashing and logout | §29, §35 |
 | REQ-AUTH-012, REQ-AUTH-013 | Secure database sessions and protected admin bootstrap | User decision |
 | REQ-AUTH-014 | Authentication abuse controls | §35 |
+| REQ-AUTH-015 | Display the current administrator login phone | DEC-009 |
+| REQ-AUTH-016 | Change the administrator login phone | DEC-009 |
+| REQ-AUTH-017 | Change the administrator password | DEC-009 |
 | REQ-SCOPE-002 | No multiple admins or role system | §2, §37 |
 
 ## 6. In Scope
@@ -95,3 +98,7 @@ FND database/HTTP/config contracts and UI form/shell state contracts.
 ## 13. Assumptions and TODOs
 
 > **CONFIRMED A-005 — 2026-10-31:** customer and admin forms accept Egyptian local `01xxxxxxxxx` and `+201xxxxxxxxx` input, normalize to unique `+20` E.164, and do not support non-Egyptian numbers in V1.
+
+## Administrator account settings
+
+Under DEC-009 the signed-in administrator opens Account settings from the dashboard to see their current login phone. Separate forms change the phone or password. Each requires the current password. The password form also requires matching confirmation. After either change the administrator signs in again with the updated credentials. Customer sessions continue.

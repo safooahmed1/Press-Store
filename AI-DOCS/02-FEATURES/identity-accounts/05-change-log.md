@@ -162,3 +162,11 @@ Merged verified AUTH integration `f0b7d80` into main `6e5cbbf` after user author
 ## 2026-11-04 — CAT-003 guard consumer handoff
 
 CAT-DEC-006 approves transfer of the existing unmodified fixed-scope AUTH guard/test into work/CAT-backend, with SHA-256 equality observed against original AUTH files. CAT consumes existing cookie/session factories and Origin boundary. No original AUTH checkout edit, auth policy change, task acceptance change or full AUTH-005 merge/security completion claim.
+
+## Administrator account settings plan
+
+DEC-009 records the approved documentation scope. AUTH-006, AUTH-011 and AUTH-012 cover the API, dashboard account page and integration verification. Implementation and acceptance checks are pending.
+
+Documentation review confirmed the three task mappings and API operations. The prescribed documentation validator could not run because its script is missing from the configured path.
+
+API-AUTH-003 contract freeze on `feature/AUTH-integration`. The standalone `prd-to-ai-project/scripts/validate_project_docs.py` from the supplied archive reported 11 missing references before correction and passed with exit 0 after correction. AUTH-006, AUTH-011 and AUTH-012 remain `not-started`.

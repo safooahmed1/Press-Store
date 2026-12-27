@@ -62,3 +62,11 @@ Forms expose labels, field errors, focus placement, pending state, keyboard subm
 | Lint/build | `npm run lint && npm run build` | yes | Exit 0 |
 
 The 2026-12-23 AUTH-005 closeout in the delivery verification matrix records the local acceptance evidence for all three criteria and the isolated consumer regression.
+
+## Administrator account settings (planned)
+
+- [ ] **AC-AUTH-004** (REQ-AUTH-015). From the signed-in dashboard, open Account settings and display the stored canonical phone. Reject anonymous and customer-only API access.
+- [ ] **AC-AUTH-005** (REQ-AUTH-016). Submit the phone form with the current password. Confirm the new normalized phone works with the existing password and the old phone fails.
+- [ ] **AC-AUTH-006** (REQ-AUTH-017). Reject a confirmation mismatch before sending the password form. After a valid change, the same phone works with the new password and the old password fails.
+- [ ] **AC-AUTH-007** (REQ-AUTH-016, REQ-AUTH-017). For each form, reject invalid input and an incorrect current password without changing credentials or sessions. On success reject both the initiating session and a second admin session, preserve a customer session, and allow fresh admin sign-in with the customer cookie present. Verify session-expiry recovery.
+- [ ] **AC-AUTH-008** (REQ-AUTH-016, REQ-AUTH-017). Race two changes from different admin sessions and verify only the winner takes effect. Exercise both orderings of login with old credentials versus each change. After commit, no session from that login grants access.

@@ -125,3 +125,13 @@ AUTH-003 remains blocked on original documentation validation; AUTH remains 0/5.
 review PASS WITH WARNINGS and scope are recorded in verification-matrix §28. No completion,
 acceptance waiver, PR, merge, deployment or next task. Resulting hash/push result reported in chat;
 no circular follow-up commit.
+
+## Administrator account settings
+
+DEC-009 adds three planned tasks after the original five-task AUTH release. BE and FE use the agreed API-AUTH-003 contract. ADM-001 owns the dashboard link.
+
+| Order | Task ID | Parent/Sub-feature | Workstream | Summary | Requirement IDs | Depends On | Owned Paths | Verification | Status | Branch | Commit Ref | Evidence |
+|---:|---|---|---|---|---|---|---|---|---|---|---|---|
+| 6 | AUTH-006 | AUTH/admin-account | WS-AUTH-BE | Read phone and safely update either credential with scoped session revocation | REQ-AUTH-015, REQ-AUTH-016, REQ-AUTH-017 | AUTH-005, contract freeze | server/src/features/auth/**, server/src/platform/auth/** and owned backend tests | Guard, validation, hashing, session isolation and concurrent login/change checks | `not-started` | `work/AUTH-backend` | None. | None. |
+| 7 | AUTH-011 | AUTH/admin-account | WS-AUTH-FE | Build the protected account page, forms, API adapter and reauthentication flow | REQ-AUTH-015, REQ-AUTH-016, REQ-AUTH-017 | AUTH-005, contract freeze | src/features/auth/** and client tests/fixtures | Both forms, validation, API errors and session recovery against contract fixtures | `not-started` | `work/AUTH-frontend` | None. | None. |
+| 8 | AUTH-012 | AUTH/admin-account | WS-AUTH-INT | Verify dashboard-to-login flows against the real API | REQ-AUTH-015, REQ-AUTH-016, REQ-AUTH-017 | AUTH-006, AUTH-011, ADM-001 dashboard link | tests/integration/auth/** and approved E2E evidence | AC-AUTH-004 through AC-AUTH-008 with browser and isolated database | `not-started` | `feature/AUTH-integration` | None. | None. |

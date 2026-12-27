@@ -1478,3 +1478,6 @@ The merge tree matched the integration branch tree. All checks below ran on loca
 
 All four CART tasks and both feature acceptance criteria are complete. Verification used
 local test infrastructure. Planned documentation commit `docs(CART-004): record post-merge verification`.
+## Administrator account settings
+
+AUTH-011 verifies the account forms, API responses and sign-in recovery with contract fixtures. AUTH-012 verifies AC-AUTH-004 through AC-AUTH-008 with the live API, browser and isolated database. Both checks are planned. See the [AUTH acceptance criteria](../02-FEATURES/identity-accounts/02-acceptance-criteria.md).

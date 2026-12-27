@@ -7,6 +7,7 @@ import { loadFeatureManifests } from '../../../app/feature-manifests.js'
 import { startServer } from '../../../app/start-server.js'
 import { createDatabase } from '../../../platform/db/database.js'
 import { DatabaseError } from '../../../platform/db/database-error.js'
+import { recordTransactionOutcome } from '../../../platform/db/transaction-outcome.js'
 import { loadMigrations } from '../../../platform/db/migration-files.js'
 import { runMigrations } from '../../../platform/db/migrate.js'
 import { startDisposableMysql } from '../../../platform/db/testing/disposable-mysql.js'
@@ -107,6 +108,135 @@ describe('auth admin bootstrap and APIs with actual MySQL', {
     }
     return { mysql, database, start, stop, logs }
   }
+
+  it('reads and updates the admin account through scoped, private endpoints', async (t) => {
+    const { database, start, logs } = await fixture(t)
+    await bootstrapAdmin({ database, input })
+    const origin = await start()
+    const customer = cookieOf(await post(origin, 'customer', 'register', {
+      ...input, firstName: 'Synthetic', lastName: 'Customer',
+    }))
+    let admin = cookieOf(await post(origin, 'admin', 'login', input))
+    const anotherAdmin = cookieOf(await post(origin, 'admin', 'login', input))
+    const account = (cookie) => fetch(origin + '/api/v1/auth/admin/account', {
+      headers: cookie ? { Cookie: cookie } : {},
+    })
+    const patch = (field, body, headers = {}) => fetch(origin + '/api/v1/auth/admin/account/' + field, {
+      method: 'PATCH', headers: { Origin: origin, 'Content-Type': 'application/json',
+        Cookie: admin + '; ' + customer, ...headers }, body: JSON.stringify(body),
+    })
+    assert.equal((await account()).status, 401)
+    assert.equal((await account(customer)).status, 403)
+    const read = await account(admin + '; ' + customer)
+    assert.equal(read.headers.get('cache-control'), 'no-store')
+    assert.deepEqual(await read.json(), { data: { admin: { adminId: '1', phone: '+201012345678' } } })
+    const phone = { currentPassword: input.password, newPhone: other.phone }
+    for (const [status, response] of [
+      [403, await patch('phone', phone, { Origin: 'https://other.test' })],
+      [415, await patch('phone', phone, { 'Content-Type': 'text/plain' })],
+      [422, await patch('phone', { ...phone, adminId: '1' })],
+      [401, await patch('phone', { ...phone, currentPassword: other.password })],
+      [401, await patch('password', { currentPassword: other.password, newPassword: other.password })],
+    ]) {
+      assert.equal(response.status, status)
+      assert.equal(response.headers.get('set-cookie'), null)
+      if (status === 401) assert.equal((await response.json()).error.code, 'INVALID_CREDENTIALS')
+    }
+    const phoneResult = await patch('phone', phone)
+    assert.equal(phoneResult.status, 200)
+    assert.deepEqual(await phoneResult.json(), { data: { reauthenticationRequired: true } })
+    assert.match(phoneResult.headers.get('set-cookie'), /^press-admin=;.*Max-Age=0/)
+    assert.equal((await account(admin)).status, 401)
+    assert.equal((await account(anotherAdmin)).status, 401)
+    assert.equal((await post(origin, 'admin', 'login', input)).status, 401)
+    const changedPhone = { phone: other.phone, password: input.password }
+    admin = cookieOf(await post(origin, 'admin', 'login', changedPhone))
+    assert.ok(admin)
+    const passwordResult = await patch('password', { currentPassword: input.password, newPassword: other.password })
+    assert.equal(passwordResult.status, 200)
+    assert.deepEqual(await passwordResult.json(), { data: { reauthenticationRequired: true } })
+    assert.equal((await account(admin)).status, 401)
+    assert.equal((await post(origin, 'admin', 'login', changedPhone)).status, 401)
+    assert.equal((await post(origin, 'admin', 'login', other)).status, 200)
+    assert.equal((await fetch(origin + '/api/v1/account', { headers: { Cookie: customer } })).status, 200)
+    for (const secret of [input.password, other.password, admin, customer]) {
+      assert.ok(!JSON.stringify(logs).includes(secret))
+    }
+  })
+
+  it('rejects unchanged admin credentials without altering timestamps, sessions, or cookies', async (t) => {
+    const { database, start, logs } = await fixture(t)
+    await bootstrapAdmin({ database, input })
+    const origin = await start()
+    const admin = cookieOf(await post(origin, 'admin', 'login', input))
+    const secondAdmin = cookieOf(await post(origin, 'admin', 'login', input))
+    const customer = cookieOf(await post(origin, 'customer', 'register', {
+      ...input, firstName: 'Synthetic', lastName: 'Customer',
+    }))
+    assert.ok(admin && secondAdmin && customer)
+    const snapshot = async () => ({
+      credentials: await database.query(`SELECT admin_id, phone, password_hash,
+        DATE_FORMAT(created_at, '%Y-%m-%d %H:%i:%s.%f') AS created,
+        DATE_FORMAT(updated_at, '%Y-%m-%d %H:%i:%s.%f') AS updated FROM admins`),
+      sessions: await database.query(`SELECT session_id_hash, actor_type, admin_id, customer_id,
+        DATE_FORMAT(last_seen_at, '%Y-%m-%d %H:%i:%s.%f') AS last_seen,
+        DATE_FORMAT(expires_at, '%Y-%m-%d %H:%i:%s.%f') AS expires FROM sessions ORDER BY session_id_hash`),
+    })
+    const before = await snapshot()
+    for (const [path, field, value, currentPassword, status] of [
+      ['phone', 'newPhone', input.phone, other.password, 401],
+      ['phone', 'newPhone', input.phone, input.password, 422],
+      ['phone', 'newPhone', '+201012345678', input.password, 422],
+      ['password', 'newPassword', input.password, input.password, 422],
+    ]) {
+      const response = await fetch(origin + '/api/v1/auth/admin/account/' + path, {
+        method: 'PATCH', headers: { Origin: origin, 'Content-Type': 'application/json',
+          Cookie: admin + '; ' + customer },
+        body: JSON.stringify({ currentPassword, [field]: value }),
+      })
+      assert.equal(response.status, status)
+      assert.equal(response.headers.get('set-cookie'), null)
+      const payload = await response.json()
+      assert.equal(payload.error.code, status === 422 ? 'VALIDATION_FAILED' : 'INVALID_CREDENTIALS')
+      if (status === 422) assert.deepEqual(Object.keys(payload.error.fieldErrors), [field])
+      for (const secret of [input.phone, '+201012345678', input.password, other.password, admin, secondAdmin, customer]) {
+        assert.ok(!JSON.stringify(payload).includes(secret))
+        assert.ok(!JSON.stringify(logs).includes(secret))
+      }
+      assert.deepEqual(await snapshot(), before)
+    }
+    for (const cookie of [admin, secondAdmin]) assert.equal((await current(origin, cookie)).status, 200)
+    assert.equal((await fetch(origin + '/api/v1/account', { headers: { Cookie: customer } })).status, 200)
+  })
+
+  it('returns a safe failure without setting cookies when a credential commit is uncertain', async (t) => {
+    const { database, start } = await fixture(t)
+    await bootstrapAdmin({ database, input })
+    const origin = await start((config) => {
+      const connection = createDatabase(config)
+      return { ...connection, async transaction(work) {
+        let changed = false
+        const result = await connection.transaction((tx) => work({
+          query(sql, values) {
+            if (sql.startsWith('UPDATE admins')) changed = true
+            return tx.query(sql, values)
+          },
+        }))
+        if (changed) throw recordTransactionOutcome(new DatabaseError('DB_TRANSACTION_FAILED'), 'COMMIT_UNKNOWN')
+        return result
+      } }
+    })
+    const cookie = cookieOf(await post(origin, 'admin', 'login', input))
+    const response = await fetch(origin + '/api/v1/auth/admin/account/phone', {
+      method: 'PATCH', headers: { Origin: origin, 'Content-Type': 'application/json', Cookie: cookie },
+      body: JSON.stringify({ currentPassword: input.password, newPhone: other.phone }),
+    })
+    assert.equal(response.status, 500)
+    assert.equal((await response.json()).error.code, 'INTERNAL_ERROR')
+    assert.equal(response.headers.get('set-cookie'), null)
+    assert.equal((await current(origin, cookie)).status, 401)
+    assert.equal((await database.query('SELECT phone FROM admins'))[0].phone, '+201112345678')
+  })
 
   it('provisions once, preserves credentials/timestamps/sessions, refuses mismatches and exercises the real CLI safely', async (t) => {
     const { database, mysql } = await fixture(t)
