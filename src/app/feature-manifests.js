@@ -6,6 +6,17 @@ function routeSignature(path) {
   return path.split('/').map((segment) => segment.startsWith(':') ? ':' : segment).join('/')
 }
 
+export function collectFeatureActionRegistrations(modules) {
+  return Object.keys(modules).sort().flatMap((key) => {
+    const { FeatureActionRegistration } = modules[key]
+    if (FeatureActionRegistration === undefined) return []
+    if (typeof FeatureActionRegistration !== 'function') {
+      throw new Error('Invalid client feature action registration')
+    }
+    return [{ key, Registration: FeatureActionRegistration }]
+  })
+}
+
 export function collectFeatureRoutes(modules) {
   const ids = new Set()
   const paths = new Set()

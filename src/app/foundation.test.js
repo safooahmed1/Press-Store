@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
-import { collectFeatureRoutes } from './feature-manifests.js'
+import { collectFeatureActionRegistrations, collectFeatureRoutes } from './feature-manifests.js'
 
 describe('foundation client manifest seam', () => {
   const load = async () => ({ default: () => null })
@@ -9,6 +9,17 @@ describe('foundation client manifest seam', () => {
   it('accepts no features and discovers valid routes in deterministic order', () => {
     assert.deepEqual(collectFeatureRoutes({}), [])
     assert.deepEqual(collectFeatureRoutes({ 'fixture/manifest.js': { feature } }), feature.routes)
+  })
+
+  it('collects optional action registrations in order and rejects invalid exports', () => {
+    const Registration = () => null
+    assert.deepEqual(collectFeatureActionRegistrations({
+      z: { feature, FeatureActionRegistration: Registration },
+      middle: { feature },
+      a: { feature, FeatureActionRegistration: Registration },
+    }), [{ key: 'a', Registration }, { key: 'z', Registration }])
+    assert.throws(() => collectFeatureActionRegistrations({ a: { feature, FeatureActionRegistration: null } }),
+      /Invalid client feature action registration/)
   })
 
   it('rejects invalid manifests, duplicate IDs/paths, and API-owned routes', () => {

@@ -659,3 +659,23 @@ HOME-003 verified on `work/HOME-frontend` from `412a8ae`. Passed 7 focused front
 | HOME | feature | merge-ready | `feature/HOME-integration` | 4/4 | Local frontend merge `3d78112`; 321 unit, 134 MySQL integrations, 4 production-wiring, 27 focused HOME checks and live Chrome passed. | Explicit merge into main and the post-merge verification gate. |
 
 Planned completion subject `test(HOME-004): verify homepage limits and ordering`.
+
+## 2026-12-27 — CART integration baseline
+
+The CART-DEC-009 documentation commit pins the local integration baseline from
+`855cbe2` and records the local CART-001 and CART-002 closeouts. CART-003 can start
+on a frontend branch from this baseline. Production action registration remains an
+FND deliverable required for CART-003 closeout. See the verification matrix for the
+contract test results and AUTH fixture limit.
+
+## 2026-12-27 — CART-003 frontend verification
+
+On `work/CART-frontend` from `cbcdc37`, the cart route and add-action adapter pass frontend checks. CART-003 remains in progress pending FND registration and verification of first add directly from Product Details.
+
+## 2026-12-27 — CART-003 closeout
+
+CART-003 passed the live first-add check with FND registration `a1bd92f` and the full Node 24 test suite. Planned local subject `feat(CART-003): build cart experience`. CART-004 remains open.
+
+## 2026-12-27 — CART-004 closeout
+
+Both lanes are integrated locally at `2d9ab52`. The full suites passed with 345 unit/component checks and 169 integration checks. Live Chrome and CART/CAT/ORD API scenarios passed. Planned subject `test(CART-004): verify cart persistence and isolation`. CART is merge-ready.

@@ -45,9 +45,9 @@ FND and UI are grandfathered existing feature branches. For AUTH and later featu
 | `feature/HOME-integration` | integration | updated `main` after CAT/AUTH/UI | WS-HOME-INT | HOME-004 | `main` | BE+FE ready; live HOME gate | HOME-001–004 verified; local frontend merge `3d78112`; merge-ready. |
 | `work/HOME-backend` | backend | published early baseline `a6603ca` (HOME-DEC-002) | WS-HOME-BE | HOME-001 | `feature/HOME-integration` | backend HOME suite; explicit merge | HOME-001 done at `6dfe599`; locally integrated. |
 | `work/HOME-frontend` | frontend | same frozen HOME integration commit | WS-HOME-FE | HOME-002–HOME-003 | `feature/HOME-integration` | client/a11y/responsive/build; explicit merge | Frozen base `55874d6`; locally integrated at `3d78112`. |
-| `feature/CART-integration` | integration | updated `main` after CAT/AUTH/UI | WS-CART-INT | CART-004 | `main` | BE+FE ready; live CART gate | planned |
-| `work/CART-backend` | backend | frozen CART integration commit | WS-CART-BE | CART-001–CART-002 | `feature/CART-integration` | backend cart suite; explicit merge | planned |
-| `work/CART-frontend` | frontend | same frozen CART integration commit | WS-CART-FE | CART-003 | `feature/CART-integration` | client/responsive/build; explicit merge | planned |
+| `feature/CART-integration` | integration | `855cbe2` after CAT/AUTH/UI | WS-CART-INT | CART-004 | `main` | BE+FE ready; live CART gate | Local lanes integrated at `2d9ab52`. CART-004 verified and feature merge-ready. |
+| `work/CART-backend` | backend | frozen CART integration commit | WS-CART-BE | CART-001–CART-002 | `feature/CART-integration` | backend cart suite; explicit merge | Locally integrated at `2d9ab52`. |
+| `work/CART-frontend` | frontend | same frozen CART integration commit | WS-CART-FE | CART-003 | `feature/CART-integration` | client/responsive/build; explicit merge | Locally integrated at `2d9ab52`. |
 | `feature/ORD-integration` | integration | updated `main` after CART/SET | WS-ORD-INT | ORD-005, ORD-008 | `main` | BE+FE ready; live order E2E; A-001 | planned |
 | `work/ORD-backend` | backend | frozen ORD integration commit | WS-ORD-BE | ORD-001–ORD-003, ORD-006, ORD-009, ORD-011 | `feature/ORD-integration` | backend order/payment/job suite; explicit merge | planned |
 | `work/ORD-frontend` | frontend | same frozen ORD integration commit | WS-ORD-FE | ORD-004, ORD-007, ORD-010 | `feature/ORD-integration` | checkout/customer/admin UI suite; explicit merge | planned |

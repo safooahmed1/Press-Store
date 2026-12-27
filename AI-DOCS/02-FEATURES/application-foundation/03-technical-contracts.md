@@ -132,6 +132,11 @@ cleanup through the hook effect; duplicate IDs reject. The registry validates ac
 availability only. The owning feature validates its own domain payload and receives the original
 handler error through the `failed` state. Dispatch rejects unavailable or already-pending actions.
 
+A discovered client manifest may export a `FeatureActionRegistration` function component.
+The app mounts it inside `FeatureActionProvider` and the browser router, as a sibling of
+the route view. The component registers its own actions and remains mounted across route
+changes. Features without this export compose their routes as usual.
+
 ## 7. Permissions and Security
 
 Health exposes no version, environment, schema, or credentials. HTTP hooks support same-origin cookies, CSRF, safe body limits, and owner guards. The platform does not grant permissions itself.

@@ -1407,3 +1407,58 @@ Reported automated checks had zero failures, cancellations or skips. Full featur
 | Repository | `npm run lint`, `npm run build`, original docs validator and staged whitespace check | Passed. |
 
 All reported automated suites had zero failures, cancellations, or skips. AC-HOME-001 and AC-HOME-002 passed locally. HOME is merge-ready; Hostinger and release verification remain separately owned.
+
+## 2026-12-27 — CART contract freeze
+
+Ran the published `cart-core`, `cart-catalog-live`, and `cart-checkout` integration
+test files from `work/CART-backend` against an isolated export of `855cbe2` using
+Node 24.24.0 and disposable MySQL 8.4.11. The combined run passed 31 of 32 cases.
+The final live persistence case received AUTH `RATE_LIMITED` while registering its
+fixture customer. Rerunning that case alone with
+`--test-name-pattern='preserves the real cart across logout'` on a fresh disposable
+server passed. The combined fixture's interaction with the AUTH limit remains relevant
+when composing the full CART integration suite. The original documentation validator
+and `git diff --check` passed on the freeze change.
+
+## 2026-12-27 — CART-003 frontend verification
+
+| Check | Procedure and observed result |
+|---|---|
+| CART frontend cases | Five tests cover mutation request bodies, version-conflict recovery, unavailable items, confirmation, session expiry, loading and retry, clear, and the exported handler with a test consumer under APP-FND-001. |
+| Unit and component regression | `npm run test` on Node 24.24.0 passed 326 tests with zero failures or skips. |
+| Lint and build | `npm run lint` and `npm run build` passed on Node 24.24.0. |
+| Responsive and keyboard | Built route on a temporary fixture HTTP server in Chrome. At 375, 768 and 1440px it had no horizontal overflow. The summary stacked at the first two sizes. Enter opened the remove dialog, Tab reached confirmation, and Escape returned focus to the trigger. |
+| Outstanding closeout | Mount the CART-owned handler through the separate FND task and verify the first add directly from Product Details. Full live CART integration remains CART-004. |
+
+The UI uses the server projection for price, quantity and availability. The checkout
+control links to the ORD route when it is registered and the cart is eligible.
+
+## 2026-12-27 — CART-003 closeout after FND registration
+
+| Check | Observed result |
+|---|---|
+| Foundation registration | FND-001 follow-up `a1bd92f`. Twelve focused discovery, action lifecycle and routing tests passed. |
+| Frontend and regression | `npm run test -- cart` reported 54 passes and `npm run test` passed 327 tests on Node 24.24.0. Lint, production build and documentation validator passed. |
+| First live add | Built frontend in Chrome, same-origin loopback proxy to real Express in test mode and freshly migrated disposable MySQL 8.4.11. CAT admin endpoints created the synthetic product. AUTH registered the customer and Chrome used the resulting session cookie. |
+| Direct product entry | Opened the product URL directly. No CART request preceded the selection of Black, size M and activation of Add to cart. GET of the current cart followed by POST of the versioned item both succeeded while the browser was still on Product Details. The page announced success. |
+| Cart readback | Followed View cart. Verified the variant, quantity 1 and EGP 87.51 after the cart GET. Closed the app, browser and test database. |
+| Remaining feature gate | CART-004 owns full INT acceptance, including persistence, isolation, stale-variant and concurrency scenarios in the integration composition. |
+
+Planned local subject `feat(CART-003): build cart experience`. The responsive and
+keyboard results above are fixture-backed. First-add evidence uses the real API.
+
+## 2026-12-27 — CART-004 integration closeout
+
+| Check | Observed evidence |
+|---|---|
+| Composition | `2d9ab52` joins frontend `9fa1801` and backend `42b2e99` on `feature/CART-integration`. Conflict resolution retained the newer CAT/ORD owner records, CAT migration test and frozen CART contracts. Historical backend records remain in the merge parent. |
+| Focused tests | `npm run test -- cart` reported 72 passes and `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration -- cart` reported 53 passes, including the runner's unmatched file wrappers. The direct CART live suite passed all six cases. |
+| Full suites | `npm run test` passed 345 tests. `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` passed 169 tests. Both had zero failures and zero skips under Node 24.24.0 with MySQL Community 8.4.11. |
+| Browser and accessibility | On the built frontend with a loopback proxy to real Express and disposable MySQL, Chrome added directly from Product Details, changed quantity to 3, hid the cart on logout, showed an empty cart for a second account, and restored the first cart on login. A real CAT edit refreshed the displayed total, marked the variant unavailable and blocked the checkout control. The page fit 375, 768 and 1440px. CART-003 keyboard checks cover Enter, Tab and Escape on the same dialog. |
+| Live ORD and failure cases | The quote endpoint rejected an unavailable variant. ORD rejected a stale price quote and preserved the active cart, then accepted the refreshed quote, stored current totals and cleared the exact cart version. Replaying the order preserved a replacement cart. Existing tests exercised concurrent mutations, rollback, CSRF, ownership and transaction locks. |
+| Repository checks | `npm run lint`, `npm run build`, the original documentation validator and whitespace review passed. |
+
+The CART live persistence fixture starts with a fresh app-local AUTH admission window.
+The merged browser has no ORD checkout page, so the CART control and the live ORD quote
+and order APIs were verified through their respective entry points. No hosting database
+was used. Planned local subject `test(CART-004): verify cart persistence and isolation`.
