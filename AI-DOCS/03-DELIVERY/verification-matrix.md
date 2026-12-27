@@ -1217,3 +1217,20 @@ publishing the verified test correction as a checkpoint under CART-DEC-008.
 The PATH used the temporary MySQL binary and Node 24 before system binaries. FND-002/FND-003,
 AUTH-001/002 and CAT-006 are recorded done on local main; main records the approved READ-CAT-001
 consumer contract. This task does not close frontend, CART-002 or feature-level acceptance.
+
+## 2026-12-27 — CART-002 closeout verification
+
+| Check | Procedure | Result |
+|---|---|---|
+| Prerequisites | CART-001 closeout `e0cff5a`; CAT-006 and CAT-DEC-017 on local main | Done and approved, respectively. The approved CAT checkout-locking implementation is present on this branch. |
+| Focused unit | `node --test server/src/features/cart/services/cart-checkout.test.js server/src/features/catalog/services/catalog-variants.test.js` | 13 passed, zero failures or skips. |
+| Focused real MySQL | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test server/src/features/cart/services/cart-checkout.integration.test.js` | 13 passed, zero failures or skips. |
+| Full unit | `npm run test` | 179 passed, zero failures or skips. |
+| Full real MySQL | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` | 129 passed, zero failures or skips. |
+| Lint and build | `npm run lint` and `npm run build` | Both exited 0. |
+| Documentation | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Passed; rerun after documentation updates. |
+| Second pass | Reviewed CART checkout service, repository, CAT checkout-locking changes, tests and owner/consumer contracts | Checked current price/availability, exact totals, lock order, customer isolation, snapshot identity, version checks, rollback and concurrency. |
+
+Commands used Node 24.24.0 and MySQL Community Server 8.4.11 placed first on PATH. MySQL
+fixtures created their own temporary databases. The backend suite exercises a simulated consumer
+transaction; live ORD and frontend integration and feature-level acceptance remain open.

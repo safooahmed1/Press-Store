@@ -564,3 +564,10 @@ Node 24.24.0 and disposable MySQL 8.4.11: focused units 12/12, focused integrati
 full units 179/179 and full integration 129/129 passed. Lint, build and original documentation
 validator passed. Planned subject `docs(CART-001): record verified cart API closeout`.
 CART-002 remains blocked pending separate review and authorization.
+
+## 2026-12-27 — CART-002 backend closeout
+
+Node 24.24.0 and disposable MySQL 8.4.11: focused unit 13/13, focused integration 13/13,
+full unit 179/179 and full integration 129/129 passed with no skips. Lint, build and the
+original documentation validator passed. Planned subject `docs(CART-002): record verified cart handoff closeout`. The BE lane is ready for integration after the completion commit; CART-003,
+CART-004 and feature acceptance remain open.

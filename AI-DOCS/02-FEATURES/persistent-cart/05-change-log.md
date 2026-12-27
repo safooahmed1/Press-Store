@@ -84,3 +84,9 @@ disposable composition passed 32/32. See CART-DEC-008 and the verification matri
 The prescribed documentation validator, Node 24 tests, lint/build and disposable MySQL
 verification passed. The CART-001 task gate is complete, subject to its closeout commit.
 Feature-level acceptance remains open. See the verification matrix.
+
+## 2026-12-27 — CART-002 backend closeout
+
+CART checkout handoff and the CAT locking read passed focused and full tests on Node 24 and
+disposable MySQL 8.4.11. Lint, build and documentation validation passed. CART-002 backend
+completion is subject to its closeout commit; frontend and feature integration remain open.
