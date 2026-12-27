@@ -679,3 +679,7 @@ CART-003 passed the live first-add check with FND registration `a1bd92f` and the
 ## 2026-12-27 — CART-004 closeout
 
 Both lanes are integrated locally at `2d9ab52`. The full suites passed with 345 unit/component checks and 169 integration checks. Live Chrome and CART/CAT/ORD API scenarios passed. Planned subject `test(CART-004): verify cart persistence and isolation`. CART is merge-ready.
+
+## 2026-12-27 — CART post-merge closeout
+
+CART is complete on local main after merge `3e85587`. The 345 unit/component checks, 169 integration checks, four production smoke checks and live Chrome scenario passed. Lint, build, documentation and whitespace checks passed. Planned subject `docs(CART-004): record post-merge verification`.

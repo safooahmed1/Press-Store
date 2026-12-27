@@ -17,3 +17,7 @@ FND-001 follow-up `a1bd92f` supplies the manifest registration. The first add fr
 ## 2026-12-27 — CART-004 integration closeout
 
 Integrated both local lanes at `2d9ab52`. Verified the built cart with real AUTH, CAT and CART routes and exercised the ORD quote and order handoff on disposable MySQL. Both CART acceptance criteria passed. The feature is merge-ready.
+
+## 2026-12-27 — CART complete on local main
+
+Merged `feature/CART-integration` into local `main` at `3e85587`. The full suite, production smoke and live browser scenario passed after the merge. CART is complete.

@@ -1462,3 +1462,19 @@ The CART live persistence fixture starts with a fresh app-local AUTH admission w
 The merged browser has no ORD checkout page, so the CART control and the live ORD quote
 and order APIs were verified through their respective entry points. No hosting database
 was used. Planned local subject `test(CART-004): verify cart persistence and isolation`.
+
+## 2026-12-27 — CART local main post-merge verification
+
+Merge `3e85587` combined main `855cbe2` with `feature/CART-integration` at `5f05f20`.
+The merge tree matched the integration branch tree. All checks below ran on local main.
+
+| Check | Procedure and result |
+|---|---|
+| Unit and component suite | `npm run test` on Node 24.24.0 passed 345 tests, zero failures or skips. |
+| Integration suite | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` on Node 24.24.0 and disposable MySQL 8.4.11 passed 169 tests, zero failures or skips. Covered CART, AUTH, CAT and ORD behavior and HOME regressions in the merged tree. |
+| Production startup and build | `npm run test:production` built the frontend and passed all four Foundation production wiring checks with its test database adapter. |
+| Live Chrome | Built frontend with same-origin loopback proxy to real Express and disposable MySQL. Verified first add from Product Details, quantity update, logout denial, second-account isolation, owner return, current pricing and stale-variant checkout block. No horizontal overflow at 375, 768 and 1440px. |
+| Repository | `npm run lint`, the original documentation validator, and whitespace checks passed. |
+
+All four CART tasks and both feature acceptance criteria are complete. Verification used
+local test infrastructure. Planned documentation commit `docs(CART-004): record post-merge verification`.
