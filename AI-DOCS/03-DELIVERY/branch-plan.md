@@ -45,7 +45,7 @@ FND and UI are grandfathered existing feature branches. For AUTH and later featu
 | `feature/HOME-integration` | integration | updated `main` after CAT/AUTH/UI | WS-HOME-INT | HOME-004 | `main` | BE+FE ready; live HOME gate | HOME-001–004 verified; local frontend merge `3d78112`; merge-ready. |
 | `work/HOME-backend` | backend | published early baseline `a6603ca` (HOME-DEC-002) | WS-HOME-BE | HOME-001 | `feature/HOME-integration` | backend HOME suite; explicit merge | HOME-001 done at `6dfe599`; locally integrated. |
 | `work/HOME-frontend` | frontend | same frozen HOME integration commit | WS-HOME-FE | HOME-002–HOME-003 | `feature/HOME-integration` | client/a11y/responsive/build; explicit merge | Frozen base `55874d6`; locally integrated at `3d78112`. |
-| `feature/CART-integration` | integration | updated `main` after CAT/AUTH/UI | WS-CART-INT | CART-004 | `main` | BE+FE ready; live CART gate | planned |
+| `feature/CART-integration` | integration | `855cbe2` after CAT/AUTH/UI | WS-CART-INT | CART-004 | `main` | BE+FE ready; live CART gate | Local baseline frozen in the CART-DEC-009 documentation commit. |
 | `work/CART-backend` | backend | frozen CART integration commit | WS-CART-BE | CART-001–CART-002 | `feature/CART-integration` | backend cart suite; explicit merge | planned |
 | `work/CART-frontend` | frontend | same frozen CART integration commit | WS-CART-FE | CART-003 | `feature/CART-integration` | client/responsive/build; explicit merge | planned |
 | `feature/ORD-integration` | integration | updated `main` after CART/SET | WS-ORD-INT | ORD-005, ORD-008 | `main` | BE+FE ready; live order E2E; A-001 | planned |

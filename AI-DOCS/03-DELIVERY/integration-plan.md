@@ -34,7 +34,7 @@ Merge owner contracts before consumers, never redefine an interface, preserve ta
 | API-CAT-001/002, READ-CAT-001/002/003, CMD-CAT-001, UI-CAT-001 | CAT | HOME, CART, ORD, ADM | CAT contracts | money/availability/curation/intent changes require consumer integration |
 | API-SET-001/002, READ-SET-001/002 | SET | UI, ORD | SET contracts | projection privacy must never broaden silently |
 | API-HOME-001/002 | HOME | HOME UIs | HOME contracts | limits/order changes require scope approval |
-| API-CART-001, READ-CART-001, CMD-CART-001 | CART | Cart UI, ORD | CART contracts | transactional/version semantics frozen before ORD |
+| API-CART-001, READ-CART-001, CMD-CART-001 | CART | Cart UI, ORD | CART contracts §§3–4 | Frozen on the local CART integration baseline under CART-DEC-009. |
 | API-ORD-001/002/003, READ-ORD-001/002, JOB-ORD-001 | ORD | customer/admin UIs, CUS, ADM | ORD contracts | money/state/expiry changes are critical |
 | API-CUS-001, READ-CUS-001 | CUS | CUS UI, ADM | CUS contracts | remains read-only/bounded |
 | API-ADM-001, NAV-ADM-001 | ADM | admin dashboard/shell | ADM contracts | new metric/destination needs owner requirement |

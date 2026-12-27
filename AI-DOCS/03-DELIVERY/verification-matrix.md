@@ -1407,3 +1407,15 @@ Reported automated checks had zero failures, cancellations or skips. Full featur
 | Repository | `npm run lint`, `npm run build`, original docs validator and staged whitespace check | Passed. |
 
 All reported automated suites had zero failures, cancellations, or skips. AC-HOME-001 and AC-HOME-002 passed locally. HOME is merge-ready; Hostinger and release verification remain separately owned.
+
+## 2026-12-27 — CART contract freeze
+
+Ran the published `cart-core`, `cart-catalog-live`, and `cart-checkout` integration
+test files from `work/CART-backend` against an isolated export of `855cbe2` using
+Node 24.24.0 and disposable MySQL 8.4.11. The combined run passed 31 of 32 cases.
+The final live persistence case received AUTH `RATE_LIMITED` while registering its
+fixture customer. Rerunning that case alone with
+`--test-name-pattern='preserves the real cart across logout'` on a fresh disposable
+server passed. The combined fixture's interaction with the AUTH limit remains relevant
+when composing the full CART integration suite. The original documentation validator
+and `git diff --check` passed on the freeze change.
