@@ -1,5 +1,11 @@
 # Build Log
 
+## 2026-12-27 — CART-001 closeout attempt
+
+On `work/CART-backend` at `e5275d4`, CART-001 remains blocked after closeout checks. The
+documentation validator and focused unit tests passed. Node 24 and a disposable MySQL runtime
+are needed to rerun the failed full unit and integration gates. See the verification matrix.
+
 ### 2026-10-28 — UI-003 responsive navigation remediation
 
 - The customer mobile menu now closes at the `md` breakpoint and moves focus from a closing menu to `#main-content`. Direct component checks pass 6/6; UI suite 40/40; foundation 97/97; lint/build pass. Browser evidence at 390×844, 768×1024, 1440×900, and CSS 200% zoom has no observed horizontal overflow.
@@ -551,3 +557,10 @@ Actual second hash and push verification are reported after execution, with no c
 CART-DEC-008 authorizes the test-only fix on `work/CART-backend`. Focused upgrade
 passed 1/1 on the branch, and the disposable composition with SET and ORD migrations
 passed all 32 CART integration tests. Lint and diff checks passed. See the verification matrix.
+
+## 2026-12-27 — CART-001 closeout
+
+Node 24.24.0 and disposable MySQL 8.4.11: focused units 12/12, focused integration 21/21,
+full units 179/179 and full integration 129/129 passed. Lint, build and original documentation
+validator passed. Planned subject `docs(CART-001): record verified cart API closeout`.
+CART-002 remains blocked pending separate review and authorization.

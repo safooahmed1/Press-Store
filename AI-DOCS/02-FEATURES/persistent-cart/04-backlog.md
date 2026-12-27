@@ -8,7 +8,7 @@
 
 | Order | Task ID | Parent/Sub-feature | Workstream | Summary | Requirement IDs | Depends On | Owned Paths | Verification | Status | Branch | Commit Ref | Evidence |
 |---:|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1 | CART-001 | CART/core-api | WS-CART-BE | Add persistent cart schema and self-owned CRUD API | REQ-CART-001, REQ-CART-002, REQ-CART-003 | FND-002/FND-003, AUTH-AUTH-001, READ-CAT-001 | `server/src/features/cart/**`; bounded CAT service/repository/tests under CAT-DEC-012 | migration/API/isolation tests | `blocked` | `work/CART-backend` | Preservation checkpoint `8209be1bd256d13fbed49f0716bf4638262d1f27` under CART-DEC-006; not a completion commit. | 2026-11-06: real CAT binding/manifest/migration implemented under CART-DEC-004/CAT-DEC-012. Focused units 10/10, focused MySQL 21/21, full unit 171/171, full mirror integration 116/116, lint/build/cleanup pass. Original mandatory docs validator remains absent; no completion commit. See activation verification appendix. |
+| 1 | CART-001 | CART/core-api | WS-CART-BE | Add persistent cart schema and self-owned CRUD API | REQ-CART-001, REQ-CART-002, REQ-CART-003 | FND-002/FND-003, AUTH-AUTH-001, READ-CAT-001 | `server/src/features/cart/**`; bounded CAT service/repository/tests under CAT-DEC-012 | migration/API/isolation tests | `done` | `work/CART-backend` | Checkpoint `8209be1`; planned closeout `docs(CART-001): record verified cart API closeout` | 2026-12-27: Node 24.24.0 and MySQL 8.4.11; focused unit 12/12, focused integration 21/21, full unit 179/179, full integration 129/129, lint/build/docs validator pass. See verification matrix. |
 | 2 | CART-002 | CART/integrity | WS-CART-BE | Implement current price/availability readiness and transactional order handoff | REQ-CART-003, REQ-CART-004, REQ-CART-005 | CART-001, CAT-006; early development exception CART-DEC-005 | CART checkout service/repository/tests; bounded CAT-DEC-013 owner read/tests; consumer documentation only | CAT integration/concurrency tests | `blocked` | `work/CART-backend` | Authorized checkpoint CART-DEC-006; planned `chore(CART-002): checkpoint verified transactional cart handoff`; not a completion commit. | 2026-11-06: early backend implementation verified under CART-DEC-005/CAT-DEC-013/ORD-DEC-003. Focused unit 13/13, real MySQL handoff 13/13, full unit 179/179, full mirror integration 129/129, lint/build/cleanup pass. CART-001/CAT-006 formal gates and original docs validation remain open; no completion commit. |
 | 3 | CART-003 | CART/UI | WS-CART-FE | Build responsive Cart UI and exported add-to-cart adapter consumed by CAT's frozen extension slot | REQ-CART-001, REQ-CART-003, REQ-CART-004 | CART-001, CART-002, UI-003, CAT-004 | `src/features/cart/**` only | component/responsive tests | `not-started` | `work/CART-frontend` | — | — |
 | 4 | CART-004 | CART/verification | WS-CART-INT | Complete persistence, isolation, stale variant, and concurrency verification | REQ-CART-002, REQ-CART-004 | CART-001–CART-003 | CART tests/docs | full cart integration/build | `not-started` | `feature/CART-integration` | — | — |
@@ -27,15 +27,23 @@ The ordered-task rows above and this lane summary are the canonical DEC-008 assi
 
 | Task ID | Blocker | Owner/Decision Needed | Next Action |
 |---|---|---|---|
-| CART-001 | Original mandatory docs validator is missing, BLOCKED / NOT RUN. | Original tooling owner / user | Restore verified original tool; no replacement or invented pass. |
-| CART-002 | Original documentation validation and formal CART-001/CAT-006 prerequisites remain incomplete; CART-DEC-005 permits development only. | Original tooling / feature owners | Preserve verified backend evidence; do not promote task/feature or commit as complete. |
+| CART-001 | Original validator and local test environment blockers resolved by 2026-12-27 verification. | None | Historical evidence retained below. |
+| CART-002 | Separate completion review and verification required. | CART backend owner | Review prerequisites and CART-002 evidence in a separately authorized task. |
 | CART-003 | Product Details is CAT-owned | CAT/CART owners | CAT-004 must expose an add-to-cart slot/adapter; no direct unapproved CAT edit |
 
 ## Completion Summary
 
-- **Completed:** 0/4
-- **Next ready task:** None in the requested BE scope while CART-001/CART-002 completion gates remain blocked.
+- **Completed:** 1/4
+- **Next ready task:** None. `CART-002` is blocked pending separate review and authorization.
 - **Feature status:** `in-progress`
+
+## 2026-12-27 — CART-001 closeout verification blocked
+
+The requested closeout remains blocked. The original documentation validator passed on this branch.
+Focused CART/CAT unit tests passed 12/12 under Node 22.23.2. The full unit suite failed under
+Node 22, and the focused disposable-MySQL suite could not initialize: the available `mysqld`
+is MariaDB 13.1.2. The project requires Node 24 and the live database gate requires MySQL.
+No completion commit or task status change is claimed. See the verification matrix.
 
 
 ## 2026-11-06 — Authorized independent CART-001 development
@@ -114,3 +122,11 @@ CART-DEC-008 limits the fixture to the initial CART migration. The focused test 
 the CART branch and with later SET and ORD migrations discoverable in an isolated copy.
 All 32 CART integration tests passed in the combined copy. See the verification matrix.
 The fix leaves task tracking and published checkpoint references unchanged.
+
+## 2026-12-27 — CART-001 closeout
+
+Original validator and local runtime blockers were resolved. Node 24.24.0 and disposable MySQL
+8.4.11 verified the CART-001 backend boundary. FND-002/FND-003 and AUTH tasks are recorded
+done on local main; CAT-006 and the approved READ-CAT-001 consumer contract are also recorded
+on local main. This branch retains its approved historical implementation baseline. Planned subject:
+`docs(CART-001): record verified cart API closeout`. CART-002 and CART feature acceptance remain open.

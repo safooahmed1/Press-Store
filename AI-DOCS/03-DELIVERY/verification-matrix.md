@@ -1,5 +1,19 @@
 # Verification Matrix
 
+## 2026-12-27 — CART-001 closeout attempt
+
+- Branch `work/CART-backend`, starting commit `e5275d4`; focused CART/CAT unit tests with
+  Node 22.23.2 passed 12/12 with no skips.
+- `npm run test` under Node 22.23.2 failed: 179 tests, 167 passed, one failed and 11 cancelled.
+  The foundation selection test reports `--test-isolation` is not allowed in `NODE_OPTIONS`.
+- The focused CART/CAT integration command with `FND_DISPOSABLE_MYSQL_TESTS=1` under Node
+  22.23.2 failed during disposable server initialization: one failed, 20 cancelled. The local
+  `mysqld` reports MariaDB 13.1.2. No live MySQL integration pass is claimed.
+- `npm run lint` and `npm run build` exited 0 under Node 20.20.2, with an npm unsupported-node
+  warning. The project requires Node 24, so these checks need rerunning in the supported runtime.
+- The prescribed documentation validator passed before and after these documentation edits. No disposable
+  `mysqld` process was observed after the attempted tests. No completion commit was made.
+
 ## 1. Task Verification
 
 | Task ID | Requirement IDs | Acceptance Criteria | Focused Checks | Broader Checks | Manual Evidence | Required for Done |
@@ -1186,3 +1200,20 @@ change was made in the worktree. The fixture retains its existing data-preservat
 no-op repeat assertions. CAT-006 and ORD integration remain open.
 The original docs validator exited 2 because its script was absent. The user later authorized
 publishing the verified test correction as a checkpoint under CART-DEC-008.
+
+## 2026-12-27 — CART-001 closeout verification
+
+| Check | Procedure | Result |
+|---|---|---|
+| Runtime | Node 24.24.0 and MySQL Community Server 8.4.11 in `/tmp` | MySQL archive signature verified against the MySQL release key from `repo.mysql.com`. |
+| Focused unit | `node --test server/src/features/catalog/services/catalog-variants.test.js server/src/features/cart/services/cart-input.test.js` | 12 passed, zero failures or skips. |
+| Focused live integration | `FND_DISPOSABLE_MYSQL_TESTS=1 node --test server/src/features/catalog/services/catalog-variants.integration.test.js server/src/features/cart/routes/cart-catalog-live.integration.test.js server/src/features/cart/routes/cart-core.integration.test.js` | 21 passed, zero failures or skips, with disposable MySQL. |
+| Full unit | `npm run test` | 179 passed, zero failures or skips. |
+| Full integration | `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` | 129 passed, zero failures or skips, with disposable MySQL. |
+| Lint and build | `npm run lint` and `npm run build` | Both exited 0 under Node 24. |
+| Documentation | `python3 /home/safooahmed/.codex/skills/prd-to-ai-project/scripts/validate_project_docs.py .` | Passed; rerun after closeout documentation edits. |
+| Review | CART implementation, approved CAT batch boundary, tests and closeout diff | Reviewed session ownership, version conflicts, exact totals, catalog projection, transaction and migration test evidence. |
+
+The PATH used the temporary MySQL binary and Node 24 before system binaries. FND-002/FND-003,
+AUTH-001/002 and CAT-006 are recorded done on local main; main records the approved READ-CAT-001
+consumer contract. This task does not close frontend, CART-002 or feature-level acceptance.

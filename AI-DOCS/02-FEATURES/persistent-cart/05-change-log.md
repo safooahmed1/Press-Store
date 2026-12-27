@@ -1,5 +1,11 @@
 # Change Log — Persistent Cart
 
+## 2026-12-27 — CART-001 closeout verification
+
+The original documentation validator and focused unit checks passed. Full unit and disposable
+MySQL checks did not pass in the available environment. CART-001 remains blocked; see the
+verification matrix for the observed results and runtime versions.
+
 No implementation activity recorded.
 
 
@@ -72,3 +78,9 @@ Actual Git hashes and push confirmation follow execution, without a self-referen
 The fixture now applies only the historical migration prefix through CART. The upgrade
 and repeat passed with SET and ORD SQL discoverable. Full CART integration in that
 disposable composition passed 32/32. See CART-DEC-008 and the verification matrix.
+
+## 2026-12-27 — CART-001 backend closeout
+
+The prescribed documentation validator, Node 24 tests, lint/build and disposable MySQL
+verification passed. The CART-001 task gate is complete, subject to its closeout commit.
+Feature-level acceptance remains open. See the verification matrix.
