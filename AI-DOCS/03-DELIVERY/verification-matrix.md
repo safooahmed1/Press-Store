@@ -1446,3 +1446,19 @@ control links to the ORD route when it is registered and the cart is eligible.
 
 Planned local subject `feat(CART-003): build cart experience`. The responsive and
 keyboard results above are fixture-backed. First-add evidence uses the real API.
+
+## 2026-12-27 — CART-004 integration closeout
+
+| Check | Observed evidence |
+|---|---|
+| Composition | `2d9ab52` joins frontend `9fa1801` and backend `42b2e99` on `feature/CART-integration`. Conflict resolution retained the newer CAT/ORD owner records, CAT migration test and frozen CART contracts. Historical backend records remain in the merge parent. |
+| Focused tests | `npm run test -- cart` reported 72 passes and `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration -- cart` reported 53 passes, including the runner's unmatched file wrappers. The direct CART live suite passed all six cases. |
+| Full suites | `npm run test` passed 345 tests. `FND_DISPOSABLE_MYSQL_TESTS=1 npm run test:integration` passed 169 tests. Both had zero failures and zero skips under Node 24.24.0 with MySQL Community 8.4.11. |
+| Browser and accessibility | On the built frontend with a loopback proxy to real Express and disposable MySQL, Chrome added directly from Product Details, changed quantity to 3, hid the cart on logout, showed an empty cart for a second account, and restored the first cart on login. A real CAT edit refreshed the displayed total, marked the variant unavailable and blocked the checkout control. The page fit 375, 768 and 1440px. CART-003 keyboard checks cover Enter, Tab and Escape on the same dialog. |
+| Live ORD and failure cases | The quote endpoint rejected an unavailable variant. ORD rejected a stale price quote and preserved the active cart, then accepted the refreshed quote, stored current totals and cleared the exact cart version. Replaying the order preserved a replacement cart. Existing tests exercised concurrent mutations, rollback, CSRF, ownership and transaction locks. |
+| Repository checks | `npm run lint`, `npm run build`, the original documentation validator and whitespace review passed. |
+
+The CART live persistence fixture starts with a fresh app-local AUTH admission window.
+The merged browser has no ORD checkout page, so the CART control and the live ORD quote
+and order APIs were verified through their respective entry points. No hosting database
+was used. Planned local subject `test(CART-004): verify cart persistence and isolation`.

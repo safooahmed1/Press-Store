@@ -13,8 +13,8 @@ The feature is not complete until every required criterion passes and has eviden
 - **When:** one customer adds/updates, logs out/in, and reads the cart
 - **Then:** their variant/quantity/current price persists and the other customer cannot access it
 - **Negative/edge behavior:** invalid/duplicate quantities merge or reject deterministically without duplicate rows
-- **Evidence:** API/database isolation and UI tests
-- [ ] Passed
+- **Evidence:** Live cart API/database isolation, browser logout and account return, and UI tests. See the CART-004 verification matrix.
+- [x] Passed
 
 ### AC-CART-002 — Availability is revalidated without stock mutation
 
@@ -23,8 +23,8 @@ The feature is not complete until every required criterion passes and has eviden
 - **When:** cart/checkout readiness is requested
 - **Then:** current price is shown, unavailable item is clearly blocked, and no stock value is read or decremented
 - **Negative/edge behavior:** stale client price/availability never overrides CAT
-- **Evidence:** CAT/CART integration tests
-- [ ] Passed
+- **Evidence:** Live CAT/CART/ORD integration, including stale variants, changed quotes and order handoff. See the CART-004 verification matrix.
+- [x] Passed
 
 ## 3. Cross-Feature Scenarios
 

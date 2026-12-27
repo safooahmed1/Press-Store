@@ -140,6 +140,10 @@ describe('cart live CAT contract through discovered app and disposable MySQL', {
       data: { variantId: item.variantId, quantity: 1, expectedCartVersion: 2 } })
     assert.equal(unavailable.status, 409)
     assert.equal(unavailable.body.error.code, 'VARIANT_UNAVAILABLE')
+    const quote = await request('/checkout/quote', { method: 'POST', cookie: owner.cookie,
+      data: { paymentMethod: 'cash', expectedCartVersion: cart.version } })
+    assert.equal(quote.status, 409)
+    assert.equal(quote.body.error.code, 'VARIANT_UNAVAILABLE')
     const removed = await success(`/cart/items/${cart.items[0].cartItemId}`, { method: 'DELETE', cookie: owner.cookie,
       data: { expectedCartVersion: 2 } })
     assert.deepEqual(removed.items, [])
@@ -173,6 +177,9 @@ describe('cart live CAT contract through discovered app and disposable MySQL', {
     assert.equal(cart.version, 2)
   })
   it('preserves the real cart across logout, login and application/pool restart', async () => {
+    // Give this scenario its own in-memory AUTH admission window.
+    await close()
+    await start()
     const owner = await customer()
     const item = await product()
     const original = await add(owner, item)
@@ -186,5 +193,39 @@ describe('cart live CAT contract through discovered app and disposable MySQL', {
     database = createDatabase(fixture.config)
     await start()
     assert.deepEqual(await success('/cart', { cookie: owner.cookie }), original)
+  })
+
+  it('revalidates CART through live checkout and consumes the exact cart once on order creation', async () => {
+    const owner = await customer()
+    const staleItem = await product()
+    const cart = await add(owner, staleItem)
+    const quoteOptions = { method: 'POST', cookie: owner.cookie,
+      data: { paymentMethod: 'cash', expectedCartVersion: cart.version } }
+    const { quote } = await success('/checkout/quote', quoteOptions)
+
+    await success(`/admin/products/${staleItem.id}`, { method: 'PUT', cookie: adminCookie,
+      data: { ...staleItem.input, priceMinor: 20001, version: staleItem.version } })
+    const orderOptions = { method: 'POST', cookie: owner.cookie,
+      headers: { 'Idempotency-Key': 'cart004-first-order' },
+      data: { ...quoteOptions.data, acceptedQuoteVersion: quote.quoteVersion } }
+    const staleOrder = await request('/orders', orderOptions)
+    assert.equal(staleOrder.status, 409)
+    assert.equal(staleOrder.body.error.code, 'QUOTE_CHANGED')
+    const current = await success('/cart', { cookie: owner.cookie })
+    assert.equal(current.version, cart.version)
+    assert.equal(current.items[0].quantity, 2)
+    assert.notEqual(current.totalMinor, cart.totalMinor)
+
+    const { quote: refreshed } = await success('/checkout/quote', quoteOptions)
+    const create = { ...orderOptions, data: { ...orderOptions.data, acceptedQuoteVersion: refreshed.quoteVersion } }
+    const { order } = await success('/orders', create)
+    assert.equal(order.totalMinor, current.totalMinor)
+    const empty = await success('/cart', { cookie: owner.cookie })
+    assert.deepEqual(empty.items, [])
+    assert.equal(empty.version, cart.version + 1)
+
+    const replacement = await add(owner, await product(), empty.version)
+    assert.equal((await success('/orders', create)).order.orderId, order.orderId)
+    assert.deepEqual(await success('/cart', { cookie: owner.cookie }), replacement)
   })
 })

@@ -13,3 +13,7 @@ Added the cart route, HTTP adapter, and exported registration for the catalog ad
 ## 2026-12-27 — CART-003 closeout
 
 FND-001 follow-up `a1bd92f` supplies the manifest registration. The first add from Product Details succeeded before navigating to the cart, using the built app, real Express routes and disposable MySQL. The CART frontend lane is ready for integration. CART-004 remains open.
+
+## 2026-12-27 — CART-004 integration closeout
+
+Integrated both local lanes at `2d9ab52`. Verified the built cart with real AUTH, CAT and CART routes and exercised the ORD quote and order handoff on disposable MySQL. Both CART acceptance criteria passed. The feature is merge-ready.

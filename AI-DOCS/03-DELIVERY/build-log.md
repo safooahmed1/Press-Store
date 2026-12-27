@@ -675,3 +675,7 @@ On `work/CART-frontend` from `cbcdc37`, the cart route and add-action adapter pa
 ## 2026-12-27 — CART-003 closeout
 
 CART-003 passed the live first-add check with FND registration `a1bd92f` and the full Node 24 test suite. Planned local subject `feat(CART-003): build cart experience`. CART-004 remains open.
+
+## 2026-12-27 — CART-004 closeout
+
+Both lanes are integrated locally at `2d9ab52`. The full suites passed with 345 unit/component checks and 169 integration checks. Live Chrome and CART/CAT/ORD API scenarios passed. Planned subject `test(CART-004): verify cart persistence and isolation`. CART is merge-ready.
