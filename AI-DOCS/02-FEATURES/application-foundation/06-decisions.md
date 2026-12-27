@@ -124,3 +124,9 @@
 - Source scope: server/src/app/feature-manifests.js and foundation-manifests.test.js only.
 - Permit multiple canonical lowercase kebab-case path segments (e.g. /admin/settings), retain exact-path/ID uniqueness and whole-registry validation before composition/factories. Reject empty, traversal, parameter, encoded, trailing slash/whitespace segments and the reserved health namespace.
 - A parent prefix may coexist with a nested independent resource; parent feature routers must fall through for paths they do not own. CAT-DEC-009 moves CAT guard/origin middleware to its own child resources without changing their policy. No shared admin aggregator, new lifecycle interface, pool or dependency.
+
+## FND-DEC-014 — Register feature actions at application startup
+
+- **Status:** `approved`
+- **Decision:** The user authorized a separate FND change to install the CART action for CART-003. Extend APP-FND-001 to mount optional registration components exported by client feature manifests. The feature owns action IDs, payload validation and handlers.
+- **Delivery:** Record the FND-001 follow-up as a separate local commit in the CART frontend composition. See APP-FND-001 for the mounting contract and the FND change log for verification.

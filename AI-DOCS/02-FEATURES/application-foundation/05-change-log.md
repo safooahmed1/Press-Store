@@ -182,3 +182,11 @@ At initial log creation, no implementation activity had been recorded.
   Node ESLint script coverage. No other FND source, DB interface or runtime startup change.
 - Consumer implementation/evidence: AUTH-DEC-007/008 and verification-matrix §26.
 - Original validator remains BLOCKED / NOT RUN; failed sandbox fixture cleanup remains open.
+
+## 2026-12-27 — FND-001 feature action registration follow-up
+
+Added manifest discovery and mounting for optional feature action registrations. All 12 focused
+foundation, action registry and route tests passed under Node 24. Lint, production build and
+documentation validation passed. The built app used this composition to register CART before
+the first direct Product Details add in Chrome with the real Express API and disposable MySQL.
+Planned subject `feat(FND-001): mount feature action registrations`.
