@@ -61,6 +61,19 @@ protected BOOTSTRAP_ADMIN_PHONE/PASSWORD and MYSQL_* environment inputs. Matchin
 existing credentials leave the singleton admin unchanged; different credentials
 fail without overwrite. This is not a password reset mechanism.
 
+### Database handoff compatibility
+
+The `press_store.sql` handoff is compatible with `feature/admin-account-settings`
+at commit `39094821215ad6b72e49f81a25061e4aad0143b2`. All 14 migration names
+and SHA-256 checksums in the dump match that commit. AUTH-006 requires no
+schema changes or additional migrations.
+
+The dump contains no administrator accounts, customer accounts, or active
+sessions. Fresh environments require the separately authorized administrator
+bootstrap procedure above. The dump contains `DROP TABLE` statements. Restore
+it only into a fresh disposable schema. Never restore it over an existing
+working database.
+
 ## One-shot jobs and session cleanup
 
 Jobs are explicit CLI invocations with dedicated database connections and named
